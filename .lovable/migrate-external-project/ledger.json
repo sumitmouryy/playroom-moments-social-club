@@ -1,0 +1,111 @@
+{
+  "source": "code-archive",
+  "archive": "stitch_broup_social_voice_ui_1.zip",
+  "capabilities": [
+    {
+      "capability": "application code and screens",
+      "source": "26 static HTML design screens and supplied screenshots; no package.json or runnable application",
+      "outcome": "Recreated the Broup social voice and gaming screens as an interactive Lovable app; primary flows verified",
+      "status": "verified",
+      "next_action": "None for the screen-only source"
+    },
+    {
+      "capability": "schema",
+      "source": "No database schema or datastore configuration detected",
+      "outcome": "No source schema to migrate",
+      "status": "not_detected",
+      "next_action": "None"
+    },
+    {
+      "capability": "records",
+      "source": "No datastore or record export detected",
+      "outcome": "No existing application records identified",
+      "status": "not_detected",
+      "next_action": "None"
+    },
+    {
+      "capability": "authentication",
+      "source": "Static mock OTP screen with hardcoded demo code 1234; no auth provider detected",
+      "outcome": "Demo phone sign-in flow recreated and verified; no SMS is sent and it does not create accounts",
+      "status": "verified",
+      "next_action": "None; no live authentication was present in source"
+    },
+    {
+      "capability": "auth identities",
+      "source": "No user identity export or auth identity store detected",
+      "outcome": "No original identities to migrate; the sample profile remains demo-only",
+      "status": "not_detected",
+      "next_action": "None"
+    },
+    {
+      "capability": "authorization",
+      "source": "No roles, memberships, policies, or protected data paths detected",
+      "outcome": "No source authorization rules to migrate",
+      "status": "not_detected",
+      "next_action": "None"
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "Supplied screen captures and static UI markup",
+      "outcome": "Selected design imagery is hosted as app media; screen captures remain source reference material",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "external providers",
+      "source": "Tailwind CDN and Google-hosted mockup imagery only; no business service integrations detected",
+      "outcome": "Replaced the Tailwind CDN with project styling and moved selected mockup images to app-managed media; no business services were detected",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "public endpoints",
+      "source": "None detected",
+      "outcome": "No public endpoints to migrate",
+      "status": "not_detected",
+      "next_action": "None"
+    },
+    {
+      "capability": "callbacks",
+      "source": "None detected",
+      "outcome": "No callbacks to migrate",
+      "status": "not_detected",
+      "next_action": "None"
+    },
+    {
+      "capability": "webhooks",
+      "source": "None detected",
+      "outcome": "No webhooks to migrate",
+      "status": "not_detected",
+      "next_action": "None"
+    },
+    {
+      "capability": "schedules",
+      "source": "None detected",
+      "outcome": "No scheduled jobs to migrate",
+      "status": "not_detected",
+      "next_action": "None"
+    },
+    {
+      "capability": "secrets",
+      "source": "No required variable names or provider secrets detected",
+      "outcome": "No secrets required for the screen-based demo",
+      "status": "not_detected",
+      "next_action": "None"
+    },
+    {
+      "capability": "cutover",
+      "source": "No production domain, deployed service, or external caller detected",
+      "outcome": "No live-service cutover is represented in the archive",
+      "status": "not_detected",
+      "next_action": "None"
+    },
+    {
+      "capability": "verification",
+      "source": "Recreated app preview",
+      "outcome": "Preview build is clean; three tests pass; desktop and phone-sized interaction checks pass without runtime errors",
+      "status": "verified",
+      "next_action": "None for the screen-only source"
+    }
+  ]
+}

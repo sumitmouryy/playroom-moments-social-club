@@ -1,0 +1,4 @@
+- [x] Inspect the archive and classify its capabilities.
+- [x] Rebuild the social app screens and demo interactions.
+- [x] Verify the preview and update the migration ledger.
+- [x] Commit the migration changes.

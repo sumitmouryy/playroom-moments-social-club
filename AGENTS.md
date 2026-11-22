@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Migration decisions
+- Keep the recreated social app on one TanStack route with client-side demo state because the archive contains static screens only, not a backend or production data model.
