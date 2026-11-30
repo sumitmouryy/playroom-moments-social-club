@@ -2,3 +2,7 @@
 - [x] Rebuild the social app screens and demo interactions.
 - [x] Verify the preview and update the migration ledger.
 - [x] Commit the migration changes.
+- [ ] Preserve every imported Stitch screen and screenshot reference in the app.
+- [ ] Replace the home view with the exact source layout and connect original screen navigation.
+- [ ] Apply only BroUp branding, rehost original images, and verify key flows at mobile and desktop sizes.
+- [ ] Update migration notes, run checks, and commit the fidelity correction.

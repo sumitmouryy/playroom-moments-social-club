@@ -30,4 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Migration decisions
-- Keep the recreated social app on one TanStack route with client-side demo state because the archive contains static screens only, not a backend or production data model.
+- Serve the imported Stitch HTML screens as the visual source of truth inside one TanStack route, with a client-side navigation bridge because the archive already defines the required layouts and behaviors.
