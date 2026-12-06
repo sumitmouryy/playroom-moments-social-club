@@ -1,0 +1,861 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>Chats - BroUp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cyan: '#2cd3db',
+              teal: '#1dc4cb',
+              badge: '#e0f7fa',
+              redBadge: '#f84343'
+            },
+            primary: '#630ed4',
+            'primary-container': '#7c3aed',
+            secondary: '#b4136d',
+            'surface-container-low': '#f2f3ff',
+            'surface-container': '#eaedff'
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-scroll-and-layout">
+    /* Hide scrollbars for native mobile look */
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    * {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    body {
+      background-color: #0f172a;
+    }
+    .swipe-content {
+      touch-action: pan-y;
+      will-change: transform;
+      transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .swipe-content.dragging {
+      transition: none;
+    }
+    .row-wrapper {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .row-wrapper.deleting {
+      transform: translateX(-100%);
+      opacity: 0;
+      height: 0 !important;
+      margin: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      overflow: hidden;
+    }
+  </style>
+<style data-purpose="svg-styling">
+    .system-nav-icon {
+      filter: drop-shadow(0 0.5px 0.5px rgba(0, 0, 0, 0.15));
+    }
+  </style>
+</head>
+<body class="flex justify-center items-center min-h-screen p-0 sm:p-4 bg-slate-900 font-sans antialiased">
+<!-- BEGIN: PhoneFrame -->
+<!-- Constrained mobile container replicating modern phone view -->
+<div class="relative w-full max-w-[420px] h-[915px] max-h-screen bg-white overflow-hidden shadow-2xl flex flex-col sm:rounded-[36px] border border-slate-200">
+<!-- BEGIN: StatusBar -->
+<header class="w-full pt-2 px-6 flex justify-between items-center text-black bg-white select-none shrink-0 z-30" style="height: 38px;">
+<!-- Time -->
+<span class="text-[14px] font-bold tracking-tight">10:31</span>
+<!-- Right system status indicators: VoLTE/WiFi/Signal/Battery -->
+<div class="flex items-center space-x-1.5 text-black">
+<!-- VoWiFi / VoLTE text icon -->
+<span class="text-[9px] font-bold leading-none tracking-tighter scale-90 inline-flex flex-col items-center">
+<span>Vo</span>
+<span>WiFi</span>
+</span>
+<!-- Cellular Signal Strength -->
+<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+<path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L12 22l7.03-4.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z" opacity="0"></path>
+<path d="M2 22h3V10H2v12zm5 0h3V7H7v15zm5 0h3V4h-3v18zm5 0h3V2h-3v20z"></path>
+</svg>
+<!-- WiFi Symbol -->
+<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+<path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4zm0 3.22c3.8 0 7.25 1.48 9.84 3.91L12 19.06 2.16 11.13C4.75 8.7 8.2 7.22 12 7.22z"></path>
+</svg>
+<!-- Battery Icon with 75% -->
+<div class="flex items-center space-x-0.5">
+<div class="relative w-5 h-2.5 border border-black rounded-[2.5px] p-[1px] flex items-center">
+<div class="h-full bg-black rounded-sm" style="width: 75%;"></div>
+<div class="absolute -right-1 top-0.5 w-0.5 h-1.5 bg-black rounded-r-xs"></div>
+</div>
+<span class="text-[11px] font-semibold tracking-tight ml-0.5">75%</span>
+</div>
+</div>
+</header>
+<!-- END: StatusBar -->
+<!-- BEGIN: TopHeader -->
+<div class="px-5 pt-1.5 pb-2 flex justify-between items-center bg-white shrink-0 z-20">
+<!-- Title & Inbox Box Icon -->
+<div class="flex items-center space-x-2.5">
+<h1 class="text-[25px] font-extrabold text-[#111827] tracking-tight leading-tight">Chats</h1>
+<!-- Archive / Tray Icon -->
+<button aria-label="Inbox drawer" class="text-slate-800 hover:text-black cursor-pointer" type="button">
+<svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-4a2 2 0 00-2 2v1a1 1 0 01-1 1H9a1 1 0 01-1-1v-1a2 2 0 00-2-2H4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- Action Icons (Add contact / Plus) -->
+<div class="flex items-center space-x-5 text-slate-800"><button aria-label="Edit multi-select" class="text-xs font-bold text-primary bg-primary/10 hover:bg-primary/20 px-2.5 py-1 rounded-full cursor-pointer transition flex items-center space-x-1" id="enter-select-mode-btn" type="button"><svg class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2.2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg><span>Edit</span></button>
+<!-- Add friend icon -->
+<button aria-label="Add Friend" class="hover:text-black cursor-pointer" type="button">
+<svg class="w-6 h-6 stroke-current fill-none" stroke-width="2.1" viewBox="0 0 24 24">
+<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="9" cy="7" r="4"></circle>
+<line x1="19" x2="19" y1="8" y2="14"></line>
+<line x1="22" x2="16" y1="11" y2="11"></line>
+</svg>
+</button>
+<!-- Plus Icon -->
+<button aria-label="New chat or group" class="hover:text-black cursor-pointer" type="button">
+<svg class="w-6 h-6 stroke-current fill-none" stroke-linecap="round" stroke-width="2.3" viewBox="0 0 24 24">
+<line x1="12" x2="12" y1="5" y2="19"></line>
+<line x1="5" x2="19" y1="12" y2="12"></line>
+</svg>
+</button>
+</div>
+</div><div class="hidden px-5 py-2.5 bg-white border-b border-slate-100/90 items-center justify-between shrink-0 z-30 transition-all select-none" id="multi-select-header"><div class="flex items-center space-x-3"><button class="text-xs font-bold text-slate-600 hover:text-slate-900 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 transition cursor-pointer" id="exit-select-mode-btn" type="button">Cancel</button><span class="text-[14px] font-extrabold text-[#111827] tracking-tight" id="selected-counter-badge">0 Selected</span></div><div class="flex items-center space-x-2"><button class="text-xs font-bold text-primary bg-primary/10 hover:bg-primary/20 px-3 py-1 rounded-full cursor-pointer transition" id="toggle-select-all-btn" type="button">Select All</button><button class="text-xs font-bold text-white bg-primary hover:brightness-110 px-3 py-1 rounded-full cursor-pointer transition shadow-xs" id="done-select-mode-btn" type="button">Done</button></div></div><div class="w-full bg-white px-5 pt-1 pb-2 flex items-center space-x-2 overflow-x-auto shrink-0 z-20 select-none" id="chat-filter-tab-bar"><button class="filter-tab-btn flex items-center space-x-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all bg-primary text-white shadow-xs cursor-pointer" data-filter="all" type="button"><span>All</span><span class="bg-white/20 text-white text-[10px] px-1.5 py-0.2 rounded-full font-bold leading-tight">8</span></button><button class="filter-tab-btn flex items-center space-x-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all cursor-pointer" data-filter="unread" type="button"><span>Unread</span><span class="bg-[#ff4d4f] text-white text-[10px] px-1.5 py-0.2 rounded-full font-bold leading-tight shadow-xs">27</span></button><button class="filter-tab-btn flex items-center space-x-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all cursor-pointer" data-filter="group" type="button"><span>Groups</span><span class="bg-slate-200 text-slate-700 text-[10px] px-1.5 py-0.2 rounded-full font-bold leading-tight">2</span></button><button class="filter-tab-btn flex items-center space-x-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all cursor-pointer" data-filter="official" type="button"><span>Official</span><span class="bg-slate-200 text-slate-700 text-[10px] px-1.5 py-0.2 rounded-full font-bold leading-tight">3</span></button></div>
+<!-- END: TopHeader -->
+<!-- Interactive Swipe Hint Strip -->
+<div class="px-5 py-1 flex items-center justify-between bg-slate-50 border-y border-slate-100/80 text-[11px] text-slate-500 shrink-0 select-none">
+<span class="flex items-center gap-1.5 font-medium text-slate-600">
+<svg class="w-3.5 h-3.5 text-primary stroke-current fill-none" stroke-width="2" viewBox="0 0 24 24">
+<path d="M7 16l-4-4m0 0l4-4m-4 4h18" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+    Swipe row left to <span class="font-semibold text-primary">Pin</span> or <span class="font-semibold text-rose-500">Delete</span>
+</span>
+<button class="text-[10px] font-bold text-primary bg-primary/10 hover:bg-primary/20 px-2 py-0.5 rounded-full cursor-pointer transition" id="toggle-demo-swipe">
+    Toggle Demo
+  </button>
+</div>
+<!-- BEGIN: ChatListContainer -->
+<main class="flex-1 overflow-y-auto px-4 divide-y divide-transparent relative select-none" id="chat-list-scroll">
+<div class="flex flex-col space-y-1 pt-1.5" id="chat-items-wrapper">
+<!-- Row 1: Sharma Ji (Official) -->
+<div class="row-wrapper relative overflow-hidden rounded-xl bg-transparent" data-chat-id="chat-1" data-pinned="false" data-category="official unread">
+<!-- Revealed Action Buttons behind the row -->
+<div class="absolute inset-y-0 right-0 flex items-stretch z-0 pr-1 py-1">
+<button class="pin-action-btn flex flex-col items-center justify-center w-16 bg-gradient-to-br from-indigo-500 to-primary text-white text-[11px] font-semibold rounded-l-xl shadow-inner transition hover:brightness-110 active:scale-95 cursor-pointer">
+<svg class="w-4 h-4 mb-0.5 stroke-current fill-none" stroke-width="2.2" viewBox="0 0 24 24">
+<path d="M12 17v5M9 2h6l-1 5 3 4v2H7v-2l3-4-1-5z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="pin-label">Pin</span>
+</button>
+<button class="delete-action-btn flex flex-col items-center justify-center w-16 bg-gradient-to-br from-rose-500 to-red-600 text-white text-[11px] font-semibold rounded-r-xl shadow-inner transition hover:brightness-110 active:scale-95 cursor-pointer">
+<svg class="w-4 h-4 mb-0.5 stroke-current fill-none" stroke-width="2.2" viewBox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Delete</span>
+</button>
+</div>
+<!-- Foreground Row Card -->
+<div class="swipe-content relative z-10 bg-white flex items-center py-2.5 px-2 cursor-pointer active:bg-slate-50 transition-colors rounded-xl shadow-xs border border-transparent"><div class="select-checkbox-container hidden items-center justify-center mr-2.5 shrink-0 transition-all"><div class="chat-checkbox w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center bg-white transition-all shadow-xs"><svg class="checkmark-icon hidden w-3 h-3 text-white fill-current stroke-current" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.285 2l-11.285 11.567-5.286-5.011-3.714 3.716 9 8.728 15-15.285z" stroke="none"></path></svg></div></div>
+<!-- Avatar with Red Badge -->
+<div class="relative shrink-0 mr-3">
+<div class="w-[50px] h-[50px] rounded-full overflow-hidden bg-gradient-to-tr from-blue-500 to-sky-300 p-0.5 flex items-center justify-center">
+<div class="w-full h-full rounded-full bg-[#1b62cc] flex items-center justify-center text-2xl">
+          🐧
+        </div>
+</div>
+<span class="absolute -top-1 -right-1 bg-[#ff4d4f] text-white text-[10px] font-bold rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1 border-2 border-white shadow-sm">
+        23
+      </span>
+</div>
+<!-- Chat details -->
+<div class="flex-1 min-w-0 pr-1">
+<div class="flex justify-between items-baseline mb-0.5">
+<div class="flex items-center space-x-1.5 truncate">
+<span class="font-bold text-[#1f2937] text-[15px] truncate">Sharma Ji</span>
+<span class="border border-[#17b9c9] text-[#17b9c9] text-[10px] px-1.5 py-0.2 rounded-full font-medium leading-tight">Official</span>
+<span class="pin-indicator hidden items-center justify-center text-primary bg-primary/10 rounded-full w-4 h-4 ml-0.5" title="Pinned">
+<svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24"><path d="M12 2l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z"></path></svg>
+</span>
+</div>
+<span class="text-xs text-gray-400 font-normal shrink-0 ml-2">07:02</span>
+</div>
+<p class="text-xs text-gray-500 truncate leading-relaxed">
+        The <span class="font-semibold text-gray-700">JAS🥑</span> you are following invited you t...
+      </p>
+</div>
+</div>
+</div>
+<!-- Row 2: Pro Legends (2x2 Group Grid) - Open by default as interactive cue -->
+<div class="row-wrapper relative overflow-hidden rounded-xl bg-transparent" data-chat-id="chat-2" data-pinned="false" data-category="group unread">
+<!-- Revealed Action Buttons behind the row -->
+<div class="absolute inset-y-0 right-0 flex items-stretch z-0 pr-1 py-1">
+<button class="pin-action-btn flex flex-col items-center justify-center w-16 bg-gradient-to-br from-indigo-500 to-primary text-white text-[11px] font-semibold rounded-l-xl shadow-inner transition hover:brightness-110 active:scale-95 cursor-pointer">
+<svg class="w-4 h-4 mb-0.5 stroke-current fill-none" stroke-width="2.2" viewBox="0 0 24 24">
+<path d="M12 17v5M9 2h6l-1 5 3 4v2H7v-2l3-4-1-5z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="pin-label">Pin</span>
+</button>
+<button class="delete-action-btn flex flex-col items-center justify-center w-16 bg-gradient-to-br from-rose-500 to-red-600 text-white text-[11px] font-semibold rounded-r-xl shadow-inner transition hover:brightness-110 active:scale-95 cursor-pointer">
+<svg class="w-4 h-4 mb-0.5 stroke-current fill-none" stroke-width="2.2" viewBox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Delete</span>
+</button>
+</div>
+<!-- Foreground Row Card: Starts swiped open (-128px) demonstrating swipe actions -->
+<div class="swipe-content relative z-10 bg-white flex items-center py-2.5 px-2 cursor-pointer active:bg-slate-50 transition-colors rounded-xl shadow-xs border border-transparent" style="transform: translateX(0px);"><div class="select-checkbox-container hidden items-center justify-center mr-2.5 shrink-0 transition-all"><div class="chat-checkbox w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center bg-white transition-all shadow-xs"><svg class="checkmark-icon hidden w-3 h-3 text-white fill-current stroke-current" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.285 2l-11.285 11.567-5.286-5.011-3.714 3.716 9 8.728 15-15.285z" stroke="none"></path></svg></div></div>
+<div class="relative shrink-0 mr-3">
+<!-- 2x2 Grid Avatar -->
+<div class="w-[50px] h-[50px] rounded-full overflow-hidden bg-slate-200 grid grid-cols-2 grid-rows-2 gap-[1px] p-[1px] border border-gray-100">
+<div class="bg-gray-400 overflow-hidden flex items-center justify-center text-[10px] text-white font-bold bg-cover" style="background-image: url('/__l5e/assets-v1/4e16d2b9-a080-490d-8296-e1d7c1c13695/image-86046a82dc445b.jpg')"></div>
+<div class="bg-gray-400 overflow-hidden flex items-center justify-center text-[10px] text-white font-bold bg-cover" style="background-image: url('/__l5e/assets-v1/79555d1f-277d-46e7-9288-beed67dc46c1/image-3f9ce13bb207de.jpg')"></div>
+<div class="bg-gray-400 overflow-hidden flex items-center justify-center text-[10px] text-white font-bold bg-cover" style="background-image: url('/__l5e/assets-v1/ae5486d1-33b2-42c7-b8e4-196b1e099278/image-cb9dee13f02005.jpg')"></div>
+<div class="bg-gray-400 overflow-hidden flex items-center justify-center text-[10px] text-white font-bold bg-cover" style="background-image: url('/__l5e/assets-v1/8ecd4b16-83b0-4a50-a1ff-ca6a2d83e4c2/image-fd5436fef36f48.jpg')"></div>
+</div>
+<!-- Red notification dot -->
+<span class="absolute top-0 right-0 w-2.5 h-2.5 bg-[#ff4d4f] rounded-full border-2 border-white"></span>
+</div>
+<div class="flex-1 min-w-0 pr-1">
+<div class="flex justify-between items-baseline mb-0.5">
+<div class="flex items-center space-x-1.5 truncate">
+<span class="font-bold text-[#1f2937] text-[15px] truncate">Pro Legends</span>
+<span class="pin-indicator hidden items-center justify-center text-primary bg-primary/10 rounded-full w-4 h-4 ml-0.5" title="Pinned">
+<svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24"><path d="M12 2l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z"></path></svg>
+</span>
+</div>
+<span class="text-xs text-gray-400 font-normal shrink-0 ml-2">22:40 yesterday</span>
+</div>
+<div class="flex items-center justify-between">
+<p class="text-xs text-gray-500 truncate leading-relaxed">
+          [4 messages]<span class="font-bold text-gray-700">Naina❣️:</span> [Voice Room]<span class="font-semibold">Ro...</span>
+</p>
+<!-- Muted Bell Icon -->
+<svg class="w-3.5 h-3.5 text-gray-400 shrink-0 ml-1 fill-current" viewBox="0 0 20 20">
+<path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"></path>
+<line stroke="currentColor" stroke-width="2" x1="2" x2="18" y1="2" y2="18"></line>
+</svg>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 3: We Bhai (Official) -->
+<div class="row-wrapper relative overflow-hidden rounded-xl bg-transparent" data-chat-id="chat-3" data-pinned="false" data-category="official">
+<div class="absolute inset-y-0 right-0 flex items-stretch z-0 pr-1 py-1">
+<button class="pin-action-btn flex flex-col items-center justify-center w-16 bg-gradient-to-br from-indigo-500 to-primary text-white text-[11px] font-semibold rounded-l-xl shadow-inner transition hover:brightness-110 active:scale-95 cursor-pointer">
+<svg class="w-4 h-4 mb-0.5 stroke-current fill-none" stroke-width="2.2" viewBox="0 0 24 24">
+<path d="M12 17v5M9 2h6l-1 5 3 4v2H7v-2l3-4-1-5z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="pin-label">Pin</span>
+</button>
+<button class="delete-action-btn flex flex-col items-center justify-center w-16 bg-gradient-to-br from-rose-500 to-red-600 text-white text-[11px] font-semibold rounded-r-xl shadow-inner transition hover:brightness-110 active:scale-95 cursor-pointer">
+<svg class="w-4 h-4 mb-0.5 stroke-current fill-none" stroke-width="2.2" viewBox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Delete</span>
+</button>
+</div>
+<div class="swipe-content relative z-10 bg-white flex items-center py-2.5 px-2 cursor-pointer active:bg-slate-50 transition-colors rounded-xl shadow-xs border border-transparent"><div class="select-checkbox-container hidden items-center justify-center mr-2.5 shrink-0 transition-all"><div class="chat-checkbox w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center bg-white transition-all shadow-xs"><svg class="checkmark-icon hidden w-3 h-3 text-white fill-current stroke-current" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.285 2l-11.285 11.567-5.286-5.011-3.714 3.716 9 8.728 15-15.285z" stroke="none"></path></svg></div></div>
+<div class="relative shrink-0 mr-3">
+<div class="w-[50px] h-[50px] rounded-full overflow-hidden bg-amber-100 flex items-center justify-center border border-amber-200">
+<span class="text-2xl">🐤</span>
+</div>
+</div>
+<div class="flex-1 min-w-0 pr-1">
+<div class="flex justify-between items-baseline mb-0.5">
+<div class="flex items-center space-x-1.5 truncate">
+<span class="font-bold text-[#1f2937] text-[15px] truncate">We Bhai</span>
+<span class="border border-[#17b9c9] text-[#17b9c9] text-[10px] px-1.5 py-0.2 rounded-full font-medium leading-tight">Official</span>
+<span class="pin-indicator hidden items-center justify-center text-primary bg-primary/10 rounded-full w-4 h-4 ml-0.5" title="Pinned">
+<svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24"><path d="M12 2l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z"></path></svg>
+</span>
+</div>
+<span class="text-xs text-gray-400 font-normal shrink-0 ml-2">20:10 yesterday</span>
+</div>
+<p class="text-xs text-gray-500 truncate leading-relaxed">
+        📅 Nov 14-18 | Embrace the Extraordinary...
+      </p>
+</div>
+</div>
+</div>
+<!-- Row 4: Nyayadheesh (Official Judge) -->
+<div class="row-wrapper relative overflow-hidden rounded-xl bg-transparent" data-chat-id="chat-4" data-pinned="false" data-category="official unread">
+<div class="absolute inset-y-0 right-0 flex items-stretch z-0 pr-1 py-1">
+<button class="pin-action-btn flex flex-col items-center justify-center w-16 bg-gradient-to-br from-indigo-500 to-primary text-white text-[11px] font-semibold rounded-l-xl shadow-inner transition hover:brightness-110 active:scale-95 cursor-pointer">
+<svg class="w-4 h-4 mb-0.5 stroke-current fill-none" stroke-width="2.2" viewBox="0 0 24 24">
+<path d="M12 17v5M9 2h6l-1 5 3 4v2H7v-2l3-4-1-5z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="pin-label">Pin</span>
+</button>
+<button class="delete-action-btn flex flex-col items-center justify-center w-16 bg-gradient-to-br from-rose-500 to-red-600 text-white text-[11px] font-semibold rounded-r-xl shadow-inner transition hover:brightness-110 active:scale-95 cursor-pointer">
+<svg class="w-4 h-4 mb-0.5 stroke-current fill-none" stroke-width="2.2" viewBox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Delete</span>
+</button>
+</div>
+<div class="swipe-content relative z-10 bg-white flex items-center py-2.5 px-2 cursor-pointer active:bg-slate-50 transition-colors rounded-xl shadow-xs border border-transparent"><div class="select-checkbox-container hidden items-center justify-center mr-2.5 shrink-0 transition-all"><div class="chat-checkbox w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center bg-white transition-all shadow-xs"><svg class="checkmark-icon hidden w-3 h-3 text-white fill-current stroke-current" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.285 2l-11.285 11.567-5.286-5.011-3.714 3.716 9 8.728 15-15.285z" stroke="none"></path></svg></div></div>
+<div class="relative shrink-0 mr-3">
+<div class="w-[50px] h-[50px] rounded-full overflow-hidden bg-slate-700 flex items-center justify-center border border-slate-500 text-2xl">
+        ⚖️
+      </div>
+<span class="absolute -top-1 -right-1 bg-[#ff4d4f] text-white text-[10px] font-bold rounded-full w-[18px] h-[18px] flex items-center justify-center border-2 border-white shadow-sm">
+        4
+      </span>
+</div>
+<div class="flex-1 min-w-0 pr-1">
+<div class="flex justify-between items-baseline mb-0.5">
+<div class="flex items-center space-x-1.5 truncate">
+<span class="font-bold text-[#1f2937] text-[15px] truncate">Nyayadheesh</span>
+<span class="border border-[#17b9c9] text-[#17b9c9] text-[10px] px-1.5 py-0.2 rounded-full font-medium leading-tight">Official</span>
+<span class="pin-indicator hidden items-center justify-center text-primary bg-primary/10 rounded-full w-4 h-4 ml-0.5" title="Pinned">
+<svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24"><path d="M12 2l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z"></path></svg>
+</span>
+</div>
+<span class="text-xs text-gray-400 font-normal shrink-0 ml-2">Friday</span>
+</div>
+<p class="text-xs text-gray-500 truncate leading-relaxed">
+        ended Bingo, and your registration Gold ha...
+      </p>
+</div>
+</div>
+</div>
+<!-- Row 5: ..... (Personal Chat) -->
+<div class="row-wrapper relative overflow-hidden rounded-xl bg-transparent" data-chat-id="chat-5" data-pinned="false" data-category="direct">
+<div class="absolute inset-y-0 right-0 flex items-stretch z-0 pr-1 py-1">
+<button class="pin-action-btn flex flex-col items-center justify-center w-16 bg-gradient-to-br from-indigo-500 to-primary text-white text-[11px] font-semibold rounded-l-xl shadow-inner transition hover:brightness-110 active:scale-95 cursor-pointer">
+<svg class="w-4 h-4 mb-0.5 stroke-current fill-none" stroke-width="2.2" viewBox="0 0 24 24">
+<path d="M12 17v5M9 2h6l-1 5 3 4v2H7v-2l3-4-1-5z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="pin-label">Pin</span>
+</button>
+<button class="delete-action-btn flex flex-col items-center justify-center w-16 bg-gradient-to-br from-rose-500 to-red-600 text-white text-[11px] font-semibold rounded-r-xl shadow-inner transition hover:brightness-110 active:scale-95 cursor-pointer">
+<svg class="w-4 h-4 mb-0.5 stroke-current fill-none" stroke-width="2.2" viewBox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Delete</span>
+</button>
+</div>
+<div class="swipe-content relative z-10 bg-white flex items-center py-2.5 px-2 cursor-pointer active:bg-slate-50 transition-colors rounded-xl shadow-xs border border-transparent"><div class="select-checkbox-container hidden items-center justify-center mr-2.5 shrink-0 transition-all"><div class="chat-checkbox w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center bg-white transition-all shadow-xs"><svg class="checkmark-icon hidden w-3 h-3 text-white fill-current stroke-current" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.285 2l-11.285 11.567-5.286-5.011-3.714 3.716 9 8.728 15-15.285z" stroke="none"></path></svg></div></div>
+<div class="relative shrink-0 mr-3">
+<div class="w-[50px] h-[50px] rounded-full overflow-hidden bg-stone-300">
+<img alt="Avatar" class="w-full h-full object-cover" src="/__l5e/assets-v1/3cdbef99-ba33-4e9e-9b01-2b102d1cf45a/image-da6d7a7783a9fc.jpg">
+</div>
+</div>
+<div class="flex-1 min-w-0 pr-1">
+<div class="flex justify-between items-baseline mb-0.5">
+<div class="flex items-center space-x-1.5 truncate">
+<span class="font-bold text-[#1f2937] text-[15px] truncate">.....</span>
+<span class="pin-indicator hidden items-center justify-center text-primary bg-primary/10 rounded-full w-4 h-4 ml-0.5" title="Pinned">
+<svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24"><path d="M12 2l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z"></path></svg>
+</span>
+</div>
+<span class="text-xs text-gray-400 font-normal shrink-0 ml-2">Friday</span>
+</div>
+<p class="text-xs text-gray-500 truncate leading-relaxed">
+        yrr 😭😭
+      </p>
+</div>
+</div>
+</div>
+<!-- Row 6: ✨Aaira🎀 -->
+<div class="row-wrapper relative overflow-hidden rounded-xl bg-transparent" data-chat-id="chat-6" data-pinned="false" data-category="direct">
+<div class="absolute inset-y-0 right-0 flex items-stretch z-0 pr-1 py-1">
+<button class="pin-action-btn flex flex-col items-center justify-center w-16 bg-gradient-to-br from-indigo-500 to-primary text-white text-[11px] font-semibold rounded-l-xl shadow-inner transition hover:brightness-110 active:scale-95 cursor-pointer">
+<svg class="w-4 h-4 mb-0.5 stroke-current fill-none" stroke-width="2.2" viewBox="0 0 24 24">
+<path d="M12 17v5M9 2h6l-1 5 3 4v2H7v-2l3-4-1-5z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="pin-label">Pin</span>
+</button>
+<button class="delete-action-btn flex flex-col items-center justify-center w-16 bg-gradient-to-br from-rose-500 to-red-600 text-white text-[11px] font-semibold rounded-r-xl shadow-inner transition hover:brightness-110 active:scale-95 cursor-pointer">
+<svg class="w-4 h-4 mb-0.5 stroke-current fill-none" stroke-width="2.2" viewBox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Delete</span>
+</button>
+</div>
+<div class="swipe-content relative z-10 bg-white flex items-center py-2.5 px-2 cursor-pointer active:bg-slate-50 transition-colors rounded-xl shadow-xs border border-transparent"><div class="select-checkbox-container hidden items-center justify-center mr-2.5 shrink-0 transition-all"><div class="chat-checkbox w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center bg-white transition-all shadow-xs"><svg class="checkmark-icon hidden w-3 h-3 text-white fill-current stroke-current" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.285 2l-11.285 11.567-5.286-5.011-3.714 3.716 9 8.728 15-15.285z" stroke="none"></path></svg></div></div>
+<div class="relative shrink-0 mr-3">
+<div class="w-[50px] h-[50px] rounded-full overflow-hidden bg-rose-200">
+<img alt="Avatar" class="w-full h-full object-cover" src="/__l5e/assets-v1/eaf0e895-58a2-46e0-8372-1ee92dd7a108/image-1f1d19002e0ee2.jpg">
+</div>
+</div>
+<div class="flex-1 min-w-0 pr-1">
+<div class="flex justify-between items-baseline mb-0.5">
+<div class="flex items-center space-x-1.5 truncate">
+<span class="font-bold text-[#1f2937] text-[15px] truncate">✨Aaira🎀</span>
+<span class="pin-indicator hidden items-center justify-center text-primary bg-primary/10 rounded-full w-4 h-4 ml-0.5" title="Pinned">
+<svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24"><path d="M12 2l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z"></path></svg>
+</span>
+</div>
+<span class="text-xs text-gray-400 font-normal shrink-0 ml-2">Friday</span>
+</div>
+<p class="text-xs text-gray-500 truncate leading-relaxed">
+        [Emote]
+      </p>
+</div>
+</div>
+</div>
+<!-- Row 7: 🥀 -->
+<div class="row-wrapper relative overflow-hidden rounded-xl bg-transparent" data-chat-id="chat-7" data-pinned="false" data-category="direct">
+<div class="absolute inset-y-0 right-0 flex items-stretch z-0 pr-1 py-1">
+<button class="pin-action-btn flex flex-col items-center justify-center w-16 bg-gradient-to-br from-indigo-500 to-primary text-white text-[11px] font-semibold rounded-l-xl shadow-inner transition hover:brightness-110 active:scale-95 cursor-pointer">
+<svg class="w-4 h-4 mb-0.5 stroke-current fill-none" stroke-width="2.2" viewBox="0 0 24 24">
+<path d="M12 17v5M9 2h6l-1 5 3 4v2H7v-2l3-4-1-5z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="pin-label">Pin</span>
+</button>
+<button class="delete-action-btn flex flex-col items-center justify-center w-16 bg-gradient-to-br from-rose-500 to-red-600 text-white text-[11px] font-semibold rounded-r-xl shadow-inner transition hover:brightness-110 active:scale-95 cursor-pointer">
+<svg class="w-4 h-4 mb-0.5 stroke-current fill-none" stroke-width="2.2" viewBox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Delete</span>
+</button>
+</div>
+<div class="swipe-content relative z-10 bg-white flex items-center py-2.5 px-2 cursor-pointer active:bg-slate-50 transition-colors rounded-xl shadow-xs border border-transparent"><div class="select-checkbox-container hidden items-center justify-center mr-2.5 shrink-0 transition-all"><div class="chat-checkbox w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center bg-white transition-all shadow-xs"><svg class="checkmark-icon hidden w-3 h-3 text-white fill-current stroke-current" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.285 2l-11.285 11.567-5.286-5.011-3.714 3.716 9 8.728 15-15.285z" stroke="none"></path></svg></div></div>
+<div class="relative shrink-0 mr-3">
+<div class="w-[50px] h-[50px] rounded-full overflow-hidden bg-slate-800">
+<img alt="Avatar" class="w-full h-full object-cover" src="/__l5e/assets-v1/81397f34-80d6-431e-a49f-a2c04028b101/image-f2d3e6a7d26194.jpg">
+</div>
+</div>
+<div class="flex-1 min-w-0 pr-1">
+<div class="flex justify-between items-baseline mb-0.5">
+<div class="flex items-center space-x-1.5 truncate">
+<span class="font-bold text-[#1f2937] text-[15px] truncate">🥀</span>
+<span class="pin-indicator hidden items-center justify-center text-primary bg-primary/10 rounded-full w-4 h-4 ml-0.5" title="Pinned">
+<svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24"><path d="M12 2l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z"></path></svg>
+</span>
+</div>
+<span class="text-xs text-gray-400 font-normal shrink-0 ml-2">Thursday</span>
+</div>
+<p class="text-xs text-gray-500 truncate leading-relaxed">
+        mujhe Kick kr diya
+      </p>
+</div>
+</div>
+</div>
+<!-- Row 8: moumita singh、Herwin -->
+<div class="row-wrapper relative overflow-hidden rounded-xl bg-transparent" data-chat-id="chat-8" data-pinned="false" data-category="group unread">
+<div class="absolute inset-y-0 right-0 flex items-stretch z-0 pr-1 py-1">
+<button class="pin-action-btn flex flex-col items-center justify-center w-16 bg-gradient-to-br from-indigo-500 to-primary text-white text-[11px] font-semibold rounded-l-xl shadow-inner transition hover:brightness-110 active:scale-95 cursor-pointer">
+<svg class="w-4 h-4 mb-0.5 stroke-current fill-none" stroke-width="2.2" viewBox="0 0 24 24">
+<path d="M12 17v5M9 2h6l-1 5 3 4v2H7v-2l3-4-1-5z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="pin-label">Pin</span>
+</button>
+<button class="delete-action-btn flex flex-col items-center justify-center w-16 bg-gradient-to-br from-rose-500 to-red-600 text-white text-[11px] font-semibold rounded-r-xl shadow-inner transition hover:brightness-110 active:scale-95 cursor-pointer">
+<svg class="w-4 h-4 mb-0.5 stroke-current fill-none" stroke-width="2.2" viewBox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Delete</span>
+</button>
+</div>
+<div class="swipe-content relative z-10 bg-white flex items-center py-2.5 px-2 cursor-pointer active:bg-slate-50 transition-colors rounded-xl shadow-xs border border-transparent"><div class="select-checkbox-container hidden items-center justify-center mr-2.5 shrink-0 transition-all"><div class="chat-checkbox w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center bg-white transition-all shadow-xs"><svg class="checkmark-icon hidden w-3 h-3 text-white fill-current stroke-current" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.285 2l-11.285 11.567-5.286-5.011-3.714 3.716 9 8.728 15-15.285z" stroke="none"></path></svg></div></div>
+<div class="relative shrink-0 mr-3">
+<!-- 2x2 Grid Avatar -->
+<div class="w-[50px] h-[50px] rounded-full overflow-hidden bg-slate-200 grid grid-cols-2 grid-rows-2 gap-[1px] p-[1px]">
+<div class="bg-gray-400 overflow-hidden bg-cover" style="background-image: url('/__l5e/assets-v1/784984e8-7389-4dfb-b0a2-94e49933e2bf/image-374d5ffc9c34d1.jpg')"></div>
+<div class="bg-gray-400 overflow-hidden bg-cover" style="background-image: url('/__l5e/assets-v1/4e35d340-78d9-47aa-9837-0212160c7759/image-ddbce647731c68.jpg')"></div>
+<div class="bg-gray-400 overflow-hidden bg-cover" style="background-image: url('/__l5e/assets-v1/9d7b96d6-2832-46bb-bd28-0a806265582f/image-dae247756c625a.jpg')"></div>
+<div class="bg-gray-400 overflow-hidden bg-cover" style="background-image: url('/__l5e/assets-v1/a5cb0f96-ce25-48ff-bf2f-4dd9e2dec373/image-9b3f02261b2750.jpg')"></div>
+</div>
+<span class="absolute top-0 right-0 w-2.5 h-2.5 bg-[#ff4d4f] rounded-full border-2 border-white"></span>
+</div>
+<div class="flex-1 min-w-0 pr-1">
+<div class="flex justify-between items-baseline mb-0.5">
+<div class="flex items-center space-x-1.5 truncate">
+<span class="font-bold text-[#1f2937] text-[15px] truncate">moumita singh、Herwin</span>
+<span class="pin-indicator hidden items-center justify-center text-primary bg-primary/10 rounded-full w-4 h-4 ml-0.5" title="Pinned">
+<svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24"><path d="M12 2l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z"></path></svg>
+</span>
+</div>
+<span class="text-xs text-gray-400 font-normal shrink-0 ml-2">13:28:30</span>
+</div>
+<div class="flex items-center justify-between">
+<p class="text-xs text-gray-500 truncate leading-relaxed">
+          [6 messages]<span class="font-semibold text-gray-700">Captain★:</span> [Voice Room]lo...
+        </p>
+<!-- Muted Bell Icon -->
+<svg class="w-3.5 h-3.5 text-gray-400 shrink-0 ml-1 fill-current" viewBox="0 0 20 20">
+<path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"></path>
+<line stroke="currentColor" stroke-width="2" x1="2" x2="18" y1="2" y2="18"></line>
+</svg>
+</div>
+</div>
+</div>
+</div>
+<div class="hidden flex-col items-center justify-center py-16 text-center select-none" id="filter-empty-state"><div class="w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mb-3"><svg class="w-7 h-7 stroke-current fill-none" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="8" x2="16" y1="15" y2="15"></line><line x1="9" x2="9.01" y1="9" y2="9"></line><line x1="15" x2="15.01" y1="9" y2="9"></line></svg></div><p class="text-sm font-bold text-slate-700">No chats found</p><p class="text-xs text-slate-400 mt-1">Try switching to another tab or starting a new conversation.</p></div></div>
+</main>
+<!-- END: ChatListContainer -->
+<!-- Floating Undo Notification Toast Banner -->
+<div class="absolute bottom-[72px] left-4 right-4 bg-slate-900/95 backdrop-blur-md text-white px-4 py-2.5 rounded-xl shadow-xl z-50 flex items-center justify-between transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none" id="undo-toast">
+<div class="flex items-center space-x-2 text-xs font-medium">
+<div class="w-5 h-5 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center">
+<svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M9 3v1H4v2h1v13a2 2 0 002 2h10a2 2 0 002-2V6h1V4h-5V3H9z"></path></svg>
+</div>
+<span id="toast-message">Chat deleted</span>
+</div>
+<button class="text-xs font-bold text-sky-400 hover:text-sky-300 px-2 py-1 rounded bg-white/10 active:scale-95 transition cursor-pointer" id="toast-undo-btn">
+    Undo
+  </button>
+</div>
+<!-- BEGIN: FloatingGiftPackWidget -->
+<!-- Positioned over bottom right before dock -->
+<div class="absolute bottom-[66px] right-3.5 flex flex-col items-center pointer-events-auto z-40 cursor-pointer transition transform active:scale-95">
+<!-- 3D Golden Box Icon Graphic -->
+<div class="relative w-16 h-14 flex items-center justify-center drop-shadow-md">
+<!-- Gift Graphic with gold sheen & bow -->
+<div class="text-4xl filter drop-shadow">🎁</div>
+<span class="absolute bottom-1 bg-gradient-to-r from-amber-400 via-yellow-200 to-amber-500 text-amber-950 font-black text-[9px] px-1.5 py-0.2 rounded-full tracking-tighter uppercase shadow">
+          Gift Pack
+        </span>
+</div>
+<!-- Countdown timer badge -->
+<div class="bg-black/70 backdrop-blur-xs text-white text-[10px] font-medium px-2 py-0.5 rounded-full flex items-center space-x-1 mt-0.5">
+<svg class="w-2.5 h-2.5 fill-current text-gray-300" viewBox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+<span class="tracking-tight font-mono text-[9.5px]">13:28:30</span>
+</div>
+</div>
+<!-- END: FloatingGiftPackWidget -->
+<!-- BEGIN: BottomNavigation -->
+<div class="hidden w-full bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-2 justify-around items-center shrink-0 z-40 shadow-xl transition-all select-none" id="batch-action-bar"><button class="flex flex-col items-center justify-center flex-1 py-1 text-slate-700 hover:text-primary transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed" id="batch-pin-btn"><svg class="w-5 h-5 mb-0.5 stroke-current fill-none" stroke-width="2" viewBox="0 0 24 24"><path d="M12 17v5M9 2h6l-1 5 3 4v2H7v-2l3-4-1-5z" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="text-[11px] font-semibold">Pin</span></button><button class="flex flex-col items-center justify-center flex-1 py-1 text-slate-700 hover:text-[#18cfd9] transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed" id="batch-read-btn"><svg class="w-5 h-5 mb-0.5 stroke-current fill-none" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="text-[11px] font-semibold">Mark Read</span></button><button class="flex flex-col items-center justify-center flex-1 py-1 text-rose-600 hover:text-red-700 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed" id="batch-delete-btn"><svg class="w-5 h-5 mb-0.5 stroke-current fill-none" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="text-[11px] font-semibold" id="batch-delete-label">Delete (0)</span></button></div><nav class="w-full bg-white border-t border-slate-100 px-3 py-1 flex justify-around items-center shrink-0 z-30 select-none shadow-[0_-3px_10px_rgba(0,0,0,0.02)]">
+<!-- Tab 1: BroUp (Game controller) -->
+<button class="flex flex-col items-center justify-center flex-1 py-1 text-slate-400 hover:text-slate-600 transition cursor-pointer" type="button">
+<div class="relative">
+<svg class="w-7 h-7 stroke-current fill-none" stroke-width="1.8" viewBox="0 0 24 24">
+<rect height="12" rx="6" width="20" x="2" y="6"></rect>
+<path d="M6 12h4m-2-2v4m7-2h.01m3 0h.01"></path>
+</svg>
+</div>
+<span class="text-[11px] font-medium mt-0.5 text-gray-500">BroUp</span>
+</button>
+<!-- Tab 2: Voice Room -->
+<button class="flex flex-col items-center justify-center flex-1 py-1 text-slate-400 hover:text-slate-600 transition cursor-pointer" type="button">
+<div class="relative">
+<!-- House with soundwaves -->
+<svg class="w-7 h-7 stroke-current fill-none" stroke-width="1.8" viewBox="0 0 24 24">
+<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="text-[11px] font-medium mt-0.5 text-gray-500">Voice Room</span>
+</button>
+<!-- Tab 3: Chats (ACTIVE) -->
+<button class="flex flex-col items-center justify-center flex-1 py-1 text-[#18cfd9] transition cursor-pointer" type="button">
+<div class="relative">
+<!-- Active filled/styled chat bubble -->
+<div class="w-7 h-7 bg-[#2ad3dd] rounded-[10px] flex items-center justify-center shadow-xs">
+<svg class="w-4 h-4 text-white fill-current" viewBox="0 0 24 24">
+<path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"></path>
+</svg>
+</div>
+<!-- Red unread badge "56" -->
+<span class="absolute -top-1.5 -right-3 bg-[#ff4d4f] text-white text-[10px] font-bold rounded-full px-1 py-0.2 min-w-[17px] h-[17px] flex items-center justify-center border-2 border-white leading-none">
+            56
+          </span>
+</div>
+<span class="text-[11px] font-bold mt-0.5 text-black">Chats</span>
+</button>
+<!-- Tab 4: Discover -->
+<button class="flex flex-col items-center justify-center flex-1 py-1 text-slate-400 hover:text-slate-600 transition cursor-pointer" type="button">
+<div class="relative">
+<!-- Compass Icon -->
+<svg class="w-7 h-7 stroke-current fill-none" stroke-width="1.8" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+</svg>
+<!-- Notification Red Dot -->
+<span class="absolute top-0 right-0 w-2.5 h-2.5 bg-[#ff4d4f] rounded-full border-2 border-white"></span>
+</div>
+<span class="text-[11px] font-medium mt-0.5 text-gray-500">Discover</span>
+</button>
+<!-- Tab 5: Me -->
+<button class="flex flex-col items-center justify-center flex-1 py-1 text-slate-400 hover:text-slate-600 transition cursor-pointer" type="button">
+<div class="relative">
+<!-- User Profile Icon -->
+<svg class="w-7 h-7 stroke-current fill-none" stroke-width="1.8" viewBox="0 0 24 24">
+<path d="M16 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="12" cy="7" r="4"></circle>
+</svg>
+<!-- Notification Red Dot -->
+<span class="absolute top-0 right-0.5 w-2.5 h-2.5 bg-[#ff4d4f] rounded-full border-2 border-white"></span>
+</div>
+<span class="text-[11px] font-medium mt-0.5 text-gray-500">Me</span>
+</button>
+</nav>
+<!-- END: BottomNavigation -->
+<!-- BEGIN: AndroidSystemNavBar -->
+<!-- 3-Button Navigation bar (Square, Circle, Back Triangle) -->
+<div class="w-full h-11 bg-white flex justify-around items-center px-12 shrink-0 select-none border-t border-slate-50">
+<!-- Task switcher (Square) -->
+<div class="w-4 h-4 rounded-[3.5px] border-2 border-gray-600 flex items-center justify-center cursor-pointer"></div>
+<!-- Home (Circle with inner ring) -->
+<div class="w-5 h-5 rounded-full border-2 border-gray-600 flex items-center justify-center cursor-pointer">
+<div class="w-2.5 h-2.5 rounded-full border border-gray-600"></div>
+</div>
+<!-- Back (Triangle pointing left) -->
+<div class="cursor-pointer">
+<svg class="w-4 h-4 text-gray-600 fill-current" viewBox="0 0 24 24">
+<polygon points="18,4 6,12 18,20"></polygon>
+</svg>
+</div>
+</div>
+<!-- END: AndroidSystemNavBar -->
+</div>
+<!-- END: PhoneFrame -->
+<script>
+  (function initSwipeActions() {
+    const listWrapper = document.getElementById('chat-items-wrapper');
+    const toast = document.getElementById('undo-toast');
+    const toastUndoBtn = document.getElementById('toast-undo-btn');
+    const toastMsg = document.getElementById('toast-message');
+    const toggleDemoBtn = document.getElementById('toggle-demo-swipe');
+
+    const ACTION_WIDTH = 128; // width of two 64px buttons
+    let activeOpenRow = document.querySelector('[data-chat-id="chat-2"]'); // Start with chat-2 open as demo
+    let lastDeletedInfo = null;
+    let toastTimeout = null;
+
+    // Helper: close a specific swiped row
+    function closeRow(row) {
+      if (!row) return;
+      const swipeContent = row.querySelector('.swipe-content');
+      if (swipeContent) {
+        swipeContent.style.transform = 'translateX(0px)';
+      }
+      if (activeOpenRow === row) {
+        activeOpenRow = null;
+      }
+    }
+
+    // Helper: open a specific swiped row
+    function openRow(row) {
+      if (!row) return;
+      if (activeOpenRow && activeOpenRow !== row) {
+        closeRow(activeOpenRow);
+      }
+      const swipeContent = row.querySelector('.swipe-content');
+      if (swipeContent) {
+        swipeContent.style.transform = `translateX(-${ACTION_WIDTH}px)`;
+      }
+      activeOpenRow = row;
+    }
+
+    // Toggle demo button
+    if (toggleDemoBtn) {
+      toggleDemoBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const demoRow = document.querySelector('[data-chat-id="chat-2"]') || document.querySelector('.row-wrapper');
+        if (demoRow) {
+          const content = demoRow.querySelector('.swipe-content');
+          const isOpened = content && content.style.transform.includes('-128');
+          if (isOpened) {
+            closeRow(demoRow);
+          } else {
+            openRow(demoRow);
+          }
+        }
+      });
+    }
+
+    // Show toast banner
+    function showToast(name, undoCallback) {
+      clearTimeout(toastTimeout);
+      toastMsg.textContent = `Deleted "${name}"`;
+      toast.classList.remove('opacity-0', 'translate-y-24', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+
+      toastUndoBtn.onclick = () => {
+        if (undoCallback) undoCallback();
+        hideToast();
+      };
+
+      toastTimeout = setTimeout(() => {
+        hideToast();
+      }, 4000);
+    }
+
+    function hideToast() {
+      toast.classList.add('opacity-0', 'translate-y-24', 'pointer-events-none');
+      toast.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+    }
+
+    // Setup interactive touch and mouse dragging on a row wrapper
+    function attachSwipeBehavior(row) {
+      const content = row.querySelector('.swipe-content');
+      const pinBtn = row.querySelector('.pin-action-btn');
+      const deleteBtn = row.querySelector('.delete-action-btn');
+      const pinLabel = row.querySelector('.pin-label');
+      const pinIndicator = row.querySelector('.pin-indicator');
+
+      let startX = 0;
+      let currentX = 0;
+      let startTranslate = 0;
+      let isDragging = false;
+      let dragThresholdMet = false;
+
+      function getTranslateX() {
+        const tr = content.style.transform;
+        const match = tr.match(/translateX\((-?\d+(?:\.\d+)?)px\)/);
+        return match ? parseFloat(match[1]) : 0;
+      }
+
+      function onStart(x) {
+        if (activeOpenRow && activeOpenRow !== row) {
+          closeRow(activeOpenRow);
+        }
+        startX = x;
+        currentX = x;
+        startTranslate = getTranslateX();
+        isDragging = true;
+        dragThresholdMet = false;
+        content.classList.add('dragging');
+      }
+
+      function onMove(x) {
+        if (!isDragging) return;
+        const delta = x - startX;
+        if (Math.abs(delta) > 5) {
+          dragThresholdMet = true;
+        }
+        let nextTranslate = startTranslate + delta;
+        // Limit dragging bounds: cannot drag right beyond 0, max left with slight rubber banding
+        if (nextTranslate > 0) {
+          nextTranslate = nextTranslate * 0.15;
+        } else if (nextTranslate < -ACTION_WIDTH) {
+          nextTranslate = -ACTION_WIDTH + (nextTranslate + ACTION_WIDTH) * 0.25;
+        }
+        content.style.transform = `translateX(${nextTranslate}px)`;
+      }
+
+      function onEnd() {
+        if (!isDragging) return;
+        isDragging = false;
+        content.classList.remove('dragging');
+        const currentTranslate = getTranslateX();
+
+        if (currentTranslate < -ACTION_WIDTH / 2.5) {
+          openRow(row);
+        } else {
+          closeRow(row);
+        }
+      }
+
+      // Touch events
+      content.addEventListener('touchstart', (e) => {
+        onStart(e.touches[0].clientX);
+      }, { passive: true });
+
+      content.addEventListener('touchmove', (e) => {
+        onMove(e.touches[0].clientX);
+      }, { passive: true });
+
+      content.addEventListener('touchend', onEnd);
+      content.addEventListener('touchcancel', onEnd);
+
+      // Mouse drag events for testing on desktop
+      content.addEventListener('mousedown', (e) => {
+        onStart(e.clientX);
+        function onMouseMove(e) {
+          onMove(e.clientX);
+        }
+        function onMouseUp() {
+          window.removeEventListener('mousemove', onMouseMove);
+          window.removeEventListener('mouseup', onMouseUp);
+          onEnd();
+        }
+        window.addEventListener('mousemove', onMouseMove);
+        window.addEventListener('mouseup', onMouseUp);
+      });
+
+      // Clicking row when opened closes it
+      content.addEventListener('click', (e) => {
+        if (activeOpenRow === row && !dragThresholdMet) {
+          e.stopPropagation();
+          closeRow(row);
+        }
+      });
+
+      // Pin action handler
+      pinBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isPinned = row.getAttribute('data-pinned') === 'true';
+        const newPinnedState = !isPinned;
+        row.setAttribute('data-pinned', newPinnedState);
+
+        if (newPinnedState) {
+          pinLabel.textContent = 'Unpin';
+          pinIndicator.classList.remove('hidden');
+          pinIndicator.classList.add('inline-flex');
+          row.classList.add('bg-primary/5');
+          content.classList.add('!bg-slate-50/80');
+          // Move pinned row to top of the list container
+          listWrapper.prepend(row);
+        } else {
+          pinLabel.textContent = 'Pin';
+          pinIndicator.classList.remove('inline-flex');
+          pinIndicator.classList.add('hidden');
+          row.classList.remove('bg-primary/5');
+          content.classList.remove('!bg-slate-50/80');
+        }
+        closeRow(row);
+      });
+
+      // Delete action handler
+      deleteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeRow(row);
+
+        const chatName = row.querySelector('.font-bold.text-\\[\\#1f2937\\]')?.textContent?.trim() || 'Chat';
+        const parent = row.parentElement;
+        const nextSibling = row.nextSibling;
+
+        row.classList.add('deleting');
+
+        setTimeout(() => {
+          if (row.parentNode) {
+            row.style.display = 'none';
+          }
+          showToast(chatName, () => {
+            // Undo restoration
+            row.style.display = '';
+            row.classList.remove('deleting');
+            if (nextSibling && nextSibling.parentNode === parent) {
+              parent.insertBefore(row, nextSibling);
+            } else {
+              parent.appendChild(row);
+            }
+          });
+        }, 320);
+      });
+    }
+
+    // Attach to all existing rows
+    const allRows = document.querySelectorAll('.row-wrapper');
+    allRows.forEach(row => attachSwipeBehavior(row));
+
+    // Global tap outside to close active swipe
+    document.addEventListener('click', (e) => {
+      if (activeOpenRow && !activeOpenRow.contains(e.target)) {
+        closeRow(activeOpenRow);
+      }
+    });
+  })();
+</script>
+<script>(function initMultiSelectMode() { const enterBtn = document.getElementById('enter-select-mode-btn'); const exitBtn = document.getElementById('exit-select-mode-btn'); const doneBtn = document.getElementById('done-select-mode-btn'); const toggleAllBtn = document.getElementById('toggle-select-all-btn'); const multiHeader = document.getElementById('multi-select-header'); const batchBar = document.getElementById('batch-action-bar'); const bottomNav = document.querySelector('nav.w-full.bg-white.border-t'); const giftPack = document.querySelector('.bottom-\[66px\].right-3\.5'); const counterBadge = document.getElementById('selected-counter-badge'); const batchDeleteBtn = document.getElementById('batch-delete-btn'); const batchDeleteLabel = document.getElementById('batch-delete-label'); const batchPinBtn = document.getElementById('batch-pin-btn'); const batchReadBtn = document.getElementById('batch-read-btn'); const toast = document.getElementById('undo-toast'); const toastMsg = document.getElementById('toast-message'); const toastUndoBtn = document.getElementById('toast-undo-btn'); let isSelectMode = false; let toastTimer = null; function getVisibleRows() { return Array.from(document.querySelectorAll('.row-wrapper')).filter(r => r.style.display !== 'none'); } function updateCounter() { const visible = getVisibleRows(); const selected = visible.filter(r => r.getAttribute('data-selected') === 'true'); const count = selected.length; counterBadge.textContent = `${count} Selected`; batchDeleteLabel.textContent = `Delete (${count})`; const hasSelection = count > 0; batchDeleteBtn.disabled = !hasSelection; batchPinBtn.disabled = !hasSelection; batchReadBtn.disabled = !hasSelection; if (hasSelection) { batchDeleteBtn.classList.remove('opacity-40', 'cursor-not-allowed'); batchPinBtn.classList.remove('opacity-40', 'cursor-not-allowed'); batchReadBtn.classList.remove('opacity-40', 'cursor-not-allowed'); } else { batchDeleteBtn.classList.add('opacity-40', 'cursor-not-allowed'); batchPinBtn.classList.add('opacity-40', 'cursor-not-allowed'); batchReadBtn.classList.add('opacity-40', 'cursor-not-allowed'); } const allSelected = visible.length > 0 && selected.length === visible.length; toggleAllBtn.textContent = allSelected ? 'Deselect All' : 'Select All'; } function toggleRowSelection(row, force) { const current = row.getAttribute('data-selected') === 'true'; const next = typeof force === 'boolean' ? force : !current; row.setAttribute('data-selected', next); const cbContainer = row.querySelector('.select-checkbox-container'); const cb = row.querySelector('.chat-checkbox'); const icon = row.querySelector('.checkmark-icon'); const content = row.querySelector('.swipe-content'); if (next) { cb.classList.remove('border-slate-300', 'bg-white'); cb.classList.add('border-primary', 'bg-primary'); icon.classList.remove('hidden'); content.classList.add('bg-primary/10', 'border-primary/20'); } else { cb.classList.add('border-slate-300', 'bg-white'); cb.classList.remove('border-primary', 'bg-primary'); icon.classList.add('hidden'); content.classList.remove('bg-primary/10', 'border-primary/20'); } updateCounter(); } function setSelectMode(active) { isSelectMode = active; document.querySelectorAll('.swipe-content').forEach(c => { c.style.transform = 'translateX(0px)'; }); if (active) { multiHeader.classList.remove('hidden'); multiHeader.classList.add('flex'); batchBar.classList.remove('hidden'); batchBar.classList.add('flex'); bottomNav.classList.add('hidden'); if (giftPack) { giftPack.classList.add('opacity-0', 'pointer-events-none'); } document.querySelectorAll('.select-checkbox-container').forEach(el => { el.classList.remove('hidden'); el.classList.add('flex'); }); updateCounter(); } else { multiHeader.classList.add('hidden'); multiHeader.classList.remove('flex'); batchBar.classList.add('hidden'); batchBar.classList.remove('flex'); bottomNav.classList.remove('hidden'); if (giftPack) { giftPack.classList.remove('opacity-0', 'pointer-events-none'); } document.querySelectorAll('.select-checkbox-container').forEach(el => { el.classList.add('hidden'); el.classList.remove('flex'); }); getVisibleRows().forEach(r => toggleRowSelection(r, false)); } } if (enterBtn) enterBtn.addEventListener('click', () => setSelectMode(true)); if (exitBtn) exitBtn.addEventListener('click', () => setSelectMode(false)); if (doneBtn) doneBtn.addEventListener('click', () => setSelectMode(false)); if (toggleAllBtn) { toggleAllBtn.addEventListener('click', () => { const visible = getVisibleRows(); const anyUnselected = visible.some(r => r.getAttribute('data-selected') !== 'true'); visible.forEach(r => toggleRowSelection(r, anyUnselected)); }); } document.addEventListener('click', (e) => { if (!isSelectMode) return; const row = e.target.closest('.row-wrapper'); if (row && !e.target.closest('#batch-action-bar') && !e.target.closest('#multi-select-header')) { e.preventDefault(); e.stopPropagation(); toggleRowSelection(row); } }, true); function showBanner(msg, undoFn) { clearTimeout(toastTimer); toastMsg.textContent = msg; toast.classList.remove('opacity-0', 'translate-y-24', 'pointer-events-none'); toast.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto'); toastUndoBtn.onclick = () => { if (undoFn) undoFn(); toast.classList.add('opacity-0', 'translate-y-24', 'pointer-events-none'); toast.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto'); }; toastTimer = setTimeout(() => { toast.classList.add('opacity-0', 'translate-y-24', 'pointer-events-none'); toast.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto'); }, 4000); } batchDeleteBtn.addEventListener('click', () => { const selectedRows = getVisibleRows().filter(r => r.getAttribute('data-selected') === 'true'); if (selectedRows.length === 0) return; const count = selectedRows.length; selectedRows.forEach(r => { r.classList.add('deleting'); }); setTimeout(() => { selectedRows.forEach(r => { r.style.display = 'none'; r.classList.remove('deleting'); }); setSelectMode(false); showBanner(`${count} chats deleted`, () => { selectedRows.forEach(r => { r.style.display = ''; toggleRowSelection(r, false); }); }); }, 300); }); batchPinBtn.addEventListener('click', () => { const selectedRows = getVisibleRows().filter(r => r.getAttribute('data-selected') === 'true'); if (selectedRows.length === 0) return; const wrapper = document.getElementById('chat-items-wrapper'); selectedRows.reverse().forEach(row => { row.setAttribute('data-pinned', 'true'); const indicator = row.querySelector('.pin-indicator'); if (indicator) { indicator.classList.remove('hidden'); indicator.classList.add('inline-flex'); } const pinLabel = row.querySelector('.pin-label'); if (pinLabel) pinLabel.textContent = 'Unpin'; wrapper.prepend(row); }); setSelectMode(false); showBanner(`${selectedRows.length} chats pinned`); }); batchReadBtn.addEventListener('click', () => { const selectedRows = getVisibleRows().filter(r => r.getAttribute('data-selected') === 'true'); if (selectedRows.length === 0) return; selectedRows.forEach(row => { const badge = row.querySelector('.rounded-full.bg-\[\#ff4d4f\]'); if (badge) badge.classList.add('hidden'); const dot = row.querySelector('span.w-2\.5.h-2\.5.bg-\[\#ff4d4f\]'); if (dot) dot.classList.add('hidden'); }); setSelectMode(false); showBanner(`${selectedRows.length} chats marked as read`); }); })();</script>
+
+<script>(function initFilterTabs() { const tabButtons = document.querySelectorAll('.filter-tab-btn'); const rows = document.querySelectorAll('.row-wrapper'); const emptyState = document.getElementById('filter-empty-state'); function applyFilter(filter) { tabButtons.forEach(btn => { const isActive = btn.getAttribute('data-filter') === filter; if (isActive) { btn.className = 'filter-tab-btn flex items-center space-x-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all bg-primary text-white shadow-xs cursor-pointer'; const countSpan = btn.querySelector('span:nth-child(2)'); if (countSpan && filter !== 'unread') { countSpan.className = 'bg-white/20 text-white text-[10px] px-1.5 py-0.2 rounded-full font-bold leading-tight'; } } else { btn.className = 'filter-tab-btn flex items-center space-x-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all cursor-pointer'; const countSpan = btn.querySelector('span:nth-child(2)'); if (countSpan && btn.getAttribute('data-filter') !== 'unread') { countSpan.className = 'bg-slate-200 text-slate-700 text-[10px] px-1.5 py-0.2 rounded-full font-bold leading-tight'; } } }); let visibleCount = 0; rows.forEach(row => { const categories = (row.getAttribute('data-category') || '').split(' '); const isMatch = filter === 'all' || categories.includes(filter); if (isMatch) { row.style.display = ''; visibleCount++; } else { row.style.display = 'none'; const swipe = row.querySelector('.swipe-content'); if (swipe) swipe.style.transform = 'translateX(0px)'; } }); if (emptyState) { if (visibleCount === 0) { emptyState.classList.remove('hidden'); emptyState.classList.add('flex'); } else { emptyState.classList.add('hidden'); emptyState.classList.remove('flex'); } } } tabButtons.forEach(btn => { btn.addEventListener('click', (e) => { e.stopPropagation(); const filter = btn.getAttribute('data-filter'); applyFilter(filter); }); }); })();</script></body></html>

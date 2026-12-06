@@ -1,0 +1,484 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<title>BroUp - Voice &amp; Video Room</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS v3 with forms & container queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            app: {
+              bg: '#1E1D1B',
+              card: '#0F1012',
+              seatGold: '#C69749',
+              goldBorder: '#D4A359',
+              tealBtn: '#152229',
+              tealText: '#2DD4BF',
+              msgBg: 'rgba(46, 44, 41, 0.78)',
+              pillBg: 'rgba(255, 255, 255, 0.1)',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom CSS Styles -->
+<style data-purpose="layout-and-scroll">
+    /* Hide scrollbars for clean native look */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Seat ripple animation on active */
+    .seat-tap:active {
+      transform: scale(0.92);
+      transition: transform 0.1s ease-in-out;
+    }
+
+    /* Modal transition helpers */
+    .drawer-backdrop {
+      background-color: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+    }
+  </style>
+<!-- END: Custom CSS Styles -->
+</head>
+<body class="bg-black text-white font-sans antialiased select-none flex justify-center items-center min-h-screen">
+<!-- BEGIN: Phone Frame / Container -->
+<div class="relative w-full max-w-[412px] h-[890px] max-h-[100dvh] bg-[#1E1D1B] flex flex-col justify-between overflow-hidden shadow-2xl border border-white/5 sm:rounded-[36px]" data-purpose="mobile-viewport">
+<!-- BEGIN: System Status Bar -->
+<header class="w-full pt-3 px-5 pb-1 flex justify-between items-center text-xs font-semibold text-white/90 z-20" data-purpose="system-status-bar">
+<!-- Time -->
+<span class="tracking-tight text-[13px]">6:16</span>
+<!-- Right Status Icons -->
+<div class="flex items-center space-x-1.5">
+<!-- Cellular Signal Icon -->
+<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+<path d="M2 22h20V2L2 22z" fill="currentColor"></path>
+</svg>
+<!-- VoLTE / WiFi Icon -->
+<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+<path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98A16.88 16.88 0 0 0 12 4z"></path>
+</svg>
+<!-- Battery Icon with 9% text -->
+<div class="flex items-center space-x-0.5">
+<span class="text-[10px] font-bold">9%</span>
+<div class="w-4 h-2.5 border border-white/80 rounded-sm p-0.5 flex items-center">
+<div class="h-full bg-red-500 w-[20%] rounded-2xs"></div>
+</div>
+</div>
+</div>
+</header>
+<!-- END: System Status Bar -->
+<!-- BEGIN: Top Navigation Header -->
+<nav class="w-full px-3 py-1 flex items-center justify-between z-20" data-purpose="room-navigation-header">
+<!-- Left: Back Arrow + Room Pill -->
+<div class="flex items-center space-x-2">
+<button aria-label="Go back" class="p-1 rounded-full text-white/90 hover:bg-white/10 active:scale-95 transition" id="backButton" type="button">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24">
+<polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+</button>
+<!-- Room Title & ID Badge -->
+<div class="flex flex-col bg-white/10 backdrop-blur-md px-3 py-1 rounded-full border border-white/5 cursor-pointer hover:bg-white/15 transition">
+<div class="flex items-center space-x-1">
+<span class="text-[14px] font-bold tracking-wide leading-tight">BroUp</span>
+<svg class="w-3.5 h-3.5 text-white/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="text-[10px] text-white/60 font-medium leading-none">Video ID: 1615529</span>
+</div>
+</div>
+<!-- Right: Online Users Count & More Menu -->
+<div class="flex items-center space-x-2">
+<div class="flex items-center justify-center w-7 h-7 bg-white/10 backdrop-blur-md rounded-full border border-white/5 text-[12px] font-semibold text-white/90">
+          1
+        </div>
+<button aria-label="Room options" class="flex items-center justify-center w-7 h-7 bg-white/10 backdrop-blur-md rounded-full border border-white/5 text-white/90 hover:bg-white/20 active:scale-95 transition" id="menuButton" type="button">
+<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+<circle cx="5" cy="12" r="2"></circle>
+<circle cx="12" cy="12" r="2"></circle>
+<circle cx="19" cy="12" r="2"></circle>
+</svg>
+</button>
+</div>
+</nav>
+<!-- END: Top Navigation Header -->
+<!-- BEGIN: Main Scrollable Content Area -->
+<main class="flex-1 overflow-y-auto no-scrollbar px-3 pt-2 pb-2 flex flex-col justify-start relative" data-purpose="room-interactive-body">
+<!-- BEGIN: YouTube Watch Together Card -->
+<section class="w-full bg-[#0F1012] rounded-2xl p-4 border border-white/[0.08] shadow-lg flex flex-col items-center justify-between min-h-[175px] relative overflow-hidden" data-purpose="youtube-player-card">
+<!-- Top Left YouTube Logo -->
+<div class="self-start flex items-center space-x-1.5 mb-2">
+<!-- Official Style YouTube Pill Logo -->
+<div class="w-6 h-4 bg-[#FF0000] rounded-sm flex items-center justify-center shadow">
+<svg class="w-2.5 h-2.5 fill-white ml-0.5" viewBox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</div>
+<span class="text-white font-extrabold text-[15px] tracking-tighter">YouTube</span>
+</div>
+<!-- Center Guide Prompt -->
+<div class="text-center px-4 my-auto">
+<p class="text-[13.5px] leading-snug text-[#E5E7EB] font-normal max-w-[280px] mx-auto">
+            Choose a YouTube video to watch and chat with friends in the whole room
+          </p>
+</div>
+<!-- Call To Action: Add Video Button -->
+<button class="mt-2 bg-[#152229] hover:bg-[#1a2d36] active:scale-95 transition px-6 py-2 rounded-full border border-[#2DD4BF]/20 shadow-sm flex items-center justify-center" id="addVideoBtn" type="button">
+<span class="text-[#2DD4BF] text-[13.5px] font-medium tracking-wide">Add video</span>
+</button>
+</section>
+<!-- END: YouTube Watch Together Card -->
+<!-- BEGIN: 12-Mic Seat Grid (2 Rows of 6 Columns) -->
+<section class="w-full mt-4 px-1" data-purpose="speaker-seat-matrix">
+<div class="grid grid-cols-6 gap-x-2 gap-y-3 justify-items-center">
+<!-- Row 1: Seat 1 (Active Host / Sandy) -->
+<div class="flex flex-col items-center seat-tap cursor-pointer" data-seat-index="1">
+<div class="relative w-[46px] h-[46px] rounded-full p-[1.5px] bg-[#D4A359] shadow-sm">
+<img alt="sandy avatar" class="w-full h-full rounded-full object-cover" src="/__l5e/assets-v1/72e2b488-0d6b-404b-9ba0-6dbdbb11c0c7/image-fd44c553d44f94.jpg">
+</div>
+<span class="mt-1 text-[10px] text-white/90 truncate max-w-[50px] font-normal leading-none tracking-tight flex items-center justify-center">
+              sandy🥀
+            </span>
+</div>
+<!-- Row 1: Seats 2 to 6 (Empty Seats) -->
+<div class="flex flex-col items-center seat-tap cursor-pointer" data-seat-index="2">
+<div class="w-[46px] h-[46px] rounded-full border border-[#C69749] bg-[rgba(45,42,38,0.55)] flex items-center justify-center">
+<svg class="w-4 h-4 text-[#D4A359]/70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<line x1="12" x2="12" y1="5" y2="19"></line>
+<line x1="5" x2="19" y1="12" y2="12"></line>
+</svg>
+</div>
+</div>
+<div class="flex flex-col items-center seat-tap cursor-pointer" data-seat-index="3">
+<div class="w-[46px] h-[46px] rounded-full border border-[#C69749] bg-[rgba(45,42,38,0.55)] flex items-center justify-center">
+<svg class="w-4 h-4 text-[#D4A359]/70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<line x1="12" x2="12" y1="5" y2="19"></line>
+<line x1="5" x2="19" y1="12" y2="12"></line>
+</svg>
+</div>
+</div>
+<div class="flex flex-col items-center seat-tap cursor-pointer" data-seat-index="4">
+<div class="w-[46px] h-[46px] rounded-full border border-[#C69749] bg-[rgba(45,42,38,0.55)] flex items-center justify-center">
+<svg class="w-4 h-4 text-[#D4A359]/70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<line x1="12" x2="12" y1="5" y2="19"></line>
+<line x1="5" x2="19" y1="12" y2="12"></line>
+</svg>
+</div>
+</div>
+<div class="flex flex-col items-center seat-tap cursor-pointer" data-seat-index="5">
+<div class="w-[46px] h-[46px] rounded-full border border-[#C69749] bg-[rgba(45,42,38,0.55)] flex items-center justify-center">
+<svg class="w-4 h-4 text-[#D4A359]/70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<line x1="12" x2="12" y1="5" y2="19"></line>
+<line x1="5" x2="19" y1="12" y2="12"></line>
+</svg>
+</div>
+</div>
+<div class="flex flex-col items-center seat-tap cursor-pointer" data-seat-index="6">
+<div class="w-[46px] h-[46px] rounded-full border border-[#C69749] bg-[rgba(45,42,38,0.55)] flex items-center justify-center">
+<svg class="w-4 h-4 text-[#D4A359]/70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<line x1="12" x2="12" y1="5" y2="19"></line>
+<line x1="5" x2="19" y1="12" y2="12"></line>
+</svg>
+</div>
+</div>
+<!-- Row 2: Seats 7 to 12 (Empty Seats) -->
+<div class="flex flex-col items-center seat-tap cursor-pointer" data-seat-index="7">
+<div class="w-[46px] h-[46px] rounded-full border border-[#C69749] bg-[rgba(45,42,38,0.55)] flex items-center justify-center">
+<svg class="w-4 h-4 text-[#D4A359]/70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<line x1="12" x2="12" y1="5" y2="19"></line>
+<line x1="5" x2="19" y1="12" y2="12"></line>
+</svg>
+</div>
+</div>
+<div class="flex flex-col items-center seat-tap cursor-pointer" data-seat-index="8">
+<div class="w-[46px] h-[46px] rounded-full border border-[#C69749] bg-[rgba(45,42,38,0.55)] flex items-center justify-center">
+<svg class="w-4 h-4 text-[#D4A359]/70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<line x1="12" x2="12" y1="5" y2="19"></line>
+<line x1="5" x2="19" y1="12" y2="12"></line>
+</svg>
+</div>
+</div>
+<div class="flex flex-col items-center seat-tap cursor-pointer" data-seat-index="9">
+<div class="w-[46px] h-[46px] rounded-full border border-[#C69749] bg-[rgba(45,42,38,0.55)] flex items-center justify-center">
+<svg class="w-4 h-4 text-[#D4A359]/70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<line x1="12" x2="12" y1="5" y2="19"></line>
+<line x1="5" x2="19" y1="12" y2="12"></line>
+</svg>
+</div>
+</div>
+<div class="flex flex-col items-center seat-tap cursor-pointer" data-seat-index="10">
+<div class="w-[46px] h-[46px] rounded-full border border-[#C69749] bg-[rgba(45,42,38,0.55)] flex items-center justify-center">
+<svg class="w-4 h-4 text-[#D4A359]/70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<line x1="12" x2="12" y1="5" y2="19"></line>
+<line x1="5" x2="19" y1="12" y2="12"></line>
+</svg>
+</div>
+</div>
+<div class="flex flex-col items-center seat-tap cursor-pointer" data-seat-index="11">
+<div class="w-[46px] h-[46px] rounded-full border border-[#C69749] bg-[rgba(45,42,38,0.55)] flex items-center justify-center">
+<svg class="w-4 h-4 text-[#D4A359]/70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<line x1="12" x2="12" y1="5" y2="19"></line>
+<line x1="5" x2="19" y1="12" y2="12"></line>
+</svg>
+</div>
+</div>
+<div class="flex flex-col items-center seat-tap cursor-pointer" data-seat-index="12">
+<div class="w-[46px] h-[46px] rounded-full border border-[#C69749] bg-[rgba(45,42,38,0.55)] flex items-center justify-center">
+<svg class="w-4 h-4 text-[#D4A359]/70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<line x1="12" x2="12" y1="5" y2="19"></line>
+<line x1="5" x2="19" y1="12" y2="12"></line>
+</svg>
+</div>
+</div>
+</div>
+</section>
+<!-- END: 12-Mic Seat Grid -->
+<!-- BEGIN: Floating Action Widgets (Right Side) -->
+<!-- PK Fun Clash Mode Floating Sticker -->
+
+<!-- City Building & Coin Level Widget -->
+<div class="absolute right-2 top-[395px] z-30 flex flex-col items-center cursor-pointer pointer-events-auto group" data-purpose="city-game-widget">
+<!-- Red alert indicator -->
+<span class="absolute top-0 right-1 w-2.5 h-2.5 bg-red-600 border border-white rounded-full z-10"></span>
+<div class="w-11 h-11 relative flex items-center justify-center transform group-active:scale-95 transition">
+<!-- 3D Skyscraper/Castle Vector Graphic -->
+
+</div>
+</div>
+<!-- END: Floating Action Widgets -->
+<!-- BEGIN: System Announcements and Notifications Stream -->
+<section class="w-full mt-auto pt-4 space-y-2 z-10 pr-14" data-purpose="system-chat-stream">
+<!-- Safety Guidelines Card -->
+<article class="w-full bg-[rgba(46,44,41,0.78)] backdrop-blur-md rounded-[14px] p-2.5 text-xs text-[#E5E7EB] border border-white/[0.04] leading-relaxed">
+<p>
+<span class="inline-flex items-center text-amber-400 font-semibold mr-1">
+<span class="text-xs mr-0.5">🔔</span>system:
+            </span>
+            Welcome to BroUp Voice Room. Erotic, cursing and illegal contents are strictly forbidden in the voice room. We advocate healthy gaming and internet police officers will be cruising 24/7.Minors should only use this feature with parental or guardian knowledge and take care to protect personal privacy. Please report whenever you find any violation; abide by <span class="text-white/80 underline decoration-white/40 cursor-pointer">Regulations Of The Voice Room</span>
+</p>
+</article>
+<!-- System Pill 1: Background Change -->
+<div class="inline-flex items-center bg-[rgba(46,44,41,0.78)] backdrop-blur-sm rounded-full px-3 py-1.5 text-xs text-[#E5E7EB] border border-white/[0.04]">
+<span class="text-amber-400 font-semibold mr-1 flex items-center">
+<span class="text-xs mr-1">🔔</span>system:
+          </span>
+<span>Owner changed the background</span>
+</div>
+<!-- System Pill 2: Mode Change -->
+<div class="inline-flex items-center bg-[rgba(46,44,41,0.78)] backdrop-blur-sm rounded-full px-3 py-1.5 text-xs text-[#E5E7EB] border border-white/[0.04]">
+<span class="text-amber-400 font-semibold mr-1 flex items-center">
+<span class="text-xs mr-1">🔔</span>system:
+          </span>
+<span>Owner changed the mode</span>
+</div>
+</section>
+<!-- END: System Announcements and Notifications Stream -->
+</main>
+<!-- END: Main Scrollable Content Area -->
+<!-- BEGIN: Bottom Room Control Toolbar -->
+<footer class="w-full bg-[#161513] border-t border-white/[0.06] px-3 pt-2 pb-1 z-30" data-purpose="bottom-interaction-bar">
+<!-- Primary Controls Row -->
+<div class="flex items-center justify-between gap-1.5 pb-1">
+<!-- Speaker / Volume Toggle -->
+<button aria-label="Room volume" class="p-2 text-white/80 hover:text-white active:scale-90 transition" id="toggleSpeaker" type="button">
+<svg class="w-5 h-5 fill-none stroke-current" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+</svg>
+</button>
+<!-- Microphone Mute Toggle -->
+<button aria-label="Microphone muted" class="p-2 text-white/80 hover:text-white active:scale-90 transition relative" id="toggleMic" type="button">
+<svg class="w-5 h-5 fill-none stroke-current" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+<line x1="12" x2="12" y1="19" y2="23"></line>
+<line x1="8" x2="16" y1="23" y2="23"></line>
+<!-- Muted Diagonal Slash -->
+<line stroke="currentColor" stroke-width="2" x1="2" x2="22" y1="2" y2="22"></line>
+</svg>
+</button>
+<!-- Chat Input Field Pill -->
+<div class="flex-1 bg-white/[0.14] hover:bg-white/[0.18] transition rounded-full h-8 px-3.5 flex items-center cursor-text">
+<input class="bg-transparent border-0 outline-none text-xs text-white placeholder-white/50 w-full p-0 focus:ring-0" id="chatInput" placeholder="Type..." type="text">
+</div>
+<!-- Emoji Picker Trigger -->
+<button aria-label="Insert Emoji" class="p-1.5 text-white/80 hover:text-white active:scale-90 transition" id="emojiButton" type="button">
+<svg class="w-5 h-5 fill-none stroke-current" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+<line x1="9" x2="9.01" y1="9" y2="9"></line>
+<line x1="15" x2="15.01" y1="9" y2="9"></line>
+</svg>
+</button>
+<!-- Gift Box Button (3D Present Icon) -->
+<button aria-label="Send Gift" class="p-1 active:scale-90 transition" id="giftButton" type="button">
+<div class="w-6 h-6 flex items-center justify-center">
+<span class="text-xl leading-none">🎁</span>
+</div>
+</button>
+<!-- Treasure Chest / Loot Box Button -->
+<button aria-label="Treasure chest" class="p-1 active:scale-90 transition" id="chestButton" type="button">
+<div class="w-6 h-6 flex items-center justify-center">
+<!-- 3D Chest Graphic representation -->
+<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24">
+<rect fill="#38BDF8" height="6" rx="2" stroke="#0284C7" stroke-width="1.2" width="18" x="3" y="6"></rect>
+<rect fill="#0284C7" height="9" rx="2" stroke="#0369A1" stroke-width="1.2" width="18" x="3" y="11"></rect>
+<rect fill="#FBBF24" height="5" rx="1" width="4" x="10" y="9"></rect>
+<line stroke="#FDE68A" stroke-width="1.2" x1="3" x2="21" y1="12" y2="12"></line>
+</svg>
+</div>
+</button>
+<!-- 4-Dots Grid (Room Functions Drawer) -->
+<button aria-label="Room Tools" class="p-1.5 text-white/80 hover:text-white active:scale-90 transition" id="moreToolsButton" type="button">
+<svg class="w-5 h-5 fill-none stroke-current" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24">
+<rect height="7" rx="1.5" width="7" x="3" y="3"></rect>
+<rect height="7" rx="1.5" width="7" x="14" y="3"></rect>
+<rect height="7" rx="1.5" width="7" x="14" y="14"></rect>
+<rect height="7" rx="1.5" width="7" x="3" y="14"></rect>
+</svg>
+</button>
+</div>
+<!-- BEGIN: Android System 3-Button Navigation Bar -->
+<div class="w-full h-8 flex items-center justify-around px-8 opacity-80" data-purpose="android-system-navbar">
+<!-- Square (Recents) -->
+<button aria-label="Recent apps" class="w-3.5 h-3.5 border-2 border-white/70 rounded-xs hover:border-white transition" type="button"></button>
+<!-- Circle (Home) -->
+<button aria-label="Home" class="w-3.5 h-3.5 border-2 border-white/70 rounded-full hover:border-white transition" type="button"></button>
+<!-- Triangle (Back) -->
+<button aria-label="System back" class="hover:opacity-100 transition" type="button">
+<svg class="w-3.5 h-3.5 fill-white/70" viewBox="0 0 24 24">
+<polygon points="18 4 6 12 18 20 18 4"></polygon>
+</svg>
+</button>
+</div>
+<!-- END: Android System 3-Button Navigation Bar -->
+</footer>
+<!-- END: Bottom Room Control Toolbar -->
+<!-- BEGIN: Interactive Video Search Modal Drawer (Hidden by default) -->
+<div class="hidden absolute inset-0 z-50 flex flex-col justify-end drawer-backdrop transition-opacity" id="videoDrawer">
+<div class="bg-[#191918] w-full rounded-t-3xl border-t border-white/10 p-4 max-h-[75%] flex flex-col">
+<!-- Drawer Header -->
+<div class="flex items-center justify-between pb-3 border-b border-white/10">
+<div class="flex items-center space-x-2">
+<div class="w-5 h-3.5 bg-red-600 rounded flex items-center justify-center">
+<svg class="w-2 h-2 fill-white ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+</div>
+<span class="text-sm font-bold text-white">Select YouTube Video</span>
+</div>
+<button class="w-7 h-7 rounded-full bg-white/10 text-white flex items-center justify-center text-sm font-semibold" id="closeDrawerBtn" type="button">✕</button>
+</div>
+<!-- Search Bar -->
+<div class="mt-3 relative">
+<input class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-white/40 focus:border-[#2DD4BF] focus:outline-none" placeholder="Search YouTube or paste URL..." type="text">
+</div>
+<!-- Demo Suggested Video List -->
+<div class="mt-3 space-y-2 overflow-y-auto no-scrollbar flex-1 py-1">
+<div class="flex items-center space-x-3 p-2 bg-white/5 rounded-xl hover:bg-white/10 cursor-pointer">
+<div class="w-20 h-12 bg-zinc-800 rounded-lg flex items-center justify-center text-xs text-white/50">Thumbnail</div>
+<div class="flex-1 truncate">
+<h4 class="text-xs font-semibold text-white truncate">Top Hits Playlist 2026</h4>
+<p class="text-[10px] text-white/50">Music Lounge • 3.2M views</p>
+</div>
+</div>
+<div class="flex items-center space-x-3 p-2 bg-white/5 rounded-xl hover:bg-white/10 cursor-pointer">
+<div class="w-20 h-12 bg-zinc-800 rounded-lg flex items-center justify-center text-xs text-white/50">Thumbnail</div>
+<div class="flex-1 truncate">
+<h4 class="text-xs font-semibold text-white truncate">Lo-Fi Chill Beats To Study / Relax</h4>
+<p class="text-[10px] text-white/50">Lofi Girl • Live</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- END: Interactive Video Search Modal Drawer -->
+<!-- BEGIN: Toast Notification Element -->
+<div class="hidden absolute top-16 left-1/2 -translate-x-1/2 bg-neutral-900/95 border border-white/10 text-white text-xs px-4 py-2 rounded-full shadow-2xl z-50 pointer-events-none transition-all duration-300" id="toastMessage">
+      Seat selected!
+    </div>
+<!-- END: Toast Notification Element -->
+</div>
+<!-- END: Phone Frame / Container -->
+<!-- BEGIN: Scripts for Interactivity -->
+<script data-purpose="room-interactions">
+    document.addEventListener('DOMContentLoaded', () => {
+      // Elements
+      const addVideoBtn = document.getElementById('addVideoBtn');
+      const videoDrawer = document.getElementById('videoDrawer');
+      const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+      const toast = document.getElementById('toastMessage');
+      const toggleMic = document.getElementById('toggleMic');
+      const toggleSpeaker = document.getElementById('toggleSpeaker');
+      const seats = document.querySelectorAll('.seat-tap');
+
+      // Helper function to show simple toast
+      function showToast(text) {
+        if (!toast) return;
+        toast.textContent = text;
+        toast.classList.remove('hidden');
+        toast.classList.add('opacity-100');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 1800);
+      }
+
+      // Drawer Open/Close
+      if (addVideoBtn && videoDrawer && closeDrawerBtn) {
+        addVideoBtn.addEventListener('click', () => {
+          videoDrawer.classList.remove('hidden');
+        });
+        closeDrawerBtn.addEventListener('click', () => {
+          videoDrawer.classList.add('hidden');
+        });
+      }
+
+      // Seat interaction
+      seats.forEach(seat => {
+        seat.addEventListener('click', () => {
+          const index = seat.getAttribute('data-seat-index');
+          if (index === "1") {
+            showToast("Sandy is the host");
+          } else {
+            showToast(`Joined Seat #${index}`);
+          }
+        });
+      });
+
+      // Mic mute toggle
+      let isMuted = true;
+      if (toggleMic) {
+        toggleMic.addEventListener('click', () => {
+          isMuted = !isMuted;
+          showToast(isMuted ? "Microphone muted" : "Microphone unmuted");
+          toggleMic.classList.toggle('text-teal-400', !isMuted);
+        });
+      }
+
+      // Speaker toggle
+      let isSpeakerOn = true;
+      if (toggleSpeaker) {
+        toggleSpeaker.addEventListener('click', () => {
+          isSpeakerOn = !isSpeakerOn;
+          showToast(isSpeakerOn ? "Speaker volume normal" : "Speaker silenced");
+        });
+      }
+    });
+  </script>
+<!-- END: Scripts for Interactivity -->
+
+
+</body></html>

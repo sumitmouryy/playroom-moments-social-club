@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Discover</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter / Plus Jakarta Sans -->
+<link href="https://fonts.preconnect.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style data-purpose="typography">
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  </style>
+<style data-purpose="custom-decorations">
+    /* Subtle 3D card borders & elevation */
+    .feature-card {
+      box-shadow: 0 4px 18px -2px rgba(0, 0, 0, 0.04), 0 1px 4px 0 rgba(0, 0, 0, 0.02);
+      border: 1.5px solid #F0F2F5;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .feature-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.08);
+    }
+    .feature-card:active {
+      transform: scale(0.92) translateY(1px);
+    }
+    
+    /* Interactive tile tactical color highlights */
+    .tile-church:active, .tile-church:focus-visible {
+      border-color: #FF5D8F;
+      box-shadow: 0 0 0 3px rgba(255, 93, 143, 0.25), 0 4px 14px rgba(255, 93, 143, 0.2);
+    }
+    .tile-family:active, .tile-family:focus-visible {
+      border-color: #FF9248;
+      box-shadow: 0 0 0 3px rgba(255, 146, 72, 0.25), 0 4px 14px rgba(255, 146, 72, 0.2);
+    }
+    .tile-nearby:active, .tile-nearby:focus-visible {
+      border-color: #21B4A6;
+      box-shadow: 0 0 0 3px rgba(33, 180, 166, 0.25), 0 4px 14px rgba(33, 180, 166, 0.2);
+    }
+
+    .moments-card {
+      border: 1.5px solid #EFF1F5;
+      background: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    /* Radar animations */
+    @keyframes radarPulse {
+      0% {
+        transform: scale(0.6);
+        opacity: 0.9;
+      }
+      100% {
+        transform: scale(2.2);
+        opacity: 0;
+      }
+    }
+    .radar-wave-1 {
+      animation: radarPulse 2.4s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+    .radar-wave-2 {
+      animation: radarPulse 2.4s infinite cubic-bezier(0.215, 0.61, 0.355, 1) 0.8s;
+    }
+    .radar-wave-3 {
+      animation: radarPulse 2.4s infinite cubic-bezier(0.215, 0.61, 0.355, 1) 1.6s;
+    }
+
+    /* Modal bottom sheet sliding animations */
+    .sheet-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .sheet-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .bottom-sheet {
+      transform: translateY(100%);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .sheet-backdrop.active .bottom-sheet {
+      transform: translateY(0);
+    }
+
+    /* Full-screen Moments overlay transition */
+    #moments-feed-view {
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #moments-feed-view.active {
+      transform: translateX(0);
+    }
+
+    /* Heart pop animation */
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.35); }
+      100% { transform: scale(1); }
+    }
+    .heart-bounce {
+      animation: heartPop 0.3s ease-out;
+    }
+
+    /* Hide scrollbars */
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    * {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-[#121212] flex items-center justify-center min-h-screen select-none">
+<!-- Mobile Screen Frame Container (360x800 aspect ratio) -->
+<div class="relative w-full max-w-[390px] h-[844px] max-h-[100vh] bg-white flex flex-col justify-between overflow-hidden shadow-2xl rounded-[36px]">
+<!-- BEGIN: TopBarArea -->
+<header class="w-full pt-2 px-5 bg-white z-20 shrink-0">
+<!-- Android Status Bar -->
+<div class="flex items-center justify-between text-neutral-800 text-[13px] font-semibold tracking-tight pb-2 pt-1">
+<!-- Time -->
+<span class="text-sm font-bold tracking-tight">12:42</span>
+<!-- System Status Icons -->
+<div class="flex items-center space-x-1.5 text-neutral-700">
+<!-- Signal Tower Icons -->
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24">
+<path d="M2 22h20L12 2 2 22z" fill="none"></path>
+<path d="M12 6L4.5 20h15L12 6z" opacity="0.3"></path>
+<path d="M2 22h20V2L2 22z"></path>
+</svg>
+<!-- Network / Speed -->
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24">
+<path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4z"></path>
+</svg>
+<!-- VoLTE / Vibration / Battery -->
+<div class="flex items-center font-bold text-xs pl-0.5">
+<span class="text-[11px] font-semibold mr-1">43%</span>
+<!-- Battery Icon -->
+<div class="w-5 h-2.5 border-[1.5px] border-neutral-700 rounded-[3px] p-[1px] flex items-center relative">
+<div class="h-full bg-neutral-800 w-[43%] rounded-[1px]"></div>
+<div class="w-[2px] h-[4px] bg-neutral-700 absolute -right-[3px] top-[2px] rounded-r-sm"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Discover Title -->
+<div class="pt-2 pb-3">
+<h1 class="text-[28px] font-extrabold text-[#2F343E] tracking-tight leading-none">Discover</h1>
+</div>
+</header>
+<!-- END: TopBarArea -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 w-full px-4 overflow-y-auto overflow-x-hidden relative flex flex-col">
+<!-- Moments Card -->
+<div class="moments-card w-full h-[62px] rounded-[20px] px-4 flex items-center justify-between mb-4 mt-1 active:scale-[0.99] transition-transform cursor-pointer" onclick="openMomentsFeed()">
+<!-- Left: Swirl Icon and Title -->
+<div class="flex items-center space-x-3.5">
+<!-- Rainbow Swirl Graphic -->
+<div class="relative w-8 h-8 flex items-center justify-center">
+<svg class="w-8 h-8" fill="none" viewbox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+<circle cx="20" cy="20" r="16" stroke="url(#swirl_grad1)" stroke-dasharray="25 60" stroke-linecap="round" stroke-width="6.5"></circle>
+<circle cx="20" cy="20" r="16" stroke="url(#swirl_grad2)" stroke-dasharray="22 65" stroke-linecap="round" stroke-width="6.5" transform="rotate(110 20 20)"></circle>
+<circle cx="20" cy="20" r="16" stroke="url(#swirl_grad3)" stroke-dasharray="24 60" stroke-linecap="round" stroke-width="6.5" transform="rotate(225 20 20)"></circle>
+<defs>
+<lineargradient id="swirl_grad1" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#FF512F"></stop>
+<stop offset="1" stop-color="#F09819"></stop>
+</lineargradient>
+<lineargradient id="swirl_grad2" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#7F00FF"></stop>
+<stop offset="1" stop-color="#E100FF"></stop>
+</lineargradient>
+<lineargradient id="swirl_grad3" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#00C9FF"></stop>
+<stop offset="1" stop-color="#92FE9D"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+<span class="text-[17px] font-semibold text-[#2D3139] tracking-tight">Moments</span>
+</div>
+<!-- Right: Avatar Preview with Red Dot & Chevron -->
+<div class="flex items-center space-x-2">
+<!-- User Profile Avatar with Notification Indicator -->
+<div class="relative">
+<img alt="Moments Avatar" class="w-9 h-9 rounded-full object-cover border border-neutral-100" src="/__l5e/assets-v1/0be36513-1c8b-4414-a9e4-7360c4d52b84/image-403de905518678.jpg"/>
+<!-- Red Badge Dot -->
+<span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-[#FF3B30] rounded-full ring-2 ring-white"></span>
+</div>
+<!-- Grey Right Chevron -->
+<svg class="w-4 h-4 text-[#A4A9B3] stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+<!-- 3-Column Feature Tiles Grid -->
+<div class="grid grid-cols-3 gap-3.5 w-full">
+<!-- Tile 1: Church -->
+<button class="tile-church feature-card bg-white rounded-[22px] flex flex-col items-center justify-center py-4 px-2 cursor-pointer focus:outline-none" onclick="openSheet('sheet-church')">
+<div class="w-14 h-14 mb-2 flex items-center justify-center">
+<!-- 3D Pink Wedding/Church Badge Icon -->
+<svg class="w-13 h-13 drop-shadow-md" fill="none" viewbox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+<rect fill="url(#pink_church_bg)" height="42" rx="14" width="44" x="6" y="8"></rect>
+<path d="M28 14L15 24V44C15 46.2 16.8 48 19 48H37C39.2 48 41 46.2 41 44V24L28 14Z" fill="white" fill-opacity="0.25"></path>
+<!-- Intertwined Rings Symbol -->
+<circle cx="23" cy="35" fill="none" r="7" stroke="url(#pink_ring)" stroke-width="3"></circle>
+<circle cx="33" cy="35" fill="none" r="7" stroke="url(#pink_ring2)" stroke-width="3"></circle>
+<!-- Sparkles / Diamond -->
+<polygon fill="#FFF" opacity="0.95" points="28,21 30.5,26 28,31 25.5,26"></polygon>
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="pink_church_bg" x1="28" x2="28" y1="8" y2="50">
+<stop stop-color="#FFB3C6"></stop>
+<stop offset="1" stop-color="#FF5D8F"></stop>
+</lineargradient>
+<lineargradient id="pink_ring" x1="16" x2="30" y1="28" y2="42">
+<stop stop-color="#FFFFFF"></stop>
+<stop offset="1" stop-color="#FF3366"></stop>
+</lineargradient>
+<lineargradient id="pink_ring2" x1="26" x2="40" y1="28" y2="42">
+<stop stop-color="#FFFFFF"></stop>
+<stop offset="1" stop-color="#FF2E93"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+<span class="text-[15px] font-semibold text-[#30343D] tracking-tight">church</span>
+</button>
+<!-- Tile 2: Family -->
+<button class="tile-family feature-card bg-white rounded-[22px] flex flex-col items-center justify-center py-4 px-2 cursor-pointer focus:outline-none" onclick="openSheet('sheet-family')">
+<div class="w-14 h-14 mb-2 flex items-center justify-center">
+<!-- 3D Orange Shield Family Badge Icon -->
+<svg class="w-13 h-13 drop-shadow-md" fill="none" viewbox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+<rect fill="url(#family_bg)" height="42" rx="14" width="44" x="6" y="8"></rect>
+<!-- Inner Shield -->
+<path d="M28 15L38 19.5V29C38 35.5 33.7 41.5 28 43C22.3 41.5 18 35.5 18 29V19.5L28 15Z" fill="url(#shield_grad)" stroke="#FFFFFF" stroke-width="1.8"></path>
+<!-- Star In Shield -->
+<polygon fill="#FFFFFF" points="28,21 30.2,26.5 36,26.9 31.5,30.6 33,36.2 28,33 23,36.2 24.5,30.6 20,26.9 25.8,26.5"></polygon>
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="family_bg" x1="28" x2="28" y1="8" y2="50">
+<stop stop-color="#FFD1A4"></stop>
+<stop offset="1" stop-color="#FF9248"></stop>
+</lineargradient>
+<lineargradient id="shield_grad" x1="28" x2="28" y1="15" y2="43">
+<stop stop-color="#FFB366"></stop>
+<stop offset="1" stop-color="#FF6B1A"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+<span class="text-[15px] font-semibold text-[#30343D] tracking-tight">family</span>
+</button>
+<!-- Tile 3: Nearby -->
+<button class="tile-nearby feature-card bg-white rounded-[22px] flex flex-col items-center justify-center py-4 px-2 cursor-pointer focus:outline-none" onclick="openSheet('sheet-nearby')">
+<div class="w-14 h-14 mb-2 flex items-center justify-center">
+<!-- 3D Cyan/Mint Nearby Pin Icon -->
+<svg class="w-13 h-13 drop-shadow-md" fill="none" viewbox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+<rect fill="url(#nearby_bg)" height="42" rx="14" width="44" x="6" y="8"></rect>
+<!-- Location Pin Marker -->
+<path d="M28 16C22.48 16 18 20.48 18 26C18 33.2 28 42 28 42C28 42 38 33.2 38 26C38 20.48 33.52 16 28 16Z" fill="#FFFFFF" opacity="0.95"></path>
+<circle cx="28" cy="25" fill="#20B2AA" r="4.2"></circle>
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="nearby_bg" x1="28" x2="28" y1="8" y2="50">
+<stop stop-color="#72ECD5"></stop>
+<stop offset="1" stop-color="#21B4A6"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+<span class="text-[15px] font-semibold text-[#30343D] tracking-tight">nearby</span>
+</button>
+</div>
+<!-- Free area in center (clean whitespace as in screenshot) -->
+<div class="flex-1"></div>
+<!-- BEGIN: FloatingPromoWidget -->
+<!-- Pinned Bottom-Right Promotional Gift Carousel Widget -->
+<div class="w-full flex justify-end pb-3 pr-1">
+<div class="flex flex-col items-end">
+<div class="flex items-end space-x-1.5">
+<!-- Left partial peek card (Gold pack) -->
+<!-- Active Offer Card: Robot Gift Pack -->
+<div class="relative w-24 bg-gradient-to-br from-indigo-50/90 to-blue-100/90 backdrop-blur border border-blue-200/70 rounded-2xl p-1.5 shadow-lg flex flex-col items-center">
+<!-- Robot / Gift Avatar -->
+<div class="w-12 h-10 relative flex items-center justify-center">
+<svg class="w-10 h-10 drop-shadow" fill="none" viewbox="0 0 48 48">
+<rect fill="#D2E4FF" height="26" rx="6" stroke="#5D8FF6" stroke-width="2" width="32" x="8" y="10"></rect>
+<!-- Eyes -->
+<circle cx="19" cy="22" fill="#3D5AFE" r="3"></circle>
+<circle cx="29" cy="22" fill="#3D5AFE" r="3"></circle>
+<!-- Antenna -->
+<line stroke="#5D8FF6" stroke-linecap="round" stroke-width="2.5" x1="24" x2="24" y1="10" y2="4"></line>
+<circle cx="24" cy="3" fill="#00D2D3" r="2.5"></circle>
+</svg>
+</div>
+<!-- Price Tag Capsule -->
+<div class="mt-0.5 bg-[#2072F0] text-white px-2 py-0.5 rounded-full text-[10px] font-bold tracking-tight shadow-sm flex items-center space-x-0.5">
+<span>₹ 49</span>
+</div>
+<!-- Countdown Timer Capsule -->
+<div class="mt-1.5 bg-[#4F5968]/90 text-white px-2 py-0.5 rounded-full text-[10px] font-medium tracking-tight whitespace-nowrap">
+                10 d 11 h
+              </div>
+</div>
+</div>
+<!-- Micro Pagination Dots -->
+<div class="flex items-center space-x-1 mt-1.5 mr-3">
+<span class="w-1.5 h-1.5 rounded-full bg-neutral-300"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-neutral-300"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-neutral-600"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-neutral-300"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-neutral-300"></span>
+</div>
+</div>
+</div>
+<!-- END: FloatingPromoWidget -->
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: BottomNavArea -->
+<footer class="w-full bg-white border-t border-neutral-100/90 z-30 shrink-0">
+<!-- Primary 5-Tab Navigation Bar -->
+<nav class="flex items-center justify-around pt-2 pb-1.5 px-1">
+<!-- Tab 1: BroUp -->
+<button class="flex flex-col items-center justify-center w-16 group focus:outline-none">
+<div class="w-7 h-7 flex items-center justify-center text-[#9EA4AE]">
+<svg class="w-6 h-6 stroke-current" fill="none" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M15 6H9a7 7 0 00-7 7v1a4 4 0 004 4h1.5a2 2 0 001.6-.8l1.3-1.7a2 2 0 011.6-.8h1a2 2 0 011.6.8l1.3 1.7a2 2 0 001.6.8H18a4 4 0 004-4v-1a7 7 0 00-7-7zM6 12h3m-1.5-1.5v3m8.5-.5h.01m2.99 0h.01" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="text-[11px] font-medium text-[#949AA5] mt-0.5 tracking-tight">BroUp</span>
+</button>
+<!-- Tab 2: Voice Room -->
+<button class="flex flex-col items-center justify-center w-16 group focus:outline-none">
+<div class="w-7 h-7 flex items-center justify-center text-[#9EA4AE]">
+<svg class="w-6 h-6 stroke-current" fill="none" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round"></path>
+<!-- Sound wave lines inside -->
+<path d="M10 13v2m4-2v2" stroke-linecap="round" stroke-width="1.5"></path>
+</svg>
+</div>
+<span class="text-[11px] font-medium text-[#949AA5] mt-0.5 tracking-tight">Voice Room</span>
+</button>
+<!-- Tab 3: Chats -->
+<button class="flex flex-col items-center justify-center w-16 relative group focus:outline-none">
+<div class="w-7 h-7 relative flex items-center justify-center text-[#9EA4AE]">
+<svg class="w-6 h-6 stroke-current" fill="none" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<!-- Badge '56' -->
+<span class="absolute -top-1.5 -right-2 bg-[#FF3B30] text-white text-[10px] font-bold rounded-full px-1.5 py-0.2 min-w-[17px] text-center shadow-sm">
+              56
+            </span>
+</div>
+<span class="text-[11px] font-medium text-[#949AA5] mt-0.5 tracking-tight">Chats</span>
+</button>
+<!-- Tab 4: Discover (Active Tab) -->
+<button class="flex flex-col items-center justify-center w-16 relative group focus:outline-none">
+<div class="w-7 h-7 relative flex items-center justify-center">
+<!-- Active Teal/Cyan Filled Compass Icon -->
+<div class="w-6 h-6 rounded-full bg-[#18D2C2] flex items-center justify-center shadow-sm shadow-[#18D2C2]/40">
+<svg class="w-4 h-4 text-white" fill="currentColor" viewbox="0 0 24 24">
+<polygon fill="white" points="12,4 15,10 21,12 15,14 12,20 9,14 3,12 9,10"></polygon>
+</svg>
+</div>
+<!-- Red Notification Dot -->
+<span class="absolute top-0 right-3 w-2 h-2 bg-[#FF3B30] rounded-full ring-1.5 ring-white"></span>
+</div>
+<span class="text-[11px] font-bold text-[#111827] mt-0.5 tracking-tight">Discover</span>
+</button>
+<!-- Tab 5: Me -->
+<button class="flex flex-col items-center justify-center w-16 relative group focus:outline-none">
+<div class="w-7 h-7 relative flex items-center justify-center text-[#9EA4AE]">
+<svg class="w-6 h-6 stroke-current" fill="none" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<!-- Red Notification Dot -->
+<span class="absolute -top-0.5 right-3.5 w-2 h-2 bg-[#FF3B30] rounded-full ring-1.5 ring-white"></span>
+</div>
+<span class="text-[11px] font-medium text-[#949AA5] mt-0.5 tracking-tight">Me</span>
+</button>
+</nav>
+<!-- Android System Navigation Bar (Classic 3-Button) -->
+<div class="w-full h-11 flex items-center justify-around px-12 bg-white pb-1 pt-0">
+<!-- Square Button -->
+<button aria-label="Recent Apps" class="w-8 h-8 flex items-center justify-center text-[#5F6368] active:opacity-60 focus:outline-none">
+<div class="w-3.5 h-3.5 border-2 border-[#5F6368] rounded-[2.5px]"></div>
+</button>
+<!-- Circle Home Button -->
+<button aria-label="Home" class="w-8 h-8 flex items-center justify-center text-[#5F6368] active:opacity-60 focus:outline-none">
+<div class="w-4 h-4 rounded-full border-2 border-[#5F6368]"></div>
+</button>
+<!-- Triangle Back Button -->
+<button aria-label="Back" class="w-8 h-8 flex items-center justify-center text-[#5F6368] active:opacity-60 focus:outline-none">
+<svg class="w-4 h-4 fill-[#5F6368]" viewbox="0 0 24 24">
+<path d="M18.5 4.5l-13 7.5 13 7.5V4.5z"></path>
+</svg>
+</button>
+</div>
+</footer>
+<!-- END: BottomNavArea -->
+<!-- ============================================== -->
+<!-- MOMENTS FULL-PAGE FEED VIEW OVERLAY            -->
+<!-- ============================================== -->
+<div class="absolute inset-0 z-40 bg-[#F7F8FC] flex flex-col justify-between" id="moments-feed-view">
+<!-- Feed Top Header -->
+<header class="w-full pt-2 px-4 bg-white/95 backdrop-blur-md border-b border-neutral-100 z-10 shrink-0 shadow-xs">
+<!-- Android Status Bar replicate -->
+<div class="flex items-center justify-between text-neutral-800 text-[13px] font-semibold tracking-tight pb-2 pt-1">
+<span class="text-sm font-bold tracking-tight">12:42</span>
+<div class="flex items-center space-x-1.5 text-neutral-700">
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><path d="M2 22h20L12 2 2 22z" fill="none"></path><path d="M12 6L4.5 20h15L12 6z" opacity="0.3"></path><path d="M2 22h20V2L2 22z"></path></svg>
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4z"></path></svg>
+<div class="flex items-center font-bold text-xs pl-0.5">
+<span class="text-[11px] font-semibold mr-1">43%</span>
+<div class="w-5 h-2.5 border-[1.5px] border-neutral-700 rounded-[3px] p-[1px] flex items-center relative">
+<div class="h-full bg-neutral-800 w-[43%] rounded-[1px]"></div>
+<div class="w-[2px] h-[4px] bg-neutral-700 absolute -right-[3px] top-[2px] rounded-r-sm"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Feed Navbar -->
+<div class="flex items-center justify-between pb-2.5 pt-1">
+<button class="flex items-center text-neutral-700 hover:text-neutral-900 active:scale-95 transition-transform space-x-1 -ml-1 py-1 px-2 rounded-lg" onclick="closeMomentsFeed()">
+<svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-sm font-semibold tracking-tight">Discover</span>
+</button>
+<!-- Segmented Feed Switcher -->
+<div class="flex items-center space-x-4">
+<button class="text-base font-bold text-[#1F242F] relative pb-1">
+          Moments
+          <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-[3px] bg-gradient-to-r from-[#FF512F] to-[#7F00FF] rounded-full"></span>
+</button>
+<button class="text-sm font-medium text-neutral-400 hover:text-neutral-600 transition-colors pb-1">
+          Friends
+        </button>
+<button class="text-sm font-medium text-neutral-400 hover:text-neutral-600 transition-colors pb-1">
+          Hot
+        </button>
+</div>
+<!-- Camera / New Moment Trigger -->
+<button class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#7F00FF] to-[#E100FF] text-white flex items-center justify-center shadow-sm shadow-purple-500/30 active:scale-90 transition-transform">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</header>
+<!-- Feed Scrollable Stream -->
+<div class="flex-1 overflow-y-auto px-3.5 py-3 space-y-3.5">
+<!-- Stories Rail -->
+<div class="flex items-center space-x-3 overflow-x-auto pb-1 pt-0.5">
+<!-- Add Story -->
+<div class="flex flex-col items-center space-y-1 shrink-0 cursor-pointer">
+<div class="relative w-14 h-14 rounded-full border-2 border-dashed border-neutral-300 flex items-center justify-center bg-white">
+<div class="w-11 h-11 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-500">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24"><path d="M12 4v16m8-8H4" stroke-linecap="round"></path></svg>
+</div>
+<span class="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-[#18D2C2] text-white flex items-center justify-center text-[10px] font-bold border border-white">+</span>
+</div>
+<span class="text-[11px] font-medium text-neutral-600">My Story</span>
+</div>
+<!-- Story 1 -->
+<div class="flex flex-col items-center space-y-1 shrink-0 cursor-pointer">
+<div class="w-14 h-14 rounded-full p-[2px] bg-gradient-to-tr from-[#FF512F] via-[#E100FF] to-[#00C9FF]">
+<img alt="Yuna" class="w-full h-full rounded-full object-cover border-2 border-white" src="/__l5e/assets-v1/2eb36303-1fde-4ec7-8612-0e82982f8032/image-a66a5350da7ff1.jpg"/>
+</div>
+<span class="text-[11px] font-medium text-neutral-700">Yuna</span>
+</div>
+<!-- Story 2 -->
+<div class="flex flex-col items-center space-y-1 shrink-0 cursor-pointer">
+<div class="w-14 h-14 rounded-full p-[2px] bg-gradient-to-tr from-[#FF512F] via-[#E100FF] to-[#00C9FF]">
+<img alt="Kenji" class="w-full h-full rounded-full object-cover border-2 border-white" src="/__l5e/assets-v1/9b0fa660-6afe-4b24-b370-f327f2c806f6/image-62295ccacbf41e.jpg"/>
+</div>
+<span class="text-[11px] font-medium text-neutral-700">Kenji</span>
+</div>
+<!-- Story 3 -->
+<div class="flex flex-col items-center space-y-1 shrink-0 cursor-pointer">
+<div class="w-14 h-14 rounded-full p-[2px] bg-gradient-to-tr from-[#FF512F] via-[#E100FF] to-[#00C9FF]">
+<img alt="Chloe" class="w-full h-full rounded-full object-cover border-2 border-white" src="/__l5e/assets-v1/8a2f5052-04ab-4146-96d5-c53ede4fd2e0/image-3c0e85d50038be.jpg"/>
+</div>
+<span class="text-[11px] font-medium text-neutral-700">Chloe</span>
+</div>
+<!-- Story 4 -->
+<div class="flex flex-col items-center space-y-1 shrink-0 cursor-pointer">
+<div class="w-14 h-14 rounded-full p-[2px] bg-neutral-200">
+<img alt="Alex" class="w-full h-full rounded-full object-cover border-2 border-white" src="/__l5e/assets-v1/46b88b94-c637-4b04-9566-6e0b99c01051/image-4d0afce4146af3.jpg"/>
+</div>
+<span class="text-[11px] font-medium text-neutral-500">Alex</span>
+</div>
+</div>
+<!-- Feed Post 1: BroUp Dual Flash Moment (BeReal / Dual Camera Style) -->
+<div class="bg-white rounded-[24px] p-3.5 shadow-xs border border-neutral-100 flex flex-col space-y-3">
+<!-- Post Author Bar -->
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2.5">
+<div class="relative">
+<img alt="Aria" class="w-9 h-9 rounded-full object-cover border border-neutral-100" src="/__l5e/assets-v1/31036470-b1f3-480c-b819-0e1d88c267c1/image-d0e1949b8557f1.jpg"/>
+<span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 rounded-full ring-2 ring-white"></span>
+</div>
+<div>
+<div class="flex items-center space-x-1.5">
+<span class="text-sm font-bold text-neutral-900">Aria Lin</span>
+<span class="bg-purple-100 text-purple-700 text-[10px] font-extrabold px-1.5 py-0.2 rounded-md">LV.6</span>
+</div>
+<p class="text-[11px] text-neutral-400">18 min ago • Kyoto Late Night Cafe</p>
+</div>
+</div>
+<!-- Dual Moment Tag Pill -->
+<span class="bg-gradient-to-r from-amber-500 to-rose-500 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-xs flex items-center space-x-1">
+<span>⚡ Dual Flash</span>
+</span>
+</div>
+<!-- Post Caption -->
+<p class="text-xs text-neutral-800 font-medium leading-relaxed">
+        Midnight matcha toast &amp; deep talks with the gaming squad! Who is staying up for Voice Room karaoke? 🍵✨
+      </p>
+<!-- Dual Lens Photo Grid (BroUp Moment) -->
+<div class="relative w-full h-56 rounded-2xl overflow-hidden shadow-inner cursor-pointer" ondblclick="toggleLike('like-btn-1', 'like-count-1')">
+<!-- Main Back Camera Image -->
+<img alt="Cafe backdrop" class="w-full h-full object-cover" src="/__l5e/assets-v1/8d261280-356c-484d-a805-8cdd9e0078f4/image-a1f525bd403891.jpg"/>
+<!-- Floating Front Selfie Picture-in-Picture -->
+<div class="absolute top-3 left-3 w-20 h-24 rounded-xl overflow-hidden border-2 border-white shadow-lg shadow-black/25">
+<img alt="Selfie" class="w-full h-full object-cover" src="/__l5e/assets-v1/d528097d-1757-40d1-8e44-9b4e11827e84/image-88820f65280c7e.jpg"/>
+</div>
+<!-- Double Tap Hint Pill -->
+<div class="absolute bottom-2.5 right-2.5 bg-black/50 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] text-white/90 font-medium flex items-center space-x-1">
+<span>❤️ Double tap to like</span>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="flex items-center justify-between pt-0.5">
+<div class="flex items-center space-x-4">
+<!-- Like Button -->
+<button class="flex items-center space-x-1.5 text-neutral-600 hover:text-rose-500 transition-colors focus:outline-none" id="like-btn-1" onclick="toggleLike('like-btn-1', 'like-count-1')">
+<svg class="w-5 h-5 heart-icon stroke-current" fill="none" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-xs font-semibold" id="like-count-1">128</span>
+</button>
+<!-- Comment Button -->
+<button class="flex items-center space-x-1.5 text-neutral-600 hover:text-blue-500 transition-colors">
+<svg class="w-5 h-5 stroke-current" fill="none" stroke-width="2" viewbox="0 0 24 24">
+<path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-xs font-semibold">34</span>
+</button>
+<!-- Share Button -->
+<button class="flex items-center space-x-1.5 text-neutral-600 hover:text-teal-500 transition-colors">
+<svg class="w-5 h-5 stroke-current" fill="none" stroke-width="2" viewbox="0 0 24 24">
+<path d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<button class="text-xs text-neutral-400 font-medium hover:text-neutral-600">
+          Bookmark 🔖
+        </button>
+</div>
+<!-- Quick Interactive Comment Input -->
+<div class="flex items-center space-x-2 bg-neutral-50 px-3 py-1.5 rounded-xl border border-neutral-100">
+<input class="w-full bg-transparent border-none text-xs text-neutral-800 placeholder-neutral-400 focus:outline-none focus:ring-0 p-0" placeholder="Send a reaction or reply..." type="text"/>
+<button class="text-[#18D2C2] hover:text-[#13b3a5] text-xs font-bold shrink-0">Send</button>
+</div>
+</div>
+<!-- Feed Post 2: Voice Room Victory / Family Guild Moment -->
+<div class="bg-white rounded-[24px] p-3.5 shadow-xs border border-neutral-100 flex flex-col space-y-3">
+<!-- Post Author Bar -->
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2.5">
+<img alt="Kenji" class="w-9 h-9 rounded-full object-cover border border-neutral-100" src="/__l5e/assets-v1/2259b78f-97a7-4e85-b60b-ecf774e8581b/image-aabcf360d9dd86.jpg"/>
+<div>
+<div class="flex items-center space-x-1.5">
+<span class="text-sm font-bold text-neutral-900">Kenji Vance</span>
+<span class="bg-amber-100 text-amber-700 text-[10px] font-extrabold px-1.5 py-0.2 rounded-md">🛡️ Phoenix</span>
+</div>
+<p class="text-[11px] text-neutral-400">1 hour ago • Clan Arena</p>
+</div>
+</div>
+<button class="text-neutral-400 hover:text-neutral-700">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"></path></svg>
+</button>
+</div>
+<p class="text-xs text-neutral-800 font-medium leading-relaxed">
+        GG to all guild mates who participated in tonight's Clan Expedition! Ranked #4 on server leaderboard 🏆🔥
+      </p>
+<!-- Post Graphic: Gaming Victory Trophy Banner -->
+<div class="relative w-full h-40 rounded-2xl overflow-hidden bg-gradient-to-tr from-purple-700 via-indigo-600 to-pink-500 p-4 flex flex-col justify-between text-white shadow-inner cursor-pointer" ondblclick="toggleLike('like-btn-2', 'like-count-2')">
+<div class="flex items-center justify-between">
+<span class="text-xs font-extrabold tracking-wider bg-white/20 backdrop-blur-md px-2.5 py-1 rounded-full uppercase">Expedition Win</span>
+<span class="text-lg">👑 #4 Rank</span>
+</div>
+<div>
+<h3 class="text-lg font-extrabold tracking-tight">Phoenix Vanguard</h3>
+<p class="text-[11px] text-white/80">Total Guild Score: 88,400 pts</p>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="flex items-center justify-between pt-0.5">
+<div class="flex items-center space-x-4">
+<button class="flex items-center space-x-1.5 text-neutral-600 hover:text-rose-500 transition-colors focus:outline-none" id="like-btn-2" onclick="toggleLike('like-btn-2', 'like-count-2')">
+<svg class="w-5 h-5 heart-icon stroke-current" fill="none" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-xs font-semibold" id="like-count-2">95</span>
+</button>
+<button class="flex items-center space-x-1.5 text-neutral-600 hover:text-blue-500 transition-colors">
+<svg class="w-5 h-5 stroke-current" fill="none" stroke-width="2" viewbox="0 0 24 24">
+<path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-xs font-semibold">19</span>
+</button>
+</div>
+<span class="text-[11px] text-neutral-400">Share to Clan &gt;</span>
+</div>
+</div>
+</div>
+</div>
+<!-- ============================================== -->
+<!-- INTERACTIVE BOTTOM SHEETS MODALS               -->
+<!-- ============================================== -->
+<!-- 1. CHURCH / WEDDING CHAPEL SHEET -->
+<div class="sheet-backdrop absolute inset-0 z-50 bg-black/50 backdrop-blur-sm flex flex-col justify-end" id="sheet-church">
+<div class="flex-1 w-full" onclick="closeSheets()"></div>
+<div class="bottom-sheet bg-white rounded-t-[28px] p-5 pb-7 shadow-2xl w-full flex flex-col max-h-[85%] relative border-t border-rose-100">
+<!-- Top Drag Handle -->
+<div class="w-10 h-1 bg-neutral-200 rounded-full mx-auto mb-3"></div>
+<!-- Sheet Header -->
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center space-x-2.5">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#FF5D8F] to-[#FFB3C6] flex items-center justify-center shadow-sm">
+<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<h2 class="text-base font-bold text-neutral-900 tracking-tight">CP &amp; Wedding Chapel</h2>
+<p class="text-xs text-rose-500 font-medium">Romantic Couple Hall • Active Season 8</p>
+</div>
+</div>
+<button class="w-7 h-7 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-500 hover:bg-neutral-200 transition-colors" onclick="closeSheets()">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+<!-- Chapel Highlight Card -->
+<div class="bg-gradient-to-r from-rose-50 via-pink-50 to-purple-50 rounded-2xl p-3.5 border border-pink-100/80 mb-4 flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="flex -space-x-2">
+<img alt="Couple 1" class="w-10 h-10 rounded-full border-2 border-white object-cover" src="/__l5e/assets-v1/0be36513-1c8b-4414-a9e4-7360c4d52b84/image-403de905518678.jpg"/>
+<div class="w-10 h-10 rounded-full border-2 border-white bg-rose-200 flex items-center justify-center text-white text-xs font-bold shadow-sm">
+            ❤️
+          </div>
+</div>
+<div>
+<span class="text-[11px] font-bold text-rose-600 uppercase tracking-wider">Today's Grand Wedding</span>
+<p class="text-sm font-semibold text-neutral-800">Aria &amp; Leo's Ceremony</p>
+<span class="text-[11px] text-neutral-500">142 guests celebrating live</span>
+</div>
+</div>
+<span class="px-2.5 py-1 bg-white text-rose-600 rounded-full text-[11px] font-bold shadow-xs border border-rose-200">Live 💒</span>
+</div>
+<!-- Features Pill List -->
+<div class="grid grid-cols-2 gap-2.5 mb-4">
+<div class="bg-neutral-50 rounded-xl p-2.5 border border-neutral-100 flex items-center space-x-2.5">
+<span class="text-lg">💍</span>
+<div>
+<p class="text-xs font-bold text-neutral-800">CP Rings</p>
+<p class="text-[10px] text-neutral-500">Upgrade CP rings &amp; vows</p>
+</div>
+</div>
+<div class="bg-neutral-50 rounded-xl p-2.5 border border-neutral-100 flex items-center space-x-2.5">
+<span class="text-lg">💌</span>
+<div>
+<p class="text-xs font-bold text-neutral-800">Confession Wall</p>
+<p class="text-[10px] text-neutral-500">Leave romantic letters</p>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full py-3.5 bg-gradient-to-r from-[#FF5D8F] to-[#FF3366] text-white font-bold rounded-2xl shadow-lg shadow-pink-500/25 active:scale-98 transition-transform text-sm tracking-wide" onclick="closeSheets()">
+      Enter Wedding Hall
+    </button>
+</div>
+</div>
+<!-- 2. FAMILY / CLAN HUB SHEET -->
+<div class="sheet-backdrop absolute inset-0 z-50 bg-black/50 backdrop-blur-sm flex flex-col justify-end" id="sheet-family">
+<div class="flex-1 w-full" onclick="closeSheets()"></div>
+<div class="bottom-sheet bg-white rounded-t-[28px] p-5 pb-7 shadow-2xl w-full flex flex-col max-h-[85%] relative border-t border-orange-100">
+<!-- Top Drag Handle -->
+<div class="w-10 h-1 bg-neutral-200 rounded-full mx-auto mb-3"></div>
+<!-- Sheet Header -->
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center space-x-2.5">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#FF9248] to-[#FFD1A4] flex items-center justify-center shadow-sm">
+<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<h2 class="text-base font-bold text-neutral-900 tracking-tight">Family Clan Hub</h2>
+<p class="text-xs text-[#FF6B1A] font-medium">Rank #4 • Galaxy Family Guild</p>
+</div>
+</div>
+<button class="w-7 h-7 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-500 hover:bg-neutral-200 transition-colors" onclick="closeSheets()">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+<!-- Clan Stats Banner -->
+<div class="bg-gradient-to-r from-amber-50 to-orange-50 rounded-2xl p-3.5 border border-orange-200/60 mb-4">
+<div class="flex items-center justify-between mb-2">
+<div>
+<div class="text-[11px] font-bold text-amber-700 uppercase tracking-wider">Level 18 Grand Clan</div>
+<p class="text-sm font-bold text-neutral-800">Phoenix Vanguard 🛡️</p>
+</div>
+<span class="bg-[#FF9248] text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">TOP 10</span>
+</div>
+<!-- Member Avatars Row -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex -space-x-1.5 items-center">
+<div class="w-7 h-7 rounded-full bg-orange-400 text-white font-bold text-[10px] flex items-center justify-center ring-2 ring-white">PV</div>
+<div class="w-7 h-7 rounded-full bg-blue-400 text-white font-bold text-[10px] flex items-center justify-center ring-2 ring-white">ZX</div>
+<div class="w-7 h-7 rounded-full bg-purple-400 text-white font-bold text-[10px] flex items-center justify-center ring-2 ring-white">AL</div>
+<div class="w-7 h-7 rounded-full bg-neutral-200 text-neutral-700 font-bold text-[10px] flex items-center justify-center ring-2 ring-white">+28</div>
+</div>
+<span class="text-xs font-semibold text-[#FF6B1A]">24 Online Now</span>
+</div>
+</div>
+<!-- Clan Daily Quests Mini List -->
+<div class="space-y-2 mb-4">
+<div class="flex items-center justify-between text-xs bg-neutral-50 p-2.5 rounded-xl border border-neutral-100">
+<div class="flex items-center space-x-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="font-semibold text-neutral-700">Clan Boss Expedition</span>
+</div>
+<span class="font-bold text-amber-600">80% Done</span>
+</div>
+<div class="flex items-center justify-between text-xs bg-neutral-50 p-2.5 rounded-xl border border-neutral-100">
+<div class="flex items-center space-x-2">
+<span class="w-2 h-2 rounded-full bg-orange-400"></span>
+<span class="font-semibold text-neutral-700">Family Party Room</span>
+</div>
+<span class="text-neutral-500 font-medium">Tonight 20:00</span>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full py-3.5 bg-gradient-to-r from-[#FF9248] to-[#FF6B1A] text-white font-bold rounded-2xl shadow-lg shadow-orange-500/25 active:scale-98 transition-transform text-sm tracking-wide" onclick="closeSheets()">
+      View Family Hall
+    </button>
+</div>
+</div>
+<!-- 3. NEARBY / RADAR SCANNER SHEET -->
+<div class="sheet-backdrop absolute inset-0 z-50 bg-black/50 backdrop-blur-sm flex flex-col justify-end" id="sheet-nearby">
+<div class="flex-1 w-full" onclick="closeSheets()"></div>
+<div class="bottom-sheet bg-white rounded-t-[28px] p-5 pb-7 shadow-2xl w-full flex flex-col max-h-[85%] relative border-t border-teal-100">
+<!-- Top Drag Handle -->
+<div class="w-10 h-1 bg-neutral-200 rounded-full mx-auto mb-3"></div>
+<!-- Sheet Header -->
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center space-x-2.5">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#21B4A6] to-[#72ECD5] flex items-center justify-center shadow-sm">
+<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<h2 class="text-base font-bold text-neutral-900 tracking-tight">Nearby Radar Scanner</h2>
+<p class="text-xs text-[#20B2AA] font-medium">34 people active within 2 km</p>
+</div>
+</div>
+<button class="w-7 h-7 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-500 hover:bg-neutral-200 transition-colors" onclick="closeSheets()">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+<!-- Animated Radar Visual -->
+<div class="h-32 bg-gradient-to-b from-teal-50/70 to-emerald-50/40 rounded-2xl border border-teal-100 relative flex items-center justify-center overflow-hidden mb-4">
+<!-- Radar ripple circles -->
+<div class="absolute w-28 h-28 rounded-full border-2 border-[#20B2AA]/30 radar-wave-1"></div>
+<div class="absolute w-28 h-28 rounded-full border-2 border-[#20B2AA]/20 radar-wave-2"></div>
+<div class="absolute w-28 h-28 rounded-full border border-[#20B2AA]/15 radar-wave-3"></div>
+<!-- Central user marker -->
+<div class="relative z-10 w-11 h-11 rounded-full bg-gradient-to-tr from-[#21B4A6] to-[#72ECD5] flex items-center justify-center shadow-md border-2 border-white">
+<svg class="w-5 h-5 text-white" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"></path>
+</svg>
+</div>
+<!-- Surrounding blips -->
+<div class="absolute top-6 left-12 flex items-center space-x-1 bg-white/90 px-2 py-0.5 rounded-full border border-teal-200 text-[10px] font-semibold text-teal-800 shadow-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+<span>Maya • 300m</span>
+</div>
+<div class="absolute bottom-6 right-10 flex items-center space-x-1 bg-white/90 px-2 py-0.5 rounded-full border border-teal-200 text-[10px] font-semibold text-teal-800 shadow-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+<span>Ken • 850m</span>
+</div>
+</div>
+<!-- Quick Filter / Toggle Row -->
+<div class="flex items-center justify-between text-xs mb-4 px-1 text-neutral-600">
+<span class="font-medium">Filter: <b class="text-neutral-900 font-bold">All Users</b></span>
+<span class="text-teal-600 font-semibold cursor-pointer">Adjust Distance &gt;</span>
+</div>
+<!-- Action Buttons Row -->
+<div class="grid grid-cols-2 gap-2.5">
+<button class="py-3 bg-neutral-100 text-neutral-700 font-bold rounded-2xl active:scale-98 transition-transform text-xs tracking-wide" onclick="closeSheets()">
+        Refresh Radar
+      </button>
+<button class="py-3 bg-gradient-to-r from-[#21B4A6] to-[#18D2C2] text-white font-bold rounded-2xl shadow-lg shadow-teal-500/25 active:scale-98 transition-transform text-xs tracking-wide" onclick="closeSheets()">
+        Say Hello 👋
+      </button>
+</div>
+</div>
+</div>
+<script>
+  function openMomentsFeed() {
+    const feed = document.getElementById('moments-feed-view');
+    if (feed) feed.classList.add('active');
+  }
+
+  function closeMomentsFeed() {
+    const feed = document.getElementById('moments-feed-view');
+    if (feed) feed.classList.remove('active');
+  }
+
+  function toggleLike(btnId, countId) {
+    const btn = document.getElementById(btnId);
+    const count = document.getElementById(countId);
+    if (!btn || !count) return;
+    
+    const svg = btn.querySelector('.heart-icon');
+    const isLiked = btn.classList.contains('text-rose-500');
+    let currentVal = parseInt(count.innerText, 10);
+
+    if (isLiked) {
+      btn.classList.remove('text-rose-500');
+      btn.classList.add('text-neutral-600');
+      svg.setAttribute('fill', 'none');
+      svg.classList.remove('heart-bounce');
+      count.innerText = currentVal - 1;
+    } else {
+      btn.classList.add('text-rose-500');
+      btn.classList.remove('text-neutral-600');
+      svg.setAttribute('fill', 'currentColor');
+      svg.classList.add('heart-bounce');
+      count.innerText = currentVal + 1;
+      setTimeout(() => svg.classList.remove('heart-bounce'), 350);
+    }
+  }
+
+  function openSheet(id) {
+    document.querySelectorAll('.sheet-backdrop').forEach(sheet => {
+      sheet.classList.remove('active');
+    });
+    const target = document.getElementById(id);
+    if (target) {
+      target.classList.add('active');
+    }
+  }
+
+  function closeSheets() {
+    document.querySelectorAll('.sheet-backdrop').forEach(sheet => {
+      sheet.classList.remove('active');
+    });
+  }
+
+  // Handle escape key to dismiss
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeSheets();
+      closeMomentsFeed();
+    }
+  });
+</script>
+</div>
+</body></html>

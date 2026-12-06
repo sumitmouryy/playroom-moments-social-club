@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Voice Room - Related</title>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Font Awesome & Google Fonts -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans+Oriya:wght@600;700&amp;family=UnifrakturMaguntia&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            appDark: '#121217',
+            appGrey: '#8E8E93',
+            appLightGrey: '#F6F7F9',
+            brandCyan: '#21D4E6',
+            badgeOrange: '#FF6433',
+            tagGreen: '#EAF8F2',
+            tagGreenText: '#27AE60',
+            tagPink: '#FDF0F0',
+            tagPinkText: '#EB5757',
+            tagBlue: '#EEF7FE',
+            tagBlueText: '#2D9CDB',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+            oriya: ['"Noto Sans Oriya"', 'sans-serif'],
+            gothic: ['"UnifrakturMaguntia"', 'cursive']
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="typography">
+    .font-serif-italic {
+      font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+      font-style: italic;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .custom-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .banner-gradient {
+      background: linear-gradient(105deg, #6c2cf5 0%, #7e3df8 45%, #9b5cfb 80%, #b367fc 100%);
+    }
+    .podium-box-1 {
+      background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
+      clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+    }
+    .podium-box-2 {
+      background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%);
+      clip-path: polygon(12% 0%, 88% 0%, 100% 100%, 0% 100%);
+    }
+  </style>
+<style data-purpose="device-framing">
+    body {
+      background-color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+    .mobile-container {
+      width: 100%;
+      max-width: 412px;
+      height: 100vh;
+      max-height: 900px;
+      background-color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+    @media (max-width: 480px) {
+      .mobile-container {
+        height: 100vh;
+        max-height: 100vh;
+        border-radius: 0;
+      }
+    }
+    @media (min-width: 481px) {
+      .mobile-container {
+        border-radius: 36px;
+        border: 4px solid #1a1a1a;
+      }
+    }
+  </style>
+<!-- END: Custom Styles -->
+</head>
+<body class="font-sans antialiased text-gray-900 select-none">
+<!-- BEGIN: Phone Screen Container -->
+<div class="mobile-container">
+<!-- BEGIN: Android Top Status Bar -->
+<header class="w-full pt-2 px-5 pb-1 flex justify-between items-center text-xs font-semibold text-gray-900 z-30 select-none" data-purpose="status-bar">
+<!-- Left side: Time and camera icon -->
+<div class="flex items-center space-x-1.5">
+<span class="tracking-tight text-[13px] font-bold" id="status-bar-time">12:10</span>
+<svg class="w-3.5 h-3.5 text-gray-800" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<rect height="18" rx="5" stroke-width="2.2" width="20" x="2" y="3"></rect>
+<circle cx="12" cy="12" r="4.5" stroke-width="2.2"></circle>
+<circle cx="18" cy="6.5" fill="currentColor" r="1.2"></circle>
+</svg>
+</div>
+<!-- Right side: Connection indicators and Battery -->
+<div class="flex items-center space-x-1.5 text-[11px]">
+<!-- VoWiFi / Signal Icon -->
+<span class="text-[9px] font-extrabold tracking-tighter leading-none border border-gray-800 px-0.5 rounded-[2px] scale-90">Vo<br/>WiFi</span>
+<!-- Cellular Signal -->
+<div class="flex items-end space-x-0.5 h-3 px-0.5">
+<div class="w-0.5 h-1 bg-gray-900 rounded-xs"></div>
+<div class="w-0.5 h-1.5 bg-gray-900 rounded-xs"></div>
+<div class="w-0.5 h-2 bg-gray-900 rounded-xs"></div>
+<div class="w-0.5 h-2.5 bg-gray-900 rounded-xs"></div>
+</div>
+<!-- Speed Icon / VoLTE -->
+<svg class="w-3 h-3 text-gray-800" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98A16.88 16.88 0 0012 4z"></path>
+</svg>
+<!-- Battery Icon & Percentage -->
+<div class="flex items-center space-x-0.5">
+<div class="w-5 h-2.5 border-[1.5px] border-gray-800 rounded-xs p-[1px] flex items-center relative">
+<div class="h-full bg-gray-800 rounded-xs" style="width: 47%;"></div>
+<div class="absolute -right-[3px] top-[1.5px] w-[2px] h-[3px] bg-gray-800 rounded-r-xs"></div>
+</div>
+<span class="text-[10px] font-bold tracking-tight">47%</span>
+</div>
+</div>
+</header>
+<!-- END: Android Top Status Bar -->
+<!-- BEGIN: Top Navigation Section -->
+<section class="px-5 pt-3 pb-2 flex items-center justify-between z-30 bg-white" data-purpose="top-navigation">
+<!-- Main Category Tabs -->
+<div class="flex items-baseline space-x-4">
+<button class="relative text-[24px] font-bold text-[#111111] tracking-tight transition-all cursor-pointer focus:outline-none flex flex-col items-center" id="nav-tab-related" onclick="switchMainTab('related')">
+<span>Related</span>
+<span class="hidden w-5 h-1.5 bg-[#00D0D9] rounded-full mt-0.5 shadow-sm" id="indicator-related"></span>
+</button>
+<button class="relative text-[18px] font-semibold text-[#8E8E93] tracking-tight transition-all cursor-pointer hover:text-gray-600 focus:outline-none flex flex-col items-center" id="nav-tab-all" onclick="switchMainTab('all')">
+<span>All</span>
+<span class="hidden w-5 h-1.5 bg-[#00D0D9] rounded-full mt-0.5 shadow-sm" id="indicator-all"></span>
+</button>
+<button class="relative text-[18px] font-semibold text-[#8E8E93] tracking-tight transition-all cursor-pointer hover:text-gray-600 focus:outline-none flex flex-col items-center" id="nav-tab-popular" onclick="switchMainTab('popular')">
+<span>Popular</span>
+<span class="hidden w-5 h-1.5 bg-[#00D0D9] rounded-full mt-0.5 shadow-sm" id="indicator-popular"></span>
+</button>
+</div>
+<!-- Right Action Icons -->
+<div class="flex items-center space-x-3.5">
+<button aria-label="Search" class="text-gray-800 hover:text-black transition-transform active:scale-95" type="button">
+<svg class="w-6 h-6 stroke-[2.2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="7"></circle>
+<line stroke-linecap="round" x1="16.5" x2="21.5" y1="16.5" y2="21.5"></line>
+</svg>
+</button>
+<!-- Cyan Action Button with Plus Icon -->
+<button aria-label="Create Voice Room" class="w-8 h-8 rounded-full bg-[#20D5EC] flex items-center justify-center text-white shadow-sm active:scale-95 transition" type="button">
+<svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<line stroke-linecap="round" x1="12" x2="12" y1="5" y2="19"></line>
+<line stroke-linecap="round" x1="5" x2="19" y1="12" y2="12"></line>
+</svg>
+</button>
+</div>
+</section>
+<!-- END: Top Navigation Section -->
+<!-- BEGIN: Scrollable Body Content -->
+<main class="flex-1 overflow-y-auto px-4 custom-scroll relative" data-purpose="main-room-content" id="main-scroll-view">
+<!-- ==================== TAB 1: RELATED ==================== -->
+<div class="block" id="content-related">
+<!-- BEGIN: Featured Related Card -->
+<section class="mt-2 mb-4" data-purpose="featured-card">
+<div class="relative bg-[#F4F6F9] rounded-2xl p-3 flex items-center shadow-xs overflow-hidden">
+<!-- Orange Ribbon Badge -->
+<div class="absolute top-2 right-2 bg-[#FF7144] text-white text-[10px] font-semibold px-2.5 py-0.5 rounded-full tracking-wide">
+  Related
+</div>
+<!-- Card Thumbnail -->
+<div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 relative bg-emerald-800">
+<img alt="Person in grassy field" class="w-full h-full object-cover" src="/__l5e/assets-v1/e7ffe05d-86ff-4eff-a56b-0029263dc022/image-b1a453f9784f6a.jpg"/>
+</div>
+<!-- Card Details -->
+<div class="ml-3 flex flex-col justify-center">
+<div class="flex items-center space-x-1">
+<span class="font-bold text-gray-900 text-base">miss u</span>
+<span class="text-base leading-none">🥺</span>
+</div>
+<div class="flex items-center space-x-2 mt-1.5">
+<span class="text-[11px] font-medium text-[#2F80ED] bg-blue-50 px-2 py-0.5 rounded-full">Music</span>
+<div class="flex items-center space-x-1 text-gray-400 text-xs">
+<!-- User offline icon -->
+<svg class="w-3.5 h-3.5 fill-gray-400" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" fill-rule="evenodd"></path>
+</svg>
+<span class="text-[11px] text-[#8E8E93]">Offline</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Featured Related Card -->
+<!-- BEGIN: Sub-Navigation Tabs -->
+<section class="py-2 flex items-center space-x-5 border-b border-transparent" data-purpose="sub-category-tabs">
+<button class="related-sub-tab relative flex flex-col items-center cursor-pointer focus:outline-none" onclick="switchRelatedSubTab(this)">
+<span class="text-[17px] font-bold text-gray-950 tracking-tight">Recents</span>
+<span class="sub-tab-glow absolute -bottom-1.5 w-4 h-1.5 bg-[#5CE1E6]/50 rounded-full blur-[1.5px]"></span>
+</button>
+<button class="related-sub-tab relative flex flex-col items-center cursor-pointer focus:outline-none" onclick="switchRelatedSubTab(this)">
+<span class="text-[15px] font-medium text-appGrey tracking-tight hover:text-gray-800 transition">I joined</span>
+<span class="sub-tab-glow hidden absolute -bottom-1.5 w-4 h-1.5 bg-[#5CE1E6]/50 rounded-full blur-[1.5px]"></span>
+</button>
+<button class="related-sub-tab relative flex flex-col items-center cursor-pointer focus:outline-none" onclick="switchRelatedSubTab(this)">
+<span class="text-[15px] font-medium text-appGrey tracking-tight hover:text-gray-800 transition">Following</span>
+<span class="sub-tab-glow hidden absolute -bottom-1.5 w-4 h-1.5 bg-[#5CE1E6]/50 rounded-full blur-[1.5px]"></span>
+</button>
+</section>
+<!-- END: Sub-Navigation Tabs -->
+<!-- BEGIN: Room Listing Rows -->
+<div class="space-y-3 pt-2 pb-24" data-purpose="room-list">
+<!-- Row 1: Name has been reset -->
+<article class="flex items-center justify-between py-1 cursor-pointer" data-purpose="room-item">
+<div class="flex items-center space-x-3">
+<!-- Avatar: Cute Cyan Character -->
+<div class="w-[66px] h-[66px] rounded-2xl bg-[#FFE459] flex items-center justify-center p-1.5 shrink-0 overflow-hidden shadow-xs">
+<div class="w-full h-full bg-[#18C3F8] rounded-xl flex flex-col items-center justify-center border-2 border-black relative">
+<div class="w-2.5 h-3 bg-black rounded-full absolute top-2 left-2"></div>
+<div class="w-2.5 h-3 bg-black rounded-full absolute top-2 right-2"></div>
+<div class="w-3 h-2 bg-black rounded-b-full mt-2"></div>
+</div>
+</div>
+<!-- Info -->
+<div class="flex flex-col">
+<h2 class="font-bold text-[15px] text-gray-900 tracking-tight">Name has been reset</h2>
+<div class="flex items-center space-x-2 mt-1">
+<span class="text-[10px] font-semibold text-[#27AE60] bg-[#EAF8F2] px-2 py-0.5 rounded-full">Chats</span>
+<div class="flex items-center space-x-1 text-gray-400">
+<svg class="w-3 h-3 fill-gray-400" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" fill-rule="evenodd"></path></svg>
+<span class="text-[11px] text-[#8E8E93]">Offline</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Badges -->
+<div class="flex items-center space-x-1">
+<span class="w-6 h-6 rounded-full bg-gradient-to-tr from-amber-700 to-amber-500 text-[10px] text-white flex items-center justify-center shadow-xs">🎙️</span>
+<span class="w-6 h-6 rounded-full bg-gradient-to-tr from-rose-700 to-amber-600 text-[10px] text-white flex items-center justify-center shadow-xs">🏰</span>
+</div>
+</article>
+<!-- Row 2: GF la jao -->
+<article class="flex items-center justify-between py-1 cursor-pointer" data-purpose="room-item">
+<div class="flex items-center space-x-3">
+<!-- Avatar: Girl by pond with lock badge -->
+<div class="w-[66px] h-[66px] rounded-2xl shrink-0 overflow-hidden relative shadow-xs">
+<img alt="Girl in traditional attire" class="w-full h-full object-cover" src="/__l5e/assets-v1/541b51a4-c779-4240-afd9-5bb4fd89ce77/image-250040cc67e2ce.jpg"/>
+<div class="absolute bottom-1 right-1 w-4 h-4 bg-black/60 backdrop-blur-xs rounded-full flex items-center justify-center">
+<svg class="w-2.5 h-2.5 text-white" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" fill-rule="evenodd"></path>
+</svg>
+</div>
+</div>
+<!-- Info -->
+<div class="flex flex-col">
+<h2 class="font-bold text-[15px] text-gray-900 tracking-tight flex items-center">
+  GF 🫵 💝 la jao
+</h2>
+<div class="flex items-center space-x-2 mt-1">
+<span class="text-[10px] font-semibold text-[#EB5757] bg-[#FDF0F0] px-2 py-0.5 rounded-full">Friends</span>
+<div class="flex items-center space-x-1 text-gray-400">
+<svg class="w-3 h-3 fill-gray-400" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" fill-rule="evenodd"></path></svg>
+<span class="text-[11px] text-[#8E8E93]">Offline</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Badges -->
+<div class="flex items-center space-x-1">
+<span class="w-6 h-6 rounded-full bg-gradient-to-tr from-blue-600 to-cyan-400 text-[10px] text-white flex items-center justify-center shadow-xs">🛡️</span>
+<span class="w-6 h-6 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 text-[10px] text-white flex items-center justify-center shadow-xs">👑</span>
+</div>
+</article>
+<!-- Row 3: | DREAM. -->
+<article class="flex items-center justify-between py-1 cursor-pointer" data-purpose="room-item">
+<div class="flex items-center space-x-3">
+<div class="w-[66px] h-[66px] rounded-2xl bg-black text-white p-1 flex flex-col justify-center items-center text-center shrink-0 border border-gray-800 shadow-xs">
+<span class="text-[7.5px] font-black uppercase tracking-tighter leading-tight text-gray-300">EVERY<br/>SUCCESS STORY<br/>STARTED WITH A</span>
+<span class="text-[11px] font-extrabold uppercase tracking-tight text-white mt-0.5">DREAM</span>
+</div>
+<!-- Info -->
+<div class="flex flex-col">
+<h2 class="font-bold text-[15px] text-gray-900 tracking-tight">| DREAM.</h2>
+<div class="flex items-center space-x-2 mt-1">
+<span class="text-[10px] font-semibold text-[#2F80ED] bg-[#EEF7FE] px-2 py-0.5 rounded-full">Music</span>
+<div class="flex items-center space-x-1 text-gray-400">
+<svg class="w-3 h-3 fill-gray-400" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" fill-rule="evenodd"></path></svg>
+<span class="text-[11px] text-[#8E8E93]">Offline</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Badges -->
+<div class="flex items-center space-x-1">
+<span class="w-5 h-5 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 text-[9px] flex items-center justify-center shadow-xs">🎁</span>
+<span class="w-5 h-5 rounded-full bg-gradient-to-tr from-amber-600 to-amber-400 text-[9px] flex items-center justify-center shadow-xs">🎤</span>
+<span class="w-5 h-5 rounded-full bg-gradient-to-tr from-gray-400 to-slate-200 text-[9px] flex items-center justify-center shadow-xs">🔘</span>
+</div>
+</article>
+<!-- Row 4: Two Soul ❤️ -->
+<article class="flex items-center justify-between py-1 cursor-pointer" data-purpose="room-item">
+<div class="flex items-center space-x-3">
+<div class="w-[66px] h-[66px] rounded-2xl shrink-0 overflow-hidden shadow-xs bg-slate-900">
+<img alt="Two Souls artwork" class="w-full h-full object-cover" src="/__l5e/assets-v1/5fc9f3a2-0cc6-4858-bf19-4b41dc7b4025/image-2a9330fa2ea94a.jpg"/>
+</div>
+<!-- Info -->
+<div class="flex flex-col">
+<h2 class="font-serif-italic font-bold text-[16px] text-gray-900 tracking-normal flex items-center">
+  Two Soul <span class="text-red-500 ml-1.5 font-sans">❤️</span>
+</h2>
+<div class="flex items-center space-x-2 mt-1">
+<span class="text-[10px] font-semibold text-[#EB5757] bg-[#FDF0F0] px-2 py-0.5 rounded-full">Friends</span>
+<div class="flex items-center space-x-1 text-gray-400">
+<svg class="w-3 h-3 fill-gray-400" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" fill-rule="evenodd"></path></svg>
+<span class="text-[11px] text-[#8E8E93]">Offline</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Badges -->
+<div class="flex items-center space-x-1">
+<span class="w-6 h-6 rounded-full bg-gradient-to-tr from-blue-500 to-cyan-400 text-[10px] text-white flex items-center justify-center shadow-xs">🛡️</span>
+<span class="w-6 h-6 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 text-[10px] text-white flex items-center justify-center shadow-xs">🎙️</span>
+</div>
+</article>
+<!-- Row 5: Dehli.Boy -->
+<article class="flex items-center justify-between py-1 cursor-pointer" data-purpose="room-item">
+<div class="flex items-center space-x-3">
+<div class="w-[66px] h-[66px] rounded-2xl shrink-0 overflow-hidden shadow-xs bg-amber-950">
+<img alt="Dehli Boy Profile" class="w-full h-full object-cover" src="/__l5e/assets-v1/58acb6c5-b4a1-452a-a042-6e25dd0b242d/image-54986bee6f512d.jpg"/>
+</div>
+<!-- Info -->
+<div class="flex flex-col">
+<h2 class="font-serif-italic font-bold text-[15px] text-gray-900 tracking-normal flex items-center">
+  🪷 Dehli.Boy 💋 🎀
+</h2>
+<div class="flex items-center space-x-2 mt-1">
+<span class="text-[10px] font-semibold text-[#27AE60] bg-[#EAF8F2] px-2 py-0.5 rounded-full">Chats</span>
+<div class="flex items-center space-x-1 text-gray-400">
+<svg class="w-3 h-3 fill-gray-400" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" fill-rule="evenodd"></path></svg>
+<span class="text-[11px] text-[#8E8E93]">Offline</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Badges -->
+<div class="flex items-center space-x-1">
+<span class="w-6 h-6 rounded-full bg-gradient-to-tr from-rose-800 to-amber-700 text-[10px] text-white flex items-center justify-center shadow-xs">🎤</span>
+<span class="w-6 h-6 rounded-full bg-gradient-to-tr from-amber-700 to-yellow-600 text-[10px] text-white flex items-center justify-center shadow-xs">🏰</span>
+</div>
+</article>
+<!-- Row 6: SOPHISTICATED -->
+<article class="flex items-center justify-between py-1 opacity-90 cursor-pointer" data-purpose="room-item">
+<div class="flex items-center space-x-3">
+<div class="w-[66px] h-[66px] rounded-2xl shrink-0 overflow-hidden shadow-xs bg-gray-900">
+<img alt="Couple embracing" class="w-full h-full object-cover grayscale" src="/__l5e/assets-v1/47003401-e028-4303-9582-f1f31d0ba111/image-43e7d19b0bfaa3.jpg"/>
+</div>
+<!-- Info -->
+<div class="flex flex-col">
+<h2 class="font-bold text-[14px] text-gray-900 tracking-tight flex items-center">
+  SOPHISTICATED 👽
+</h2>
+</div>
+</div>
+</article>
+</div>
+<!-- END: Room Listing Rows -->
+<!-- Floating Promotion Badge Widget (₹299) -->
+<aside class="absolute right-3.5 bottom-6 z-20 flex flex-col items-center cursor-pointer pointer-events-auto" data-purpose="floating-promo-widget">
+<div class="relative w-16 h-14 flex items-center justify-center">
+<div class="absolute -top-1 w-12 h-10 bg-gradient-to-b from-amber-200 to-amber-400 rounded-lg transform -rotate-6 shadow-sm border border-yellow-200/50"></div>
+<div class="absolute top-0 w-13 h-11 bg-gradient-to-b from-amber-300 to-amber-500 rounded-lg transform rotate-3 shadow-sm border border-yellow-100/60 flex items-center justify-center">
+<span class="text-xs font-bold text-amber-900/60">📦</span>
+</div>
+<div class="absolute -bottom-1 bg-[#FFF5E0] border border-[#F3BE6B] text-amber-900 font-extrabold text-[11px] px-2 py-0.5 rounded-full shadow-md flex items-center">
+  ₹299
+</div>
+</div>
+<div class="mt-2 bg-black/60 backdrop-blur-xs text-white text-[10px] font-semibold px-2 py-0.5 rounded-full tracking-tight">
+  10 d 11 h
+</div>
+<div class="flex items-center space-x-1 mt-1.5">
+<span class="w-1 h-1 rounded-full bg-gray-400"></span>
+<span class="w-1 h-1 rounded-full bg-gray-400"></span>
+<span class="w-1 h-1 rounded-full bg-gray-400"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-gray-600"></span>
+<span class="w-1 h-1 rounded-full bg-gray-400"></span>
+</div>
+</aside>
+</div>
+<!-- ==================== TAB 2: ALL ==================== -->
+<div class="hidden" id="content-all">
+<!-- BEGIN: HotRoomBanner -->
+<section class="mt-1 mb-2" data-purpose="hot-room-promo">
+<div class="banner-gradient rounded-[20px] p-3 text-white relative overflow-hidden shadow-lg flex justify-between h-[126px]">
+<div class="absolute top-2 left-16 w-1.5 h-1.5 bg-yellow-300 rounded-full rotate-45 opacity-80"></div>
+<div class="absolute top-6 left-32 w-2 h-1 bg-pink-400 rounded-full rotate-12 opacity-75"></div>
+<div class="absolute bottom-5 left-10 w-2 h-1 bg-blue-300 rounded-full -rotate-45 opacity-60"></div>
+<div class="absolute top-2 right-24 w-1.5 h-3 bg-yellow-200 rounded-full rotate-45 opacity-70"></div>
+<div class="flex flex-col justify-between z-10 pl-1">
+<div class="pt-1">
+<h2 class="text-[27px] font-black italic tracking-wide text-transparent bg-clip-text bg-gradient-to-b from-[#FFF500] via-[#FFD600] to-[#FFA800] drop-shadow-[0_2px_4px_rgba(0,0,0,0.4)]">
+  HOT <span class="text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]">ROOM</span>
+</h2>
+</div>
+<button class="bg-[#5922dc]/70 hover:bg-[#5922dc] backdrop-blur-sm border border-white/20 px-3 py-1 rounded-full text-[11px] font-medium flex items-center space-x-1.5 w-fit active:scale-95 transition-transform mb-1 shadow-sm">
+<span class="text-gray-100">View the ranking</span>
+<i class="fa-solid fa-play text-[7px] text-yellow-300"></i>
+</button>
+</div>
+<div class="relative w-44 h-full flex items-end justify-center pr-1 select-none">
+<!-- Rank 2 -->
+<div class="flex flex-col items-center relative -mr-2 z-10">
+<div class="w-10 h-10 rounded-full border-2 border-white/80 shadow-md overflow-hidden bg-gray-800">
+<img alt="Rank 2 Room Cover" class="w-full h-full object-cover" src="/__l5e/assets-v1/9eaf9e53-d259-47f5-968d-5f18a6f4c329/image-972c23537b042c.jpg"/>
+</div>
+<div class="w-11 h-9 podium-box-2 flex items-center justify-center text-white font-black text-xs shadow-inner mt-0.5">2</div>
+</div>
+<!-- Rank 1 -->
+<div class="flex flex-col items-center relative z-20 -mb-1">
+<div class="w-12 h-12 rounded-full border-2 border-yellow-300 shadow-lg overflow-hidden bg-gray-900 relative">
+<img alt="Rank 1 Room Cover" class="w-full h-full object-cover" src="/__l5e/assets-v1/3abb467d-371c-46ee-8d71-d1a0649f7776/image-d274aca8911ee5.jpg"/>
+</div>
+<div class="w-13 h-12 podium-box-1 flex items-center justify-center text-white font-black text-sm shadow-inner mt-0.5">1</div>
+</div>
+<!-- Rank 3 -->
+<div class="flex flex-col items-center relative -ml-1 z-10">
+<div class="w-10 h-10 rounded-full border-2 border-amber-500/80 shadow-md overflow-hidden bg-red-950 flex items-center justify-center">
+<img alt="Rank 3 Room Cover" class="w-full h-full object-cover" src="/__l5e/assets-v1/e765c702-a596-4334-a5c1-50f2c939c7bc/image-380f9409e4987f.jpg"/>
+</div>
+<div class="w-9 h-7 bg-gradient-to-b from-indigo-500 to-indigo-700 rounded-t-sm flex items-center justify-center text-[10px] font-bold text-white mt-0.5">3</div>
+</div>
+</div>
+<div class="absolute bottom-1.5 left-0 right-0 flex justify-center items-center space-x-1">
+<span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+</div>
+</div>
+</section>
+<!-- END: HotRoomBanner -->
+<!-- Category Filter Pills -->
+<section class="w-full py-1.5 overflow-x-auto no-scrollbar" data-purpose="horizontal-category-filter">
+<div class="flex items-center space-x-5 py-1">
+<button class="category-filter-btn relative flex flex-col items-center shrink-0 cursor-pointer focus:outline-none" onclick="switchCategoryFilter(this)">
+<span class="text-[17px] font-extrabold text-[#111111]">All</span>
+<span class="filter-indicator w-5 h-1.5 bg-[#00D0D9] rounded-full absolute -bottom-1 opacity-90"></span>
+</button>
+<button class="category-filter-btn relative flex flex-col items-center shrink-0 cursor-pointer focus:outline-none" onclick="switchCategoryFilter(this)">
+<span class="text-[15px] font-semibold text-[#8E8E93] hover:text-black transition-colors">Friends</span>
+<span class="filter-indicator hidden w-5 h-1.5 bg-[#00D0D9] rounded-full absolute -bottom-1 opacity-90"></span>
+</button>
+<button class="category-filter-btn relative flex flex-col items-center shrink-0 cursor-pointer focus:outline-none" onclick="switchCategoryFilter(this)">
+<span class="text-[15px] font-semibold text-[#8E8E93] hover:text-black transition-colors">PK</span>
+<span class="filter-indicator hidden w-5 h-1.5 bg-[#00D0D9] rounded-full absolute -bottom-1 opacity-90"></span>
+</button>
+<button class="category-filter-btn relative flex flex-col items-center shrink-0 cursor-pointer focus:outline-none" onclick="switchCategoryFilter(this)">
+<span class="text-[15px] font-semibold text-[#8E8E93] hover:text-black transition-colors">Music</span>
+<span class="filter-indicator hidden w-5 h-1.5 bg-[#00D0D9] rounded-full absolute -bottom-1 opacity-90"></span>
+</button>
+<button class="category-filter-btn relative flex flex-col items-center shrink-0 cursor-pointer focus:outline-none" onclick="switchCategoryFilter(this)">
+<span class="text-[15px] font-semibold text-[#8E8E93] hover:text-black transition-colors">Video</span>
+<span class="filter-indicator hidden w-5 h-1.5 bg-[#00D0D9] rounded-full absolute -bottom-1 opacity-90"></span>
+</button>
+<button class="category-filter-btn relative flex flex-col items-center shrink-0 cursor-pointer focus:outline-none" onclick="switchCategoryFilter(this)">
+<span class="text-[15px] font-semibold text-[#8E8E93] hover:text-black transition-colors">Game</span>
+<span class="filter-indicator hidden w-5 h-1.5 bg-[#00D0D9] rounded-full absolute -bottom-1 opacity-90"></span>
+</button>
+</div>
+</section>
+<!-- All Rooms List -->
+<div class="divide-y divide-transparent flex flex-col space-y-3.5 mt-2 pb-24" data-purpose="voice-room-list">
+<!-- Item 1: 120+ 10K PVT -->
+<article class="flex items-center justify-between py-1 cursor-pointer">
+<div class="flex items-center space-x-3">
+<div class="w-[66px] h-[66px] rounded-2xl overflow-hidden bg-gradient-to-br from-red-600 to-rose-700 p-1 flex flex-col justify-center items-center shadow-sm relative shrink-0">
+<span class="text-[8px] text-amber-200 opacity-80 uppercase tracking-tighter">Gold Envelope</span>
+<span class="text-sm font-bold text-amber-300">607</span>
+<div class="absolute bottom-2 w-7 h-2.5 border-t border-amber-300/40 rounded-full"></div>
+</div>
+<div class="flex flex-col space-y-1.5">
+<h3 class="text-[15px] font-bold text-gray-900 tracking-tight flex items-center">
+  120<span class="text-gray-600 font-normal mx-0.5">➕</span>10K PVT ...
+</h3>
+<div class="flex items-center space-x-2 text-[11px] text-gray-400">
+<span class="bg-[#E7F7FF] text-[#22A7F0] font-semibold px-2 py-0.5 rounded-full text-[10px]">Music</span>
+<span class="flex items-center space-x-0.5">
+<i class="fa-solid fa-user text-[9px] text-gray-300"></i>
+<span class="font-medium text-gray-500">97</span>
+</span>
+<span class="flex items-center space-x-0.5 text-gray-400">
+<i class="fa-solid fa-gamepad text-[10px] text-gray-300"></i>
+<span class="font-normal text-[10.5px]">Bingo·Power-up</span>
+</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end space-y-1 shrink-0">
+<div class="bg-gradient-to-r from-purple-500 via-pink-500 to-rose-400 text-white text-[10.5px] font-bold px-2.5 py-0.5 rounded-full shadow-sm flex items-center space-x-1">
+<span class="text-yellow-300 text-xs">⭐</span>
+<span>Partying...</span>
+</div>
+<div class="flex items-center space-x-1 pt-0.5">
+<div class="w-4 h-4 rounded-full bg-amber-400 text-amber-900 flex items-center justify-center text-[8px] shadow-sm"><i class="fa-solid fa-crown text-[8px] text-white"></i></div>
+<div class="w-4 h-4 rounded-full bg-cyan-500 text-white flex items-center justify-center text-[7px] shadow-sm"><i class="fa-solid fa-microphone"></i></div>
+<div class="w-4 h-4 rounded-full bg-rose-400 text-white flex items-center justify-center text-[7px] shadow-sm"><i class="fa-solid fa-heart"></i></div>
+</div>
+</div>
+</article>
+<!-- Item 2: SERIOUS PK -->
+<article class="flex items-center justify-between py-1 cursor-pointer">
+<div class="flex items-center space-x-3">
+<div class="w-[66px] h-[66px] rounded-2xl overflow-hidden shadow-sm bg-gray-200 shrink-0">
+<img alt="Couple aesthetic avatar" class="w-full h-full object-cover" src="/__l5e/assets-v1/667a291d-6b6c-4a1f-b280-3503609162e7/image-2d7855a01cce5f.jpg"/>
+</div>
+<div class="flex flex-col space-y-1.5">
+<h3 class="text-[15px] font-bold text-gray-900 tracking-tight flex items-center">
+  S̷E̷R̷I̷O̷U̷S̷ ̷P̷K̷ <span class="ml-1 text-sm">😈⁴v⁴</span>
+</h3>
+<div class="flex items-center space-x-2 text-[11px] text-gray-400">
+<span class="bg-[#FFF0F0] text-[#FF5A79] font-semibold px-2 py-0.5 rounded-full text-[10px]">Friends</span>
+<span class="flex items-center space-x-0.5">
+<i class="fa-solid fa-user text-[9px] text-gray-300"></i>
+<span class="font-medium text-gray-500">88</span>
+</span>
+<span class="flex items-center space-x-0.5 text-gray-400">
+<i class="fa-solid fa-bolt text-[10px] text-gray-300"></i>
+<span class="font-normal text-[10.5px]">1V1 PK</span>
+</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Item 3: SINGING -->
+<article class="flex items-center justify-between py-1 cursor-pointer">
+<div class="flex items-center space-x-3">
+<div class="w-[66px] h-[66px] rounded-2xl overflow-hidden shadow-sm bg-black shrink-0 relative">
+<img alt="Singer silhouette" class="w-full h-full object-cover" src="/__l5e/assets-v1/cc617be6-04aa-483b-ba87-fae7b8d26cf8/image-291aa5d9f321e7.jpg"/>
+</div>
+<div class="flex flex-col space-y-1.5">
+<h3 class="text-[15px] font-bold text-gray-900 tracking-tight flex items-center">
+  SINGING <span class="ml-1 text-base">🎙️</span>
+</h3>
+<div class="flex items-center space-x-2 text-[11px] text-gray-400">
+<span class="bg-[#E7F7FF] text-[#22A7F0] font-semibold px-2 py-0.5 rounded-full text-[10px]">Music</span>
+<span class="flex items-center space-x-0.5">
+<i class="fa-solid fa-user text-[9px] text-gray-300"></i>
+<span class="font-medium text-gray-500">6</span>
+</span>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-1 pr-1 shrink-0">
+<div class="w-4 h-4 rounded-full bg-amber-500 text-white flex items-center justify-center text-[7px] shadow-sm"><i class="fa-solid fa-volume-high"></i></div>
+<div class="w-4 h-4 rounded-full bg-amber-400 text-white flex items-center justify-center text-[7px] shadow-sm"><i class="fa-solid fa-envelope"></i></div>
+<div class="w-4 h-4 rounded-full bg-slate-400 text-white flex items-center justify-center text-[7px] shadow-sm"><i class="fa-solid fa-gem"></i></div>
+</div>
+</article>
+<!-- Item 4: 2x RONAK BINGO -->
+<article class="flex items-center justify-between py-1 cursor-pointer">
+<div class="flex items-center space-x-3">
+<div class="w-[66px] h-[66px] rounded-2xl overflow-hidden shadow-sm bg-neutral-900 shrink-0 relative">
+<img alt="Artist cover" class="w-full h-full object-cover" src="/__l5e/assets-v1/b1c92c52-9fab-4b8f-a4be-b52bb0d79914/image-af7291df91ac74.jpg"/>
+<div class="absolute bottom-0 inset-x-0 bg-blue-900/80 text-[8px] text-center font-extrabold text-amber-300 py-0.5">2x BINGO</div>
+</div>
+<div class="flex flex-col space-y-1.5">
+<h3 class="text-[15px] font-bold text-gray-900 tracking-tight flex items-center">
+  2x RONAK🎱BINGO 🧸...
+</h3>
+<div class="flex items-center space-x-2 text-[11px] text-gray-400">
+<span class="bg-[#FFF4E8] text-[#FF8A00] font-semibold px-2 py-0.5 rounded-full text-[10px]">Game</span>
+<span class="flex items-center space-x-0.5">
+<i class="fa-solid fa-user text-[9px] text-gray-300"></i>
+<span class="font-medium text-gray-500">59</span>
+</span>
+<span class="flex items-center space-x-0.5 text-gray-400">
+<i class="fa-solid fa-dice text-[10px] text-gray-300"></i>
+<span class="font-normal text-[10.5px]">Bingo·Power-up</span>
+</span>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-1 pr-1 shrink-0">
+<div class="w-4 h-4 rounded-full bg-amber-400 text-white flex items-center justify-center text-[7px] shadow-sm"><i class="fa-solid fa-trophy"></i></div>
+<div class="w-4 h-4 rounded-full bg-amber-500 text-white flex items-center justify-center text-[7px] shadow-sm"><i class="fa-solid fa-bullhorn"></i></div>
+<div class="w-4 h-4 rounded-full bg-sky-400 text-white flex items-center justify-center text-[7px] shadow-sm"><i class="fa-solid fa-shield"></i></div>
+</div>
+</article>
+<!-- Item 5: Strong hold -->
+<article class="flex items-center justify-between py-1 cursor-pointer">
+<div class="flex items-center space-x-3">
+<div class="w-[66px] h-[66px] rounded-2xl overflow-hidden shadow-sm bg-neutral-900 shrink-0 relative">
+<img alt="Anime character avatar" class="w-full h-full object-cover" src="/__l5e/assets-v1/91ec8a90-2312-4570-bf86-5730aedf69bb/image-b6569706f04d07.jpg"/>
+</div>
+<div class="flex flex-col space-y-1.5">
+<h3 class="text-[17px] font-normal font-gothic text-gray-900 tracking-wide flex items-center">Strong hold</h3>
+<div class="flex items-center space-x-2 text-[11px] text-gray-400">
+<span class="bg-[#E7F7FF] text-[#22A7F0] font-semibold px-2 py-0.5 rounded-full text-[10px]">Music</span>
+<span class="flex items-center space-x-0.5">
+<i class="fa-solid fa-user text-[9px] text-gray-300"></i>
+<span class="font-medium text-gray-500">47</span>
+</span>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-1 pr-1 shrink-0">
+<div class="w-4 h-4 rounded-full bg-amber-400 text-white flex items-center justify-center text-[7px] shadow-sm"><i class="fa-solid fa-star"></i></div>
+<div class="w-4 h-4 rounded-full bg-amber-500 text-white flex items-center justify-center text-[7px] shadow-sm"><i class="fa-solid fa-award"></i></div>
+<div class="w-4 h-4 rounded-full bg-rose-400 text-white flex items-center justify-center text-[7px] shadow-sm"><i class="fa-solid fa-heart"></i></div>
+</div>
+</article>
+<!-- Item 6: MUSTASHA -->
+<article class="flex items-center justify-between py-1 cursor-pointer">
+<div class="flex items-center space-x-3">
+<div class="w-[66px] h-[66px] rounded-2xl overflow-hidden shadow-sm bg-neutral-300 shrink-0 relative">
+<img alt="Romantic couple avatar" class="w-full h-full object-cover" src="/__l5e/assets-v1/7939d6d1-a605-4d61-8e20-5c9b53538451/image-9228aaab7818f9.jpg"/>
+</div>
+<div class="flex flex-col space-y-1.5">
+<h3 class="text-[15px] font-black text-gray-900 tracking-tight flex items-center">
+  MUSTASHA <span class="ml-1 text-sm">❤️🫂</span>
+</h3>
+</div>
+</div>
+<div class="flex items-center space-x-1 pr-1 shrink-0">
+<div class="w-4 h-4 rounded-full bg-amber-400 text-white flex items-center justify-center text-[7px] shadow-sm"><i class="fa-solid fa-crown"></i></div>
+<div class="w-4 h-4 rounded-full bg-amber-500 text-white flex items-center justify-center text-[7px] shadow-sm"><i class="fa-solid fa-bell"></i></div>
+<div class="w-4 h-4 rounded-full bg-amber-700 text-white flex items-center justify-center text-[7px] shadow-sm"><i class="fa-solid fa-shield"></i></div>
+</div>
+</article>
+</div>
+<!-- Floating Promo Widget for All (₹49) -->
+<aside class="absolute right-3.5 bottom-6 z-20 flex flex-col items-center cursor-pointer pointer-events-auto" data-purpose="floating-promo-card">
+<div class="relative flex flex-col items-center">
+<div class="w-13 h-12 flex items-center justify-center relative">
+<div class="w-11 h-11 bg-gradient-to-b from-blue-100 to-indigo-100 rounded-2xl border-2 border-white shadow-md flex items-center justify-center">
+<i class="fa-solid fa-robot text-2xl text-blue-500"></i>
+</div>
+<div class="absolute -bottom-1.5 bg-[#4285F4] text-white text-[10px] font-bold px-2 py-0.2 rounded-full border border-white shadow-sm">
+  ₹ 49
+</div>
+</div>
+<div class="mt-2.5 bg-black/60 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-md">
+  10 d 12 h
+</div>
+</div>
+</aside>
+</div>
+<!-- ==================== TAB 3: POPULAR ==================== -->
+<div class="hidden" id="content-popular">
+<!-- BEGIN: EventsSection -->
+<section class="mt-2" data-purpose="events-section">
+<div class="flex justify-between items-center mb-2.5">
+<h2 class="text-[17px] font-bold text-neutral-900 tracking-tight">Events</h2>
+<a class="text-xs font-semibold text-neutral-400 flex items-center hover:text-neutral-600" href="#">
+  More
+  <svg class="w-3.5 h-3.5 ml-0.5 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8.25 4.5l7.5 7.5-7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+</div>
+<!-- Horizontal scrollable Event Cards -->
+<div class="flex space-x-3 overflow-x-auto no-scrollbar pb-1">
+<!-- Card 1 -->
+<article class="flex-shrink-0 w-[148px] cursor-pointer">
+<div class="relative w-full h-[92px] rounded-xl overflow-hidden bg-slate-200">
+<img alt="Birthday party decor" class="w-full h-full object-cover" src="/__l5e/assets-v1/5916c6c5-280c-4b69-9537-c38141364cb7/image-6983fa26f89766.jpg"/>
+<span class="absolute bottom-1.5 left-1.5 bg-black/55 backdrop-blur-[2px] text-white text-[10px] font-semibold px-1.5 py-0.5 rounded-full flex items-center">
+  20/11 22:00
+</span>
+</div>
+<div class="mt-1.5">
+<h3 class="text-xs font-bold text-neutral-900 truncate leading-tight">Brithday party Olivia ...</h3>
+<p class="text-[10px] font-medium text-neutral-400 truncate uppercase mt-0.5">OLIVIA HAPPY BIRTHDAY ...</p>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="flex-shrink-0 w-[148px] cursor-pointer">
+<div class="relative w-full h-[92px] rounded-xl overflow-hidden bg-slate-200">
+<img alt="Party banquet balloons" class="w-full h-full object-cover" src="/__l5e/assets-v1/526206f9-aac9-4730-8210-a61720ccfa60/image-80675136c71c09.jpg"/>
+<span class="absolute bottom-1.5 left-1.5 bg-black/55 backdrop-blur-[2px] text-white text-[10px] font-semibold px-1.5 py-0.5 rounded-full flex items-center space-x-1">
+<span class="flex items-end space-x-[1px] h-2.5 text-[#25CEE8]">
+<span class="w-[2px] h-1.5 bg-[#25CEE8] rounded-xs animate-pulse"></span>
+<span class="w-[2px] h-2.5 bg-[#25CEE8] rounded-xs"></span>
+<span class="w-[2px] h-2 bg-[#25CEE8] rounded-xs animate-pulse"></span>
+</span>
+<span>Live</span>
+</span>
+</div>
+<div class="mt-1.5">
+<h3 class="text-xs font-bold text-neutral-900 truncate leading-tight">500K PVT 5555</h3>
+<div class="flex items-center text-[10px] text-neutral-400 font-medium space-x-1 mt-0.5">
+<span>12:10</span>
+<span class="inline-block w-2.5 h-3 bg-red-500 rounded-[2px] relative flex-shrink-0 ml-0.5">
+<span class="absolute inset-x-0.5 top-0.5 h-1 bg-yellow-300 rounded-[1px]"></span>
+</span>
+<span>30k</span>
+</div>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="flex-shrink-0 w-[148px] cursor-pointer">
+<div class="relative w-full h-[92px] rounded-xl overflow-hidden bg-neutral-900">
+<img alt="Anime live event" class="w-full h-full object-cover" src="/__l5e/assets-v1/98ca9b0c-b975-449e-967b-fd5c23812b3b/image-6f3871116c22c7.jpg"/>
+<span class="absolute bottom-1.5 left-1.5 bg-black/55 backdrop-blur-[2px] text-white text-[10px] font-semibold px-1.5 py-0.5 rounded-full flex items-center space-x-1">
+<span class="flex items-end space-x-[1px] h-2.5 text-[#25CEE8]">
+<span class="w-[2px] h-2 bg-[#25CEE8] rounded-xs"></span>
+<span class="w-[2px] h-2.5 bg-[#25CEE8] rounded-xs"></span>
+</span>
+<span>Live</span>
+</span>
+</div>
+<div class="mt-1.5">
+<h3 class="text-xs font-bold text-neutral-900 truncate leading-tight">Zx 💢</h3>
+<p class="text-[10px] font-medium text-neutral-400 truncate mt-0.5">❤️ pk ro...</p>
+</div>
+</article>
+</div>
+</section>
+<!-- END: EventsSection -->
+<!-- BEGIN: PopularRoomsSection -->
+<section class="mt-5 pb-24" data-purpose="popular-rooms-section">
+<div class="flex justify-between items-center mb-3">
+<h2 class="text-[17px] font-bold text-neutral-900 tracking-tight">Popular Rooms</h2>
+<a class="text-xs font-semibold text-neutral-400 flex items-center hover:text-neutral-600" href="#">
+  More
+  <svg class="w-3.5 h-3.5 ml-0.5 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8.25 4.5l7.5 7.5-7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+</div>
+<div class="space-y-4">
+<!-- Room Item 1: Sugar Rush -->
+<div class="flex items-center justify-between cursor-pointer">
+<div class="flex items-center space-x-3">
+<div class="w-[66px] h-[66px] rounded-2xl overflow-hidden shrink-0 bg-pink-100">
+<img alt="Sugar Rush bouquet" class="w-full h-full object-cover" src="/__l5e/assets-v1/f8af3549-e5cc-4686-8d14-75870285c751/image-1ba07fe466e465.jpg"/>
+</div>
+<div class="flex flex-col">
+<h3 class="text-[15px] font-bold text-neutral-900 flex items-center space-x-1">
+<span>Sugar Rush</span>
+<span>🐝</span>
+</h3>
+<div class="flex items-center space-x-2 mt-1.5">
+<span class="bg-[#FFF0F2] text-[#FF5975] text-[10px] font-bold px-2 py-0.5 rounded-full">Friends</span>
+<div class="flex items-center text-neutral-400 text-[11px] font-semibold space-x-1">
+<svg class="w-3.5 h-3.5 text-neutral-300" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path>
+</svg>
+<span>9</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-1">
+<span class="w-5 h-5 rounded-full bg-gradient-to-tr from-amber-700 to-amber-500 border border-amber-300 shadow-sm flex items-center justify-center text-[9px] text-white font-black">🛡️</span>
+<span class="w-5 h-5 rounded-full bg-gradient-to-tr from-red-700 to-amber-600 border border-amber-200 shadow-sm flex items-center justify-center text-[9px] text-white font-black">🎖️</span>
+</div>
+</div>
+<!-- Room Item 2: Odia Room -->
+<div class="flex items-center justify-between cursor-pointer">
+<div class="flex items-center space-x-3">
+<div class="w-[66px] h-[66px] rounded-2xl overflow-hidden shrink-0 bg-neutral-200">
+<img alt="Cute kid face" class="w-full h-full object-cover" src="/__l5e/assets-v1/18d93103-d3d7-4d63-aee1-509089300553/image-598eb1fc64f6df.jpg"/>
+</div>
+<div class="flex flex-col">
+<h3 class="text-[15px] font-bold text-neutral-900 font-oriya flex items-center space-x-1">
+<span>ସୁନା ପିଲା</span>
+<span class="text-xs">✡</span>
+</h3>
+<div class="flex items-center space-x-2 mt-1.5">
+<span class="bg-[#E7FAF4] text-[#1EC98E] text-[10px] font-bold px-2 py-0.5 rounded-full">Chats</span>
+<div class="flex items-center text-neutral-400 text-[11px] font-semibold space-x-1">
+<svg class="w-3.5 h-3.5 text-neutral-300" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path>
+</svg>
+<span>7</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-1">
+<span class="w-5 h-5 rounded-full bg-gradient-to-tr from-amber-400 to-yellow-200 border border-yellow-300 flex items-center justify-center text-[9px] shadow-sm">👑</span>
+<span class="w-5 h-5 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 border border-yellow-200 flex items-center justify-center text-[9px] shadow-sm">🎙️</span>
+<span class="w-5 h-5 rounded-full bg-slate-300 border border-slate-400 flex items-center justify-center text-[9px] shadow-sm">⚙️</span>
+</div>
+</div>
+<!-- Room Item 3: Rohit Minju -->
+<div class="flex items-center justify-between cursor-pointer">
+<div class="flex items-center space-x-3">
+<div class="w-[66px] h-[66px] rounded-2xl overflow-hidden shrink-0 bg-rose-50 flex items-center justify-center p-1 border border-neutral-100">
+<img alt="Love cartoon" class="w-full h-full object-contain" src="/__l5e/assets-v1/a8004699-9493-4235-bc25-a958fe8b8dec/image-701b3b372e994b.jpg"/>
+</div>
+<div class="flex flex-col">
+<h3 class="text-[15px] font-bold text-neutral-900 flex items-center space-x-1">
+<span>ROHIT</span>
+<span class="text-rose-500">❤️</span>
+<span>MINJU</span>
+<span>🧿</span>
+</h3>
+<div class="flex items-center space-x-2 mt-1.5">
+<span class="bg-[#FFF0F2] text-[#FF5975] text-[10px] font-bold px-2 py-0.5 rounded-full">Friends</span>
+<div class="flex items-center text-neutral-400 text-[11px] font-semibold space-x-1">
+<svg class="w-3.5 h-3.5 text-neutral-300" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path>
+</svg>
+<span>8</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-1">
+<span class="w-5 h-5 rounded-full bg-gradient-to-tr from-amber-400 to-yellow-200 border border-yellow-300 flex items-center justify-center text-[9px] shadow-sm">👑</span>
+<span class="w-5 h-5 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 border border-yellow-200 flex items-center justify-center text-[9px] shadow-sm">🎙️</span>
+<span class="w-5 h-5 rounded-full bg-gradient-to-tr from-red-600 to-orange-400 border border-orange-300 flex items-center justify-center text-[9px] shadow-sm">💎</span>
+</div>
+</div>
+<!-- Room Item 4: SOM -->
+<div class="flex items-center justify-between cursor-pointer">
+<div class="flex items-center space-x-3">
+<div class="w-[66px] h-[66px] rounded-2xl bg-gradient-to-br from-orange-400 to-orange-600 shrink-0 flex flex-col items-center justify-center text-white p-1 text-center shadow-xs">
+<span class="text-[7px] font-light leading-none opacity-90">Congrats to obtain</span>
+<span class="text-xs font-black tracking-tight mt-0.5">1800</span>
+<span class="text-[7px] font-light opacity-80 scale-90">Gold</span>
+</div>
+<div class="flex flex-col">
+<h3 class="text-[15px] font-bold text-neutral-900">SOM</h3>
+<div class="flex items-center space-x-2 mt-1.5 flex-wrap">
+<span class="bg-[#E7FAF4] text-[#1EC98E] text-[10px] font-bold px-2 py-0.5 rounded-full">Chats</span>
+<div class="flex items-center text-neutral-400 text-[11px] font-semibold space-x-1">
+<svg class="w-3.5 h-3.5 text-neutral-300" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path>
+</svg>
+<span>8</span>
+</div>
+<span class="text-[11px] font-semibold text-neutral-400 flex items-center space-x-1">
+<span class="text-xs">🤖</span>
+<span>Bingo·Power-up</span>
+</span>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-1">
+<span class="w-5 h-5 rounded-full bg-slate-300 border border-slate-400 flex items-center justify-center text-[9px] shadow-sm">⚙️</span>
+<span class="w-5 h-5 rounded-full bg-slate-300 border border-slate-400 flex items-center justify-center text-[9px] shadow-sm">🛡️</span>
+</div>
+</div>
+<!-- Room Item 5: KALESHERS -->
+<div class="flex items-center justify-between cursor-pointer">
+<div class="flex items-center space-x-3">
+<div class="w-[66px] h-[66px] rounded-2xl overflow-hidden shrink-0 bg-neutral-200">
+<img alt="Group of friends" class="w-full h-full object-cover" src="/__l5e/assets-v1/af1cb57e-abd3-4306-9dfe-4e8a71a52b9e/image-672647c3dee83e.jpg"/>
+</div>
+<div class="flex flex-col">
+<h3 class="text-[15px] font-extrabold text-neutral-900 tracking-wide font-serif">KALESHERS</h3>
+<div class="flex items-center space-x-2 mt-1.5">
+<span class="bg-[#FFF0F2] text-[#FF5975] text-[10px] font-bold px-2 py-0.5 rounded-full">Friends</span>
+<div class="flex items-center text-neutral-400 text-[11px] font-semibold space-x-1">
+<svg class="w-3.5 h-3.5 text-neutral-300" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path>
+</svg>
+<span>8</span>
+</div>
+<span class="text-[11px] font-semibold text-neutral-400 flex items-center space-x-1">
+<span class="text-xs">🤖</span>
+<span>Group PK</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: PopularRoomsSection -->
+<!-- Floating Promo Widget for Popular (₹49) -->
+<aside class="absolute right-3.5 bottom-6 z-20 flex flex-col items-center cursor-pointer pointer-events-auto" data-purpose="floating-promo">
+<div class="relative flex flex-col items-center">
+<div class="w-14 h-14 bg-gradient-to-b from-blue-100 to-indigo-100 rounded-2xl p-1 shadow-lg border border-white flex flex-col items-center justify-center relative">
+<svg class="w-8 h-8 text-indigo-500 drop-shadow-sm" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.38-1 1.72V7h4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3h4V5.72c-.6-.34-1-.98-1-1.72a2 2 0 0 1 2-2zm-4 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm8 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"></path>
+</svg>
+<div class="absolute -top-1 right-0 bg-[#25CEE8] text-white text-[9px] font-black px-1.5 py-0.2 rounded-full shadow-xs">₹ 49</div>
+</div>
+<div class="bg-black/75 backdrop-blur-xs text-white text-[9px] font-bold px-2 py-0.5 rounded-full -mt-2.5 shadow-md z-10 flex items-center space-x-1 whitespace-nowrap">
+<span>10 d 11 h</span>
+</div>
+<div class="flex items-center space-x-1 mt-1">
+<span class="w-1.5 h-1.5 rounded-full bg-neutral-400"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-neutral-300"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-neutral-300"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-neutral-300"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-neutral-300"></span>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- END: Scrollable Body Content -->
+<!-- BEGIN: Bottom 5-Tab Navigation Bar -->
+<nav class="w-full bg-white border-t border-gray-100 px-3 pt-2 pb-1 flex justify-around items-end z-30" data-purpose="bottom-tab-bar">
+<!-- Tab 1: BroUp -->
+<button class="flex flex-col items-center justify-center w-14 text-appGrey hover:text-gray-900 cursor-pointer" type="button">
+<svg class="w-6 h-6 stroke-[1.8]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<rect height="12" rx="4" width="20" x="2" y="6"></rect>
+<path d="M6 12h4m-2-2v4m9-2h.01m3 0h.01" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[10px] font-medium mt-1">BroUp</span>
+</button>
+<!-- Tab 2: Voice Room (Active) -->
+<button class="flex flex-col items-center justify-center w-16 text-gray-950 font-bold cursor-pointer" type="button">
+<!-- Cyan House Wave Icon -->
+<div class="w-7 h-7 bg-[#21D4E6] rounded-xl flex items-center justify-center text-white shadow-xs">
+<svg class="w-4 h-4 fill-current" viewbox="0 0 24 24">
+<path d="M12 3L2 12h3v8h14v-8h3L12 3zm-2 13H8v-4h2v4zm4 0h-2v-6h2v6zm4 0h-2v-3h2v3z"></path>
+</svg>
+</div>
+<span class="text-[10px] font-bold text-gray-900 mt-1 whitespace-nowrap">Voice Room</span>
+</button>
+<!-- Tab 3: Chats -->
+<button class="flex flex-col items-center justify-center w-14 text-appGrey hover:text-gray-900 relative cursor-pointer" type="button">
+<div class="relative">
+<svg class="w-6 h-6 stroke-[1.8]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<!-- Badge 56 -->
+<span class="absolute -top-1.5 -right-2.5 bg-[#FF453A] text-white text-[9px] font-bold px-1.5 py-0.2 rounded-full min-w-[16px] text-center">
+  56
+</span>
+</div>
+<span class="text-[10px] font-medium mt-1">Chats</span>
+</button>
+<!-- Tab 4: Discover -->
+<button class="flex flex-col items-center justify-center w-14 text-appGrey hover:text-gray-900 relative cursor-pointer" type="button">
+<div class="relative">
+<svg class="w-6 h-6 stroke-[1.8]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+</svg>
+<!-- Red dot badge -->
+<span class="absolute -top-0.5 -right-0.5 w-2 h-2 bg-[#FF453A] rounded-full border border-white"></span>
+</div>
+<span class="text-[10px] font-medium mt-1">Discover</span>
+</button>
+<!-- Tab 5: Me -->
+<button class="flex flex-col items-center justify-center w-14 text-appGrey hover:text-gray-900 relative cursor-pointer" type="button">
+<div class="relative">
+<svg class="w-6 h-6 stroke-[1.8]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<!-- Red dot badge -->
+<span class="absolute -top-0.5 -right-0.5 w-2 h-2 bg-[#FF453A] rounded-full border border-white"></span>
+</div>
+<span class="text-[10px] font-medium mt-1">Me</span>
+</button>
+</nav>
+<!-- END: Bottom 5-Tab Navigation Bar -->
+<!-- BEGIN: Android 3-Button System Navigation Bar -->
+<footer class="w-full bg-white pb-3 pt-2 px-14 flex items-center justify-between z-30" data-purpose="android-system-bar">
+<!-- Square / App Switcher -->
+<button aria-label="Recent Apps" class="w-4 h-4 rounded-xs border-2 border-gray-600 active:scale-90 transition cursor-pointer" type="button"></button>
+<!-- Circle / Home -->
+<button aria-label="Home" class="w-4 h-4 rounded-full border-2 border-gray-600 flex items-center justify-center active:scale-90 transition cursor-pointer" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-gray-600"></span>
+</button>
+<!-- Triangle / Back -->
+<button aria-label="Back" class="w-3.5 h-4 flex items-center justify-center active:scale-90 transition cursor-pointer" type="button">
+<svg class="w-4 h-4 text-gray-600 fill-current" viewbox="0 0 24 24">
+<path d="M16 5l-8 7 8 7V5z"></path>
+</svg>
+</button>
+</footer>
+<!-- END: Android 3-Button System Navigation Bar -->
+</div>
+<!-- END: Phone Screen Container -->
+<!-- Client-side Interactive JavaScript -->
+<script>
+  function switchMainTab(tab) {
+    const tabs = ['related', 'all', 'popular'];
+
+    tabs.forEach(t => {
+      const btn = document.getElementById(`nav-tab-${t}`);
+      const indicator = document.getElementById(`indicator-${t}`);
+      const content = document.getElementById(`content-${t}`);
+
+      if (t === tab) {
+        // Active tab styling: 24px, bold/extrabold, #111111
+        btn.className = 'relative text-[24px] font-bold text-[#111111] tracking-tight transition-all cursor-pointer focus:outline-none flex flex-col items-center';
+        if (t === 'all') {
+          if (indicator) indicator.classList.remove('hidden');
+        } else {
+          if (indicator) indicator.classList.add('hidden');
+        }
+        if (content) content.classList.remove('hidden');
+      } else {
+        // Inactive tab styling: 18px, font-semibold, #8E8E93
+        btn.className = 'relative text-[18px] font-semibold text-[#8E8E93] tracking-tight transition-all cursor-pointer hover:text-gray-600 focus:outline-none flex flex-col items-center';
+        if (indicator) indicator.classList.add('hidden');
+        if (content) content.classList.add('hidden');
+      }
+    });
+
+    // Reset scroll position on switch
+    const scrollContainer = document.getElementById('main-scroll-view');
+    if (scrollContainer) scrollContainer.scrollTop = 0;
+  }
+
+  function switchRelatedSubTab(clickedBtn) {
+    const subTabs = document.querySelectorAll('.related-sub-tab');
+    subTabs.forEach(btn => {
+      const textSpan = btn.querySelector('span:first-child');
+      const glowSpan = btn.querySelector('.sub-tab-glow');
+      if (btn === clickedBtn) {
+        textSpan.className = 'text-[17px] font-bold text-gray-950 tracking-tight';
+        if (glowSpan) glowSpan.classList.remove('hidden');
+      } else {
+        textSpan.className = 'text-[15px] font-medium text-appGrey tracking-tight hover:text-gray-800 transition';
+        if (glowSpan) glowSpan.classList.add('hidden');
+      }
+    });
+  }
+
+  function switchCategoryFilter(clickedBtn) {
+    const filterBtns = document.querySelectorAll('.category-filter-btn');
+    filterBtns.forEach(btn => {
+      const textSpan = btn.querySelector('span:first-child');
+      const indicator = btn.querySelector('.filter-indicator');
+      if (btn === clickedBtn) {
+        textSpan.className = 'text-[17px] font-extrabold text-[#111111]';
+        if (indicator) indicator.classList.remove('hidden');
+      } else {
+        textSpan.className = 'text-[15px] font-semibold text-[#8E8E93] hover:text-black transition-colors';
+        if (indicator) indicator.classList.add('hidden');
+      }
+    });
+  }
+</script>
+</body></html>

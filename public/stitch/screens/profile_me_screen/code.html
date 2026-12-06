@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Profile - BroUp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style data-purpose="custom-fonts-and-resets">
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      background-color: #0b0c10;
+    }
+  </style>
+<style data-purpose="custom-gradient-background">
+    /* Subtle dreamy pastel gradient top fading naturally into clean white */
+    .bg-pastel-dream {
+      background: linear-gradient(180deg, 
+        rgba(215, 219, 238, 0.75) 0%, 
+        rgba(240, 222, 235, 0.6) 7%, 
+        rgba(255, 255, 255, 0.95) 15%, 
+        #ffffff 22%
+      );
+    }
+  </style>
+</head>
+<body class="flex justify-center items-center min-h-screen p-0 sm:py-6 bg-slate-900">
+<!-- BEGIN: PhoneContainer -->
+<main class="w-full max-w-[420px] h-[100vh] sm:h-[890px] sm:max-h-[920px] bg-white flex flex-col relative overflow-hidden shadow-2xl sm:rounded-[44px] border-0 sm:border-[8px] sm:border-neutral-800">
+<!-- Top Pastel Ambient Glow Elements -->
+<div class="absolute -top-16 -left-12 w-64 h-64 bg-indigo-200/50 rounded-full blur-3xl pointer-events-none z-0"></div>
+<div class="absolute -top-10 right-0 w-64 h-64 bg-pink-200/40 rounded-full blur-3xl pointer-events-none z-0"></div>
+<!-- BEGIN: StatusBar -->
+<header class="w-full pt-3 px-6 pb-1 flex justify-between items-center z-20 text-[#1a1c20] text-xs font-semibold select-none">
+<!-- Time -->
+<span class="tracking-tight text-[13px] font-bold">5:43</span>
+<!-- Right Status Indicators (VoLTE, Signal, Battery) -->
+<div class="flex items-center space-x-1.5 opacity-90 text-[11px]">
+<span class="border border-neutral-700 rounded-[3px] px-[2px] py-[0.5px] text-[8px] font-bold tracking-tighter leading-none">Vo<br/>LTE</span>
+<span class="font-bold text-[10px] ml-0.5">4G</span>
+<span class="border border-neutral-700 rounded-[3px] px-[2px] py-[0.5px] text-[8px] font-bold tracking-tighter leading-none">Vo<br/>LTE</span>
+<!-- Signal Bars -->
+<svg class="w-3.5 h-3.5 fill-current ml-0.5" viewbox="0 0 24 24">
+<path d="M2 20h20L12 4z"></path>
+</svg>
+<!-- Battery Icon with % -->
+<div class="flex items-center space-x-0.5">
+<div class="w-5 h-2.5 border-[1.2px] border-neutral-700 rounded-[3px] p-[1px] flex items-center relative">
+<div class="h-full bg-neutral-800 rounded-[1px] w-[80%]"></div>
+<div class="w-[1.5px] h-[3.5px] bg-neutral-700 absolute -right-[2.5px] top-[2px] rounded-r-sm"></div>
+</div>
+<span class="text-[9px] font-bold ml-0.5">84%</span>
+</div>
+</div>
+</header>
+<!-- END: StatusBar -->
+<!-- Scrollable Content Area -->
+<div class="flex-1 overflow-y-auto no-scrollbar relative z-10 px-5 pt-3 pb-24">
+<!-- BEGIN: ProfileHeader -->
+<section class="flex items-center justify-between mb-6" data-purpose="user-profile-header">
+<div class="flex items-center space-x-3.5">
+<!-- Avatar with Rounded Square Styling -->
+<div class="relative w-[72px] h-[72px] rounded-[22px] overflow-hidden shadow-sm border border-white/60 flex-shrink-0">
+<img alt="sandy's avatar" class="w-full h-full object-cover object-[24%_4%]" src="/__l5e/assets-v1/710938d1-a2f2-4ac8-8798-c65e3135702f/image-fe3986ed14e43b.jpg"/>
+</div>
+<!-- User Details & Level Progress -->
+<div class="flex flex-col justify-center">
+<h1 class="text-[21px] font-bold text-neutral-900 tracking-tight flex items-center gap-1.5 leading-snug">
+<span>sandy</span>
+<span class="text-[17px]">🥀</span>
+</h1>
+<div class="flex items-center space-x-2.5 mt-1.5">
+<span class="text-[13px] font-black text-neutral-900 tracking-tight">Lv.41</span>
+<!-- Sleek Rounded Orange Progress Bar -->
+<div class="w-[124px] h-[5px] bg-neutral-200/90 rounded-full overflow-hidden">
+<div class="h-full bg-[#FF7A1A] rounded-full" style="width: 95%;"></div>
+</div>
+<span class="text-[10px] font-semibold text-neutral-400 tabular-nums">456/460</span>
+</div>
+</div>
+</div>
+<!-- Right Chevron Navigation Arrow -->
+<button aria-label="View Full Profile" class="text-neutral-500 hover:text-neutral-800 p-1">
+<svg class="w-5 h-5 stroke-[2.2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</section>
+<!-- END: ProfileHeader -->
+<!-- BEGIN: QuickFeatureActionTiles -->
+<section class="grid grid-cols-4 gap-2 mb-6 pt-1" data-purpose="quick-actions">
+<!-- 1. VIP Center -->
+<a class="flex flex-col items-center group" href="#vip">
+<div class="w-12 h-12 flex items-center justify-center relative transition-transform active:scale-95">
+<!-- 3D Diamond / Gem Asset -->
+<svg class="w-11 h-11 drop-shadow-md" fill="none" viewbox="0 0 48 48">
+<defs>
+<lineargradient id="vipGem" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#FFE769"></stop>
+<stop offset="50%" stop-color="#FFA800"></stop>
+<stop offset="100%" stop-color="#FF7B00"></stop>
+</lineargradient>
+</defs>
+<polygon fill="url(#vipGem)" points="14,10 34,10 44,22 24,42 4,22"></polygon>
+<polygon fill="#FFE259" opacity="0.6" points="14,10 24,22 4,22"></polygon>
+<polygon fill="#FF8D00" opacity="0.7" points="34,10 44,22 24,22"></polygon>
+<polygon fill="#FFF69B" opacity="0.9" points="14,10 24,10 24,22"></polygon>
+<polygon fill="#FFD000" opacity="0.8" points="24,10 34,10 24,22"></polygon>
+<polygon fill="#FFA500" opacity="0.85" points="4,22 24,22 24,42"></polygon>
+<polygon fill="#E66800" opacity="0.9" points="44,22 24,22 24,42"></polygon>
+</svg>
+</div>
+<span class="text-[11px] font-semibold text-neutral-800 mt-1.5 tracking-tight text-center">VIP Center</span>
+</a>
+<!-- 2. Shop -->
+<a class="flex flex-col items-center group" href="#shop">
+<div class="w-12 h-12 flex items-center justify-center relative transition-transform active:scale-95">
+<!-- 3D Pink Storefront Icon -->
+<svg class="w-11 h-11 drop-shadow-md" fill="none" viewbox="0 0 48 48">
+<defs>
+<lineargradient id="shopGrad" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#FF5F9E"></stop>
+<stop offset="100%" stop-color="#E91E63"></stop>
+</lineargradient>
+<lineargradient id="roofGrad" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#FF7EB3"></stop>
+<stop offset="100%" stop-color="#FF2A7A"></stop>
+</lineargradient>
+</defs>
+<rect fill="url(#shopGrad)" height="18" rx="4" width="28" x="10" y="20"></rect>
+<path d="M8 19C8 14 14 10 24 10C34 10 40 14 40 19L38 21C38 22.5 36.5 23.5 35 23C33.5 22.5 31 22 29 23C27 24 25.5 24 24 24C22.5 24 21 24 19 23C17 22 14.5 22.5 13 23C11.5 23.5 10 22.5 10 21L8 19Z" fill="url(#roofGrad)"></path>
+<rect fill="#FFF2F8" height="11" rx="5" width="10" x="19" y="27"></rect>
+</svg>
+</div>
+<span class="text-[11px] font-semibold text-neutral-800 mt-1.5 tracking-tight text-center">Shop</span>
+</a>
+<!-- 3. PLAY Show (With 'Free' Badge) -->
+<a class="flex flex-col items-center group relative" href="#playshow">
+<!-- Floating Badge -->
+<div class="absolute -top-1.5 right-1 z-10 bg-gradient-to-r from-[#DF38F8] to-[#BA27E7] text-white text-[9px] font-bold px-1.5 py-[0.5px] rounded-full shadow-sm ring-1 ring-white">
+            Free
+          </div>
+<div class="w-12 h-12 flex items-center justify-center relative transition-transform active:scale-95">
+<!-- 3D Blue Hoodie / Clothes Icon -->
+<svg class="w-11 h-11 drop-shadow-md" fill="none" viewbox="0 0 48 48">
+<defs>
+<lineargradient id="hoodieGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#38BDF8"></stop>
+<stop offset="40%" stop-color="#0284C7"></stop>
+<stop offset="100%" stop-color="#1D4ED8"></stop>
+</lineargradient>
+</defs>
+<path d="M16 11C18 9 21 8 24 8C27 8 30 9 32 11L41 19C42 20 41 22 39 23L35 24L37 38C37 39.5 35.5 41 34 41H14C12.5 41 11 39.5 11 38L13 24L9 23C7 22 6 20 7 19L16 11Z" fill="url(#hoodieGrad)"></path>
+<path d="M20 12C21.5 14 22.5 18 24 18C25.5 18 26.5 14 28 12" stroke="#BAE6FD" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M24 18V28" stroke="#7DD3FC" stroke-linecap="round" stroke-width="1.8"></path>
+</svg>
+</div>
+<span class="text-[11px] font-semibold text-neutral-800 mt-1.5 tracking-tight text-center">PLAY Show</span>
+</a>
+<!-- 4. My Home -->
+<a class="flex flex-col items-center group" href="#myhome">
+<div class="w-12 h-12 flex items-center justify-center relative transition-transform active:scale-95">
+<!-- 3D Cozy Coral Cottage Icon -->
+<svg class="w-11 h-11 drop-shadow-md" fill="none" viewbox="0 0 48 48">
+<defs>
+<lineargradient id="homeGrad" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#FF5C5C"></stop>
+<stop offset="100%" stop-color="#E11D48"></stop>
+</lineargradient>
+</defs>
+<path d="M24 8L8 21C7.2 21.6 7 22.6 7.5 23.4C8 24.2 9 24.5 9.8 24L11 23V37C11 39 12.5 40.5 14.5 40.5H33.5C35.5 40.5 37 39 37 37V23L38.2 24C39 24.5 40 24.2 40.5 23.4C41 22.6 40.8 21.6 40 21L24 8Z" fill="url(#homeGrad)"></path>
+<!-- Cute white sparkle overlay -->
+<path d="M24 18L25.2 21.5L28.5 22.7L25.2 23.9L24 27.2L22.8 23.9L19.5 22.7L22.8 21.5L24 18Z" fill="white" opacity="0.95"></path>
+</svg>
+</div>
+<span class="text-[11px] font-semibold text-neutral-800 mt-1.5 tracking-tight text-center">My Home</span>
+</a>
+</section>
+<!-- END: QuickFeatureActionTiles -->
+<!-- BEGIN: MenuSections -->
+<div class="flex flex-col divide-y divide-neutral-100/80">
+<!-- ================= SECTION 1: Activity & Social ================= -->
+<section class="py-2.5 flex flex-col" data-purpose="social-section">
+<!-- Moments -->
+<a class="flex items-center justify-between py-3.5 group" href="#moments">
+<div class="flex items-center space-x-3.5">
+<div class="w-6 h-6 flex items-center justify-center text-sky-700">
+<svg class="w-[22px] h-[22px] text-[#0052cc]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" viewbox="0 0 24 24">
+<rect height="18" rx="5" width="18" x="3" y="3"></rect>
+<path d="M12 8.5C10.5 6.8 8 7.5 8 9.5C8 12.2 12 14.8 12 14.8C12 14.8 16 12.2 16 9.5C16 7.5 13.5 6.8 12 8.5Z" fill="none"></path>
+</svg>
+</div>
+<span class="text-[15px] font-medium text-neutral-900">Moments</span>
+</div>
+<svg class="w-4 h-4 text-neutral-400 stroke-[2.2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+<!-- Stats -->
+<a class="flex items-center justify-between py-3.5 group" href="#stats">
+<div class="flex items-center space-x-3.5">
+<div class="w-6 h-6 flex items-center justify-center text-sky-950">
+<svg class="w-[22px] h-[22px] text-[#0a2540]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" viewbox="0 0 24 24">
+<path d="M6 9H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2"></path>
+<path d="M18 9h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2"></path>
+<path d="M4 22h16"></path>
+<path d="M10 14.66V17c0 .55-.45 1-1 1H8c-.55 0-1 .45-1 1v1a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1c0-.55-.45-1-1-1h-1c-.55 0-1-.45-1-1v-2.34"></path>
+<path d="M6 4h12v5a6 6 0 0 1-12 0V4Z"></path>
+</svg>
+</div>
+<span class="text-[15px] font-medium text-neutral-900">Stats</span>
+</div>
+<svg class="w-4 h-4 text-neutral-400 stroke-[2.2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+<!-- Visitors -->
+<a class="flex items-center justify-between py-3.5 group" href="#visitors">
+<div class="flex items-center space-x-3.5">
+<div class="w-6 h-6 flex items-center justify-center text-cyan-700">
+<svg class="w-[22px] h-[22px] text-[#0284c7]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+<circle cx="12" cy="12" r="3.2"></circle>
+</svg>
+</div>
+<span class="text-[15px] font-medium text-neutral-900">Visitors</span>
+</div>
+<div class="flex items-center space-x-1">
+<span class="text-[13px] font-medium text-[#FF7A1A]">15 New Visitors</span>
+<svg class="w-4 h-4 text-neutral-400 stroke-[2.2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</a>
+</section>
+<!-- ================= SECTION 2: Community & Rewards ================= -->
+<section class="py-2.5 flex flex-col" data-purpose="community-section">
+<!-- Invite Friends -->
+<a class="flex items-center justify-between py-3.5 group" href="#invite">
+<div class="flex items-center space-x-3.5">
+<div class="w-6 h-6 flex items-center justify-center text-neutral-900">
+<svg class="w-[22px] h-[22px] text-[#0f172a]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" viewbox="0 0 24 24">
+<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+<circle cx="9" cy="7" r="4"></circle>
+<line x1="19" x2="19" y1="8" y2="14"></line>
+<line x1="22" x2="16" y1="11" y2="11"></line>
+</svg>
+</div>
+<span class="text-[15px] font-medium text-neutral-900">Invite Friends</span>
+</div>
+<svg class="w-4 h-4 text-neutral-400 stroke-[2.2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+<!-- Badge -->
+<a class="flex items-center justify-between py-3.5 group" href="#badge">
+<div class="flex items-center space-x-3.5">
+<div class="w-6 h-6 flex items-center justify-center">
+<svg class="w-[22px] h-[22px]" fill="none" viewbox="0 0 24 24">
+<path d="M12 2L15.09 5.26L19.5 5.82L20.18 10.24L23 13.5L20.18 16.76L19.5 21.18L15.09 21.74L12 25L8.91 21.74L4.5 21.18L3.82 16.76L1 13.5L3.82 10.24L4.5 5.82L8.91 5.26L12 2Z" fill="#F59E0B" opacity="0.2"></path>
+<polygon fill="#F59E0B" points="12,2 15,8 21,9 16.5,14 18,20 12,17 6,20 7.5,14 3,9 9,8"></polygon>
+</svg>
+</div>
+<span class="text-[15px] font-medium text-neutral-900">Badge</span>
+</div>
+<svg class="w-4 h-4 text-neutral-400 stroke-[2.2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+<!-- Contributions -->
+<a class="flex items-center justify-between py-3.5 group" href="#contributions">
+<div class="flex items-center space-x-3.5">
+<div class="w-6 h-6 flex items-center justify-center text-neutral-800">
+<svg class="w-[22px] h-[22px] text-[#0f172a]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" viewbox="0 0 24 24">
+<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+<path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+</svg>
+</div>
+<span class="text-[15px] font-medium text-neutral-900">Contributions</span>
+</div>
+<svg class="w-4 h-4 text-neutral-400 stroke-[2.2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+</section>
+<!-- ================= SECTION 3: Preferences & Security ================= -->
+<section class="py-2.5 flex flex-col" data-purpose="preferences-section">
+<!-- Language -->
+<a class="flex items-center justify-between py-3.5 group" href="#language">
+<div class="flex items-center space-x-3.5">
+<div class="w-6 h-6 flex items-center justify-center text-cyan-600">
+<svg class="w-[22px] h-[22px] text-[#0084ff]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="2" x2="22" y1="12" y2="12"></line>
+<path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+</svg>
+</div>
+<span class="text-[15px] font-medium text-neutral-900">Language</span>
+</div>
+<div class="flex items-center space-x-1">
+<span class="text-[13px] font-medium text-neutral-400">English</span>
+<svg class="w-4 h-4 text-neutral-400 stroke-[2.2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</a>
+<!-- Parental control mode -->
+<a class="flex items-center justify-between py-3.5 group" href="#parental">
+<div class="flex items-center space-x-3.5">
+<div class="w-6 h-6 flex items-center justify-center text-teal-800">
+<!-- Sprout / Plant Leaves Icon -->
+<svg class="w-[22px] h-[22px] text-[#0f4c64]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" viewbox="0 0 24 24">
+<path d="M7 20h10"></path>
+<path d="M12 20v-8"></path>
+<path d="M12 12c-3.5 0-6-2.5-6-6 4 0 6 2 6 6Z"></path>
+<path d="M12 12c3.5 0 6-2.5 6-6-4 0-6 2-6 6Z"></path>
+</svg>
+</div>
+<span class="text-[15px] font-medium text-neutral-900">Parental control mode</span>
+</div>
+<svg class="w-4 h-4 text-neutral-400 stroke-[2.2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+<!-- Help Center -->
+<a class="flex items-center justify-between py-3.5 group" href="#help">
+<div class="flex items-center space-x-3.5">
+<div class="w-6 h-6 flex items-center justify-center text-blue-900">
+<svg class="w-[22px] h-[22px] text-[#0b3c6d]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" viewbox="0 0 24 24">
+<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+<path d="M9 11c.5 1 1.5 1.5 3 1.5s2.5-.5 3-1.5"></path>
+</svg>
+</div>
+<span class="text-[15px] font-medium text-neutral-900">Help Center</span>
+</div>
+<svg class="w-4 h-4 text-neutral-400 stroke-[2.2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+<!-- Security Center -->
+<a class="flex items-center justify-between py-3.5 group" href="#security">
+<div class="flex items-center space-x-3.5">
+<div class="w-6 h-6 flex items-center justify-center text-sky-800">
+<svg class="w-[22px] h-[22px] text-[#0066cc]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" viewbox="0 0 24 24">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+<path d="m9 12 2 2 4-4"></path>
+</svg>
+</div>
+<span class="text-[15px] font-medium text-neutral-900">Security Center</span>
+</div>
+<svg class="w-4 h-4 text-neutral-400 stroke-[2.2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+<!-- Settings (with warning badge) -->
+<a class="flex items-center justify-between py-3.5 group" href="#settings">
+<div class="flex items-center space-x-3.5">
+<div class="w-6 h-6 flex items-center justify-center text-slate-800">
+<svg class="w-[22px] h-[22px] text-[#1e293b]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="3"></circle>
+<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+</svg>
+</div>
+<span class="text-[15px] font-medium text-neutral-900">Settings</span>
+</div>
+<div class="flex items-center space-x-1">
+<span class="text-[13px] font-medium text-[#FF7A1A]">Low account security</span>
+<svg class="w-4 h-4 text-neutral-400 stroke-[2.2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</a>
+</section>
+</div>
+<!-- END: MenuSections -->
+</div>
+<!-- BEGIN: FloatingRewardCard -->
+<!-- Golden floating promotion card positioned on bottom right -->
+<aside class="absolute right-3.5 bottom-[70px] z-30 cursor-pointer transition-transform hover:scale-105 active:scale-95" data-purpose="floating-promo">
+<div class="relative w-16 h-14 flex flex-col items-center justify-center">
+<!-- Golden glow and card shape -->
+<div class="absolute inset-0 bg-gradient-to-tr from-amber-400 to-yellow-200 rounded-xl shadow-lg transform rotate-6 border border-yellow-100 flex flex-col items-center justify-between p-1">
+<!-- Robot / Cat mascot icon -->
+<div class="w-5 h-5 bg-gradient-to-b from-orange-400 to-amber-600 rounded-full flex items-center justify-center shadow-inner mt-0.5">
+<svg class="w-3.5 h-3.5 text-white" fill="currentColor" viewbox="0 0 24 24">
+<circle cx="9" cy="9" r="1.5"></circle>
+<circle cx="15" cy="9" r="1.5"></circle>
+<path d="M8 14c1 1.5 2.5 2 4 2s3-.5 4-2" fill="none" stroke="white" stroke-width="1.5"></path>
+</svg>
+</div>
+<!-- Pricing Tag -->
+<div class="bg-gradient-to-r from-red-600 to-amber-700 text-white text-[10px] font-extrabold px-1.5 rounded-sm shadow tracking-tight leading-tight">
+            ₹299
+          </div>
+</div>
+</div>
+</aside>
+<!-- END: FloatingRewardCard -->
+<!-- BEGIN: BottomNavigation -->
+<nav class="absolute bottom-6 left-0 right-0 h-16 bg-white/95 backdrop-blur-md border-t border-neutral-100 flex items-center justify-around px-2 z-40">
+<!-- BroUp -->
+<a class="flex flex-col items-center justify-center text-neutral-400 hover:text-neutral-600 w-14" href="#games">
+<svg class="w-6 h-6 stroke-[1.8]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<rect height="12" rx="4" width="20" x="2" y="6"></rect>
+<path d="M6 12h4m-2-2v4m7-3h.01m2.99 2h.01" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+<span class="text-[10px] font-medium mt-1">BroUp</span>
+</a>
+<!-- Voice Room -->
+<a class="flex flex-col items-center justify-center text-neutral-400 hover:text-neutral-600 w-14" href="#voiceroom">
+<svg class="w-6 h-6 stroke-[1.8]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10z"></path>
+<path d="M9 15v-2m3 4v-6m3 4v-2" stroke-linecap="round"></path>
+</svg>
+<span class="text-[10px] font-medium mt-1">Voice Room</span>
+</a>
+<!-- Chats (Badge 39) -->
+<a class="flex flex-col items-center justify-center text-neutral-400 hover:text-neutral-600 w-14 relative" href="#chats">
+<div class="relative">
+<svg class="w-6 h-6 stroke-[1.8]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+</svg>
+<span class="absolute -top-1 -right-2.5 bg-[#FF3B30] text-white text-[9px] font-bold px-1 rounded-full border border-white">39</span>
+</div>
+<span class="text-[10px] font-medium mt-1">Chats</span>
+</a>
+<!-- Discover (Notification Dot) -->
+<a class="flex flex-col items-center justify-center text-neutral-400 hover:text-neutral-600 w-14 relative" href="#discover">
+<div class="relative">
+<svg class="w-6 h-6 stroke-[1.8]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+</svg>
+<span class="absolute 0 top-0 -right-0.5 w-2 h-2 bg-[#FF3B30] rounded-full border border-white"></span>
+</div>
+<span class="text-[10px] font-medium mt-1">Discover</span>
+</a>
+<!-- Me (Active Tab) -->
+<a class="flex flex-col items-center justify-center text-neutral-900 w-14" href="#me">
+<div class="w-7 h-7 rounded-full bg-[#00E5FF] flex items-center justify-center shadow-sm">
+<svg class="w-4.5 h-4.5 text-white fill-current" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<span class="text-[10px] font-bold text-neutral-900 mt-0.5">Me</span>
+</a>
+</nav>
+<!-- END: BottomNavigation -->
+<!-- BEGIN: AndroidSystemBar -->
+<footer class="absolute bottom-0 left-0 right-0 h-6 bg-white flex items-center justify-around px-16 z-50 select-none">
+<!-- Android Square Button -->
+<div class="w-3.5 h-3.5 border-2 border-neutral-600 rounded-[2px]"></div>
+<!-- Android Circle Button -->
+<div class="w-3.5 h-3.5 border-2 border-neutral-600 rounded-full"></div>
+<!-- Android Triangle Button -->
+<div class="w-0 h-0 border-t-[6px] border-t-transparent border-b-[6px] border-b-transparent border-r-[9px] border-r-neutral-600"></div>
+</footer>
+<!-- END: AndroidSystemBar -->
+</main>
+<!-- END: PhoneContainer -->
+</body></html>

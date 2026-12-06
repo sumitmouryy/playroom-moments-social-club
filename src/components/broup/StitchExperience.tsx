@@ -3,7 +3,9 @@ import { useEffect, useRef, useState, type SyntheticEvent } from "react";
 import {
   getStitchScreenUrl,
   HOME_SCREEN_ID,
+  isStitchReferenceScreen,
   parseStitchScreen,
+  STITCH_SCREEN_REFERENCES,
   type StitchScreenId,
 } from "@/lib/stitch-screens";
 
@@ -137,7 +139,7 @@ export function StitchExperience() {
 
         if (loadedScreen === HOME_SCREEN_ID) {
           const banner = element.closest<HTMLElement>("[data-purpose^='banner-']");
-          const bannerId = banner?.dataset.purpose?.replace("banner-", "");
+          const bannerId = banner?.dataset["purpose"]?.replace("banner-", "");
           if (bannerId === "whos-the-spy" || bannerId === "ludo" || bannerId === "jackaroo") {
             clickEvent.preventDefault();
             clickEvent.stopImmediatePropagation();
@@ -281,7 +283,7 @@ export function StitchExperience() {
           if (element.closest("#confirm-btn")) {
             const modes = Array.from(childDocument.querySelectorAll<HTMLElement>(".room-mode-card"));
             const selectedMode = modes.find((mode) => mode.classList.contains("border-[#4FC3F7]"));
-            const nextScreen = selectedMode?.dataset.mode === "Video"
+            const nextScreen = selectedMode?.dataset["mode"] === "Video"
               ? "video_room_watch_together_screen"
               : "normal_voice_room_screen";
             clickEvent.preventDefault();
@@ -339,6 +341,16 @@ export function StitchExperience() {
       }
     }, 0);
   };
+
+  if (isStitchReferenceScreen(screenId)) {
+    return (
+      <img
+        alt="Imported Stitch screen reference"
+        src={STITCH_SCREEN_REFERENCES[screenId]}
+        className="fixed inset-0 h-dvh w-full bg-background object-contain"
+      />
+    );
+  }
 
   return (
     <iframe

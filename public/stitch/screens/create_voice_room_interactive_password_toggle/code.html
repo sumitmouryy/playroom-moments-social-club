@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create Voice Room</title>
+<!-- Tailwind CSS v3 CDN with forms and container-queries plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style data-purpose="typography-and-base">
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #000000;
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+<style data-purpose="custom-components">
+    /* Smooth transition for interactive cards, pills, and toggle */
+    .room-mode-card {
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.12s ease;
+    }
+    .room-mode-card:active {
+      transform: scale(0.97);
+    }
+    .room-tag-pill {
+      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    }
+    .toggle-track {
+      transition: background-color 0.2s ease;
+    }
+    .toggle-thumb {
+      transition: transform 0.2s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-black flex justify-center">
+<!-- Mobile Device Container -->
+<div class="w-full max-w-[412px] min-h-screen bg-black flex flex-col" data-purpose="mobile-viewport-frame">
+<!-- BEGIN: TopStatusBar -->
+<header class="px-5 pt-2.5 pb-2 flex items-center justify-between text-white text-[13px] font-medium select-none" data-purpose="android-status-bar">
+<!-- Time -->
+<span class="tracking-tight">4:54</span>
+<!-- Status Icons: Cellular, VoWiFi, WiFi, Battery -->
+<div class="flex items-center gap-1.5">
+<!-- Dual SIM / Cellular Signal Bars -->
+<svg aria-hidden="true" class="w-3.5 h-3.5 text-white" fill="currentColor" viewbox="0 0 16 16">
+<rect height="4" rx="0.5" width="2" x="1" y="10"></rect>
+<rect height="6.5" rx="0.5" width="2" x="4.5" y="7.5"></rect>
+<rect height="9" rx="0.5" width="2" x="8" y="5"></rect>
+<rect height="11.5" rx="0.5" width="2" x="11.5" y="2.5"></rect>
+</svg>
+<svg aria-hidden="true" class="w-3.5 h-3.5 text-white" fill="currentColor" viewbox="0 0 16 16">
+<rect height="4" rx="0.5" width="2" x="1" y="10"></rect>
+<rect height="6.5" rx="0.5" width="2" x="4.5" y="7.5"></rect>
+<rect height="9" rx="0.5" width="2" x="8" y="5"></rect>
+<rect height="11.5" opacity="0.4" rx="0.5" width="2" x="11.5" y="2.5"></rect>
+</svg>
+<!-- VoWiFi Label -->
+<span class="text-[9px] leading-[9px] font-semibold text-center tracking-tighter">Vo<br/>WiFi</span>
+<!-- Wi-Fi Icon -->
+<svg aria-hidden="true" class="w-3.5 h-3.5 text-white" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 18.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-4.95-2.83a7 7 0 0 1 9.9 0l1.41-1.41a9 9 0 0 0-12.72 0l1.41 1.41zm-2.83-2.83a11 11 0 0 1 15.56 0l1.41-1.41a13 13 0 0 0-18.38 0l1.41 1.41z"></path>
+</svg>
+<!-- Battery Icon & Percentage -->
+<div class="flex items-center gap-1">
+<div class="w-5 h-2.5 border border-white/80 rounded-[2px] p-[1.5px] flex items-center relative">
+<div class="h-full w-[30%] bg-white rounded-[0.5px]"></div>
+<div class="w-[1.5px] h-1 bg-white/80 absolute -right-[2.5px] rounded-r-[1px]"></div>
+</div>
+<span class="text-[11px] font-normal">26%</span>
+</div>
+</div>
+</header>
+<!-- END: TopStatusBar -->
+<!-- BEGIN: CreateVoiceRoomModal -->
+<main class="flex-1 bg-white rounded-t-[24px] flex flex-col justify-between px-5 pt-5 pb-2" data-purpose="create-voice-room-modal">
+<!-- Top Content Wrapper -->
+<div>
+<!-- BEGIN: ModalHeader -->
+<div class="relative flex items-center justify-center mb-6" data-purpose="modal-header">
+<!-- Close 'X' Button -->
+<button aria-label="Close modal" class="absolute left-0 p-1 text-[#111111] hover:opacity-70 transition-opacity" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<line x1="18" x2="6" y1="6" y2="18"></line>
+<line x1="6" x2="18" y1="6" y2="18"></line>
+</svg>
+</button>
+<!-- Modal Title -->
+<h1 class="text-[17px] font-bold text-[#111111] tracking-[-0.01em]">Create Voice Room</h1>
+</div>
+<!-- END: ModalHeader -->
+<!-- BEGIN: RoomTitleInput -->
+<div class="mb-6" data-purpose="room-title-input-container">
+<input class="w-full h-[54px] bg-[#F5F6F8] rounded-[12px] px-4 text-[15px] text-[#111111] placeholder-[#B0B3B8] border-none focus:ring-2 focus:ring-[#00B8F1]/40 focus:outline-none" id="room-title-input" placeholder="Enter room title" type="text"/>
+</div>
+<!-- END: RoomTitleInput -->
+<!-- BEGIN: PasswordToggleRow -->
+<div class="flex items-center justify-between mb-4" data-purpose="password-toggle-row">
+<span class="text-[15px] text-[#1F2937] font-normal">Password</span>
+<button aria-checked="false" aria-label="Toggle room password" class="toggle-track relative inline-flex h-[30px] w-[52px] shrink-0 cursor-pointer rounded-full bg-[#E5E7EB] p-[3px] focus:outline-none" id="password-toggle" role="switch" type="button">
+<span class="toggle-thumb pointer-events-none inline-block h-[24px] w-[24px] translate-x-0 rounded-full bg-white shadow-sm"></span>
+</button>
+</div>
+<!-- END: PasswordToggleRow -->
+<!-- BEGIN: PasswordInputContainer -->
+<div class="overflow-hidden transition-all duration-300 ease-in-out max-h-0 opacity-0 mb-3" id="password-input-wrapper">
+<div class="relative flex items-center">
+<input class="w-full h-[54px] bg-[#F5F6F8] rounded-[12px] pl-4 pr-11 text-[15px] text-[#111111] placeholder-[#B0B3B8] border-none focus:ring-2 focus:ring-[#00B8F1]/40 focus:outline-none tracking-normal" id="room-password-input" maxlength="6" placeholder="Set 4-digit room password" type="password"/>
+<!-- Password Visibility Toggle Button -->
+<button aria-label="Toggle password visibility" class="absolute right-3.5 p-1 text-[#8E9299] hover:text-[#111111] transition-colors" id="toggle-password-visibility" type="button">
+<!-- Eye Open Icon -->
+<svg class="w-5 h-5 hidden" fill="none" id="eye-icon-open" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+<circle cx="12" cy="12" r="3"></circle>
+</svg>
+<!-- Eye Closed / Off Icon -->
+<svg class="w-5 h-5 block" fill="none" id="eye-icon-closed" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+<line x1="1" x2="23" y1="1" y2="23"></line>
+</svg>
+</button>
+</div>
+</div>
+<!-- END: PasswordInputContainer -->
+<!-- BEGIN: RoomModeSection -->
+<section class="mb-7" data-purpose="room-mode-section">
+<h2 class="text-[14px] text-[#8E9299] font-normal mb-3">Room mode</h2>
+<!-- 3-Column Grid of Room Mode Cards -->
+<div class="grid grid-cols-3 gap-[12px]" id="room-mode-grid">
+<!-- Card 1: Normal (Selected by default) -->
+<button class="room-mode-card relative h-[76px] rounded-[14px] border-[1.5px] border-[#4FC3F7] bg-[#F2FAFF] p-2.5 text-left flex flex-col justify-between overflow-hidden" data-mode="Normal" type="button">
+<span class="room-mode-label text-[13px] font-medium text-[#0EA5E9]">Normal</span>
+<!-- 3D Blue House with Chat Bubble Icon -->
+<svg aria-hidden="true" class="w-10 h-10 absolute -bottom-0.5 right-1 drop-shadow-sm" fill="none" viewbox="0 0 48 48">
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="houseGrad" x1="10" x2="38" y1="8" y2="42">
+<stop stop-color="#60A5FA"></stop>
+<stop offset="1" stop-color="#2563EB"></stop>
+</lineargradient>
+<lineargradient gradientunits="userSpaceOnUse" id="roofGrad" x1="8" x2="40" y1="10" y2="24">
+<stop stop-color="#38BDF8"></stop>
+<stop offset="1" stop-color="#0284C7"></stop>
+</lineargradient>
+</defs>
+<path d="M9 21L24 9L39 21V36C39 38.2091 37.2091 40 35 40H13C10.7909 40 9 38.2091 9 36V21Z" fill="url(#houseGrad)"></path>
+<path d="M6 22L24 7L42 22C42.8 22.7 42.3 24 41.2 24H6.8C5.7 24 5.2 22.7 6 22Z" fill="url(#roofGrad)"></path>
+<!-- Yellow chat bubble inside house -->
+<rect fill="#FDE047" height="9" rx="4.5" width="12" x="18" y="23"></rect>
+<circle cx="21.5" cy="27.5" fill="#CA8A04" r="1"></circle>
+<circle cx="24" cy="27.5" fill="#CA8A04" r="1"></circle>
+<circle cx="26.5" cy="27.5" fill="#CA8A04" r="1"></circle>
+</svg>
+</button>
+<!-- Card 2: Acquaint -->
+<button class="room-mode-card relative h-[76px] rounded-[14px] border border-[#F1F3F5] bg-white p-2.5 text-left flex flex-col justify-between overflow-hidden" data-mode="Acquaint" type="button">
+<span class="room-mode-label text-[13px] font-medium text-[#1F2937]">Acquaint</span>
+<!-- 3D Overlapping Pink Hearts Icon -->
+<svg aria-hidden="true" class="w-10 h-10 absolute -bottom-0.5 right-1 drop-shadow-sm" fill="none" viewbox="0 0 48 48">
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="heartBack" x1="18" x2="36" y1="12" y2="34">
+<stop stop-color="#F9A8D4"></stop>
+<stop offset="1" stop-color="#EC4899"></stop>
+</lineargradient>
+<lineargradient gradientunits="userSpaceOnUse" id="heartFront" x1="10" x2="28" y1="16" y2="38">
+<stop stop-color="#FDA4AF"></stop>
+<stop offset="1" stop-color="#F43F5E"></stop>
+</lineargradient>
+</defs>
+<path d="M31 15C28.8 15 26.9 16.2 26 18C25.1 16.2 23.2 15 21 15C17.7 15 15 17.7 15 21C15 27.5 26 34 26 34C26 34 37 27.5 37 21C37 17.7 34.3 15 31 15Z" fill="url(#heartBack)"></path>
+<path d="M25 20C23.1 20 21.4 21.1 20.5 22.6C19.6 21.1 17.9 20 16 20C13 20 10.5 22.5 10.5 25.5C10.5 31.3 20.5 37 20.5 37C20.5 37 30.5 31.3 30.5 25.5C30.5 22.5 28 20 25 20Z" fill="url(#heartFront)"></path>
+</svg>
+</button>
+<!-- Card 3: Auction -->
+<button class="room-mode-card relative h-[76px] rounded-[14px] border border-[#F1F3F5] bg-white p-2.5 text-left flex flex-col justify-between overflow-hidden" data-mode="Auction" type="button">
+<span class="room-mode-label text-[13px] font-medium text-[#1F2937]">Auction</span>
+<!-- 3D Purple Gavel Hammer Icon -->
+<svg aria-hidden="true" class="w-10 h-10 absolute -bottom-0.5 right-1 drop-shadow-sm" fill="none" viewbox="0 0 48 48">
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="gavelHead" x1="14" x2="34" y1="10" y2="26">
+<stop stop-color="#C084FC"></stop>
+<stop offset="1" stop-color="#7E22CE"></stop>
+</lineargradient>
+<lineargradient gradientunits="userSpaceOnUse" id="gavelHandle" x1="22" x2="36" y1="22" y2="38">
+<stop stop-color="#FDBA74"></stop>
+<stop offset="1" stop-color="#EA580C"></stop>
+</lineargradient>
+</defs>
+<g transform="rotate(-35 24 24)">
+<rect fill="url(#gavelHandle)" height="19" rx="2.5" width="5" x="22" y="20"></rect>
+<rect fill="url(#gavelHead)" height="11" rx="4" width="23" x="13" y="11"></rect>
+</g>
+</svg>
+</button>
+<!-- Card 4: Video -->
+<button class="room-mode-card relative h-[76px] rounded-[14px] border border-[#F1F3F5] bg-white p-2.5 text-left flex flex-col justify-between overflow-hidden" data-mode="Video" type="button">
+<span class="room-mode-label text-[13px] font-medium text-[#1F2937]">Video</span>
+<!-- 3D Coral Red TV with Play Triangle Icon -->
+<svg aria-hidden="true" class="w-10 h-10 absolute -bottom-0.5 right-1 drop-shadow-sm" fill="none" viewbox="0 0 48 48">
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="tvGrad" x1="10" x2="38" y1="14" y2="38">
+<stop stop-color="#FB7185"></stop>
+<stop offset="1" stop-color="#E11D48"></stop>
+</lineargradient>
+</defs>
+<!-- Antennas -->
+<path d="M19 15L15 9M29 15L33 9" stroke="#FB7185" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- TV Body -->
+<rect fill="url(#tvGrad)" height="22" rx="6" width="28" x="10" y="15"></rect>
+<!-- Screen -->
+<rect fill="#FFF1F2" height="15" rx="3.5" width="21" x="13.5" y="18.5"></rect>
+<!-- Play Triangle -->
+<path d="M21.5 22.5L28 26L21.5 29.5V22.5Z" fill="#FB7185"></path>
+</svg>
+</button>
+<!-- Card 5: Games (with Pink NEW badge) -->
+<button class="room-mode-card relative h-[76px] rounded-[14px] border border-[#F1F3F5] bg-white p-2.5 text-left flex flex-col justify-between" data-mode="Games" type="button">
+<!-- Pink NEW Badge -->
+<span class="absolute -top-2 right-1.5 bg-[#EC4899] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full leading-none shadow-sm">
+                NEW
+              </span>
+<span class="room-mode-label text-[13px] font-medium text-[#1F2937]">Games</span>
+<!-- 3D Sky Blue Gamepad Icon -->
+<svg aria-hidden="true" class="w-10 h-10 absolute -bottom-0.5 right-1 drop-shadow-sm" fill="none" viewbox="0 0 48 48">
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="padGrad" x1="8" x2="40" y1="14" y2="36">
+<stop stop-color="#7DD3FC"></stop>
+<stop offset="1" stop-color="#0284C7"></stop>
+</lineargradient>
+</defs>
+<path d="M15 17H33C37.4 17 41 20.6 41 25V29C41 32.3 38.3 35 35 35C33.1 35 31.4 34 30.4 32.5L29 30.5H19L17.6 32.5C16.6 34 14.9 35 13 35C9.7 35 7 32.3 7 29V25C7 20.6 10.6 17 15 17Z" fill="url(#padGrad)"></path>
+<!-- D-pad -->
+<path d="M15 22V28M12 25H18" stroke="#E0F2FE" stroke-linecap="round" stroke-width="2.2"></path>
+<!-- Action Buttons -->
+<circle cx="31" cy="23.5" fill="#FDE047" r="1.6"></circle>
+<circle cx="34.5" cy="26.5" fill="#4ADE80" r="1.6"></circle>
+</svg>
+</button>
+</div>
+</section>
+<!-- END: RoomModeSection -->
+<!-- BEGIN: SelectRoomTagSection -->
+<section class="mb-6" data-purpose="select-room-tag-section">
+<h2 class="text-[14px] text-[#8E9299] font-normal mb-3">Select Room Tag</h2>
+<!-- Row of Pill Chips -->
+<div class="flex items-center justify-between gap-2" id="room-tag-list">
+<button class="room-tag-pill flex-1 h-[38px] rounded-[22px] border border-[#F1F3F5] bg-white text-[14px] text-[#1F2937] font-normal flex items-center justify-center" data-tag="Friends" type="button">
+              Friends
+            </button>
+<button class="room-tag-pill flex-1 h-[38px] rounded-[22px] border border-[#F1F3F5] bg-white text-[14px] text-[#1F2937] font-normal flex items-center justify-center" data-tag="Music" type="button">
+              Music
+            </button>
+<button class="room-tag-pill flex-1 h-[38px] rounded-[22px] border border-[#F1F3F5] bg-white text-[14px] text-[#1F2937] font-normal flex items-center justify-center" data-tag="Game" type="button">
+              Game
+            </button>
+<button class="room-tag-pill flex-1 h-[38px] rounded-[22px] border border-[#F1F3F5] bg-white text-[14px] text-[#1F2937] font-normal flex items-center justify-center" data-tag="Chats" type="button">
+              Chats
+            </button>
+</div>
+</section>
+<!-- END: SelectRoomTagSection -->
+</div>
+<!-- Bottom CTA & System Navigation Wrapper -->
+<div>
+<!-- BEGIN: BottomCTA -->
+<div class="pb-4" data-purpose="confirm-cta-container">
+<button class="w-full h-[54px] rounded-[27px] bg-[#00B8F1] hover:bg-[#00a6d9] active:scale-[0.99] transition-all text-white text-[16px] font-bold flex items-center justify-center shadow-sm" id="confirm-btn" type="button">
+            Confirm
+          </button>
+</div>
+<!-- END: BottomCTA -->
+<!-- BEGIN: AndroidSystemNavBar -->
+<nav aria-label="System navigation" class="h-[44px] flex items-center justify-around px-6" data-purpose="android-navigation-bar">
+<!-- Overview / Square Button -->
+<button aria-label="Overview" class="p-2 text-[#757575] hover:opacity-75" type="button">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 18 18">
+<rect height="14" rx="2.5" width="14" x="2" y="2"></rect>
+</svg>
+</button>
+<!-- Home / Circle Button -->
+<button aria-label="Home" class="p-2 text-[#757575] hover:opacity-75" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 22 22">
+<circle cx="11" cy="11" r="8.5"></circle>
+<circle cx="11" cy="11" fill="currentColor" r="4.5" stroke="none"></circle>
+</svg>
+</button>
+<!-- Back / Triangle Button -->
+<button aria-label="Back" class="p-2 text-[#757575] hover:opacity-75" type="button">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 18 18">
+<path d="M13.5 2.5L4.5 9L13.5 15.5V2.5Z"></path>
+</svg>
+</button>
+</nav>
+<!-- END: AndroidSystemNavBar -->
+</div>
+</main>
+<!-- END: CreateVoiceRoomModal -->
+</div>
+<!-- Interactive Scripts -->
+<script data-purpose="password-toggle-handler">
+    const passwordToggle = document.getElementById('password-toggle');
+    const toggleThumb = passwordToggle.querySelector('.toggle-thumb');
+    const passwordInputWrapper = document.getElementById('password-input-wrapper');
+    const roomPasswordInput = document.getElementById('room-password-input');
+    const toggleVisibilityBtn = document.getElementById('toggle-password-visibility');
+    const eyeIconOpen = document.getElementById('eye-icon-open');
+    const eyeIconClosed = document.getElementById('eye-icon-closed');
+
+    passwordToggle.addEventListener('click', () => {
+      const isChecked = passwordToggle.getAttribute('aria-checked') === 'true';
+      const nextState = !isChecked;
+
+      passwordToggle.setAttribute('aria-checked', String(nextState));
+      if (nextState) {
+        passwordToggle.classList.remove('bg-[#E5E7EB]');
+        passwordToggle.classList.add('bg-[#00B8F1]');
+        toggleThumb.classList.remove('translate-x-0');
+        toggleThumb.classList.add('translate-x-[22px]');
+        // Expand password input smoothly
+        passwordInputWrapper.classList.remove('max-h-0', 'opacity-0');
+        passwordInputWrapper.classList.add('max-h-20', 'opacity-100');
+        roomPasswordInput.focus();
+      } else {
+        passwordToggle.classList.remove('bg-[#00B8F1]');
+        passwordToggle.classList.add('bg-[#E5E7EB]');
+        toggleThumb.classList.remove('translate-x-[22px]');
+        toggleThumb.classList.add('translate-x-0');
+        // Collapse password input smoothly
+        passwordInputWrapper.classList.remove('max-h-20', 'opacity-100');
+        passwordInputWrapper.classList.add('max-h-0', 'opacity-0');
+        roomPasswordInput.value = '';
+      }
+    });
+
+    if (toggleVisibilityBtn) {
+      toggleVisibilityBtn.addEventListener('click', () => {
+        const isPassword = roomPasswordInput.getAttribute('type') === 'password';
+        if (isPassword) {
+          roomPasswordInput.setAttribute('type', 'text');
+          eyeIconOpen.classList.remove('hidden');
+          eyeIconOpen.classList.add('block');
+          eyeIconClosed.classList.remove('block');
+          eyeIconClosed.classList.add('hidden');
+        } else {
+          roomPasswordInput.setAttribute('type', 'password');
+          eyeIconOpen.classList.remove('block');
+          eyeIconOpen.classList.add('hidden');
+          eyeIconClosed.classList.remove('hidden');
+          eyeIconClosed.classList.add('block');
+        }
+      });
+    }
+  </script>
+<script data-purpose="room-mode-selection">
+    const modeCards = document.querySelectorAll('.room-mode-card');
+
+    modeCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        // Reset all cards to unselected state
+        modeCards.forEach((c) => {
+          c.classList.remove('border-[1.5px]', 'border-[#4FC3F7]', 'bg-[#F2FAFF]');
+          c.classList.add('border', 'border-[#F1F3F5]', 'bg-white');
+          const label = c.querySelector('.room-mode-label');
+          label.classList.remove('text-[#0EA5E9]');
+          label.classList.add('text-[#1F2937]');
+        });
+
+        // Apply selected state to clicked card
+        card.classList.remove('border', 'border-[#F1F3F5]', 'bg-white');
+        card.classList.add('border-[1.5px]', 'border-[#4FC3F7]', 'bg-[#F2FAFF]');
+        const activeLabel = card.querySelector('.room-mode-label');
+        activeLabel.classList.remove('text-[#1F2937]');
+        activeLabel.classList.add('text-[#0EA5E9]');
+      });
+    });
+  </script>
+<script data-purpose="room-tag-selection">
+    const tagPills = document.querySelectorAll('.room-tag-pill');
+
+    tagPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const isSelected = pill.classList.contains('border-[#4FC3F7]');
+
+        if (isSelected) {
+          pill.classList.remove('border-[#4FC3F7]', 'bg-[#F2FAFF]', 'text-[#0EA5E9]', 'font-medium');
+          pill.classList.add('border-[#F1F3F5]', 'bg-white', 'text-[#1F2937]', 'font-normal');
+        } else {
+          pill.classList.remove('border-[#F1F3F5]', 'bg-white', 'text-[#1F2937]', 'font-normal');
+          pill.classList.add('border-[#4FC3F7]', 'bg-[#F2FAFF]', 'text-[#0EA5E9]', 'font-medium');
+        }
+      });
+    });
+  </script>
+</body></html>

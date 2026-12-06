@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>BroUp - Games &amp; Voice Rooms</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style data-purpose="base-layout">
+    body {
+      background-color: #0f1015;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .mobile-shell {
+      width: 100%;
+      max-width: 414px;
+      background-color: #FFFFFF;
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      box-shadow: 0 0 35px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+<style data-purpose="ornate-banners">
+    .fancy-game-card {
+      position: relative;
+      border-radius: 20px;
+      padding: 1px;
+      background: linear-gradient(135deg, #FDE68A 0%, #D97706 40%, #B45309 60%, #FDE047 100%);
+      box-shadow: 0 6px 16px -2px rgba(0, 0, 0, 0.16);
+    }
+    .fancy-game-inner {
+      position: relative;
+      height: 74px;
+      border-radius: 19px;
+      display: flex;
+      align-items: center;
+      padding-left: 28px;
+      overflow: visible;
+    }
+    .fancy-game-inner::before,
+    .fancy-game-inner::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 11px;
+      height: 38px;
+      background: linear-gradient(180deg, #FFFBEB 0%, #FBBF24 45%, #B45309 100%);
+      border-radius: 5px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+      z-index: 10;
+    }
+    .fancy-game-inner::before {
+      left: -6px;
+    }
+    .fancy-game-inner::after {
+      right: -6px;
+    }
+    .bg-banner-spy {
+      background: linear-gradient(90deg, #0284C7 0%, #0EA5E9 40%, #38BDF8 85%, #7DD3FC 100%);
+    }
+    .bg-banner-ludo {
+      background: linear-gradient(90deg, #7C3AED 0%, #8B5CF6 45%, #A78BFA 85%, #C4B5FD 100%);
+    }
+    .bg-banner-jackaroo {
+      background: linear-gradient(90deg, #D97706 0%, #F59E0B 40%, #FBBF24 80%, #FDE047 100%);
+    }
+
+    .shield-tile {
+      width: 58px;
+      height: 60px;
+      border-radius: 20px 20px 24px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 6px 14px -2px rgba(0,0,0,0.18), inset 0 2px 3px rgba(255,255,255,0.7);
+    }
+    .soundbar-anim {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 1.5px;
+      height: 12px;
+    }
+    .soundbar-anim span {
+      width: 2px;
+      background-color: #059669;
+      border-radius: 1px;
+    }
+  </style>
+<style data-purpose="matchmaking-modal">
+    @keyframes modalSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .modal-animate-in {
+      animation: modalSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="antialiased">
+<div class="mobile-shell">
+<!-- BEGIN: AndroidStatusBar -->
+<div class="bg-white text-black px-4 pt-1.5 pb-1 flex items-center justify-between text-[13px] font-semibold tracking-tight select-none z-10" data-purpose="android-status-bar">
+<span class="text-[14px] font-bold text-gray-900 tracking-tight">4:20</span>
+<div class="flex items-center gap-2 text-gray-800">
+<!-- Dual SIM / Signal Bars -->
+<svg aria-hidden="true" class="w-4 h-3.5" fill="currentColor" viewbox="0 0 20 14">
+<rect height="4" rx="0.5" width="2" x="1" y="9"></rect>
+<rect height="6" rx="0.5" width="2" x="4.5" y="7"></rect>
+<rect height="8.5" rx="0.5" width="2" x="8" y="4.5"></rect>
+<rect height="11" rx="0.5" width="2" x="11.5" y="2"></rect>
+</svg>
+<!-- Wi-Fi Icon -->
+<svg aria-hidden="true" class="w-4 h-3.5" fill="currentColor" viewbox="0 0 20 16">
+<path d="M10 13.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm-4.2-3.3a6 6 0 018.4 0l1.4-1.4a8 8 0 00-11.2 0l1.4 1.4zm-3-3a10.2 10.2 0 0114.4 0l1.4-1.4a12.2 12.2 0 00-17.2 0l1.4 1.4z"></path>
+</svg>
+<!-- Battery 32% -->
+<div class="flex items-center gap-1">
+<div class="w-6 h-3 border border-gray-800 rounded-[3px] p-[1.5px] flex items-center relative">
+<div class="h-full bg-gray-900 rounded-[1px]" style="width: 32%;"></div>
+<div class="w-[2px] h-1.5 bg-gray-800 rounded-r-sm absolute -right-[3px]"></div>
+</div>
+<span class="text-[12px] font-bold text-gray-900">32%</span>
+</div>
+</div>
+</div>
+<!-- END: AndroidStatusBar -->
+<!-- BEGIN: TopHeader -->
+<header class="px-4 pt-2 pb-2 flex items-center justify-between bg-white" data-purpose="top-header">
+<!-- Left: Large User Avatar & Coin Balance Pill -->
+<div class="flex items-center gap-3">
+<!-- Decorative Open Book & Glasses Frame -->
+<div class="relative w-[60px] h-[60px] flex items-center justify-center shrink-0">
+<!-- Circular Avatar -->
+<div class="w-[50px] h-[50px] rounded-full overflow-hidden border-2 border-[#38BDF8] shadow-md bg-slate-100 relative z-0">
+<img alt="User Avatar" class="w-full h-full object-cover" src="/__l5e/assets-v1/bfdefcc4-828f-470f-a8c8-65cd6d4160f4/image-212b5522edf40a.jpg"/>
+</div>
+<!-- Yellow Glasses perched on top-left -->
+<svg class="w-8 h-4 absolute -top-1.5 left-1 z-10 drop-shadow" fill="none" viewbox="0 0 36 16">
+<circle cx="8" cy="8" fill="#93C5FD" fill-opacity="0.45" r="6" stroke="#F59E0B" stroke-width="2.5"></circle>
+<circle cx="26" cy="8" fill="#93C5FD" fill-opacity="0.45" r="6" stroke="#F59E0B" stroke-width="2.5"></circle>
+<path d="M14 8h6" stroke="#F59E0B" stroke-width="2.5"></path>
+</svg>
+<!-- Open book with red ribbon under avatar -->
+<svg class="w-14 h-5 absolute -bottom-1.5 left-0 z-10 drop-shadow-sm" fill="none" viewbox="0 0 54 18">
+<path d="M4 11c7-5 16-4 23 1 7-5 16-6 23-1v4c-7-4-16-3-23 1-7-4-16-5-23-1v-4z" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.8"></path>
+<path d="M27 7v9" stroke="#EF4444" stroke-width="1.5"></path>
+</svg>
+</div>
+<!-- Coin Balance Pill -->
+<div class="bg-[#F6F7F9] rounded-full px-3 py-1.5 flex items-center gap-2 border border-gray-200/80 shadow-xs" data-purpose="coin-balance-pill">
+<div class="w-5 h-5 rounded-full bg-gradient-to-tr from-[#F59E0B] via-[#FBBF24] to-[#FDE047] flex items-center justify-center shadow-xs">
+<svg class="w-3.5 h-3.5 text-white" fill="currentColor" viewbox="0 0 20 20">
+<path d="M10 2l2.4 5.2 5.6.7-4.1 3.9 1 5.6L10 14.7l-4.9 2.7 1-5.6L2 7.9l5.6-.7L10 2z"></path>
+</svg>
+</div>
+<span class="text-[16px] font-extrabold text-[#111827] tracking-tight">190</span>
+<button aria-label="Add Coins" class="text-[#F97316] font-black text-[18px] leading-none ml-0.5" type="button">+</button>
+</div>
+</div>
+<!-- Right: Jungle King & Events -->
+<div class="flex items-center gap-4">
+<!-- Jungle King -->
+<button class="flex flex-col items-center relative group" type="button">
+<div class="w-11 h-11 rounded-full bg-gradient-to-b from-amber-100 to-amber-200/50 flex items-center justify-center relative shadow-xs">
+<!-- Gem cluster -->
+<svg class="w-8 h-8 drop-shadow" fill="none" viewbox="0 0 32 32">
+<!-- Red gem -->
+<polygon fill="#EF4444" points="16,3 21,10 16,17 11,10" stroke="#F87171" stroke-width="0.5"></polygon>
+<!-- Blue gem -->
+<polygon fill="#3B82F6" points="8,12 13,17 8,23 3,17" stroke="#60A5FA" stroke-width="0.5"></polygon>
+<!-- Green gem -->
+<polygon fill="#10B981" points="24,12 29,17 24,23 19,17" stroke="#34D399" stroke-width="0.5"></polygon>
+<!-- Yellow gem center -->
+<polygon fill="#FBBF24" points="16,13 21,18 16,23 11,18" stroke="#FDE68A" stroke-width="0.5"></polygon>
+</svg>
+<!-- Red notification dot -->
+<span class="w-2.5 h-2.5 bg-[#EF4444] rounded-full border-2 border-white absolute 0 top-0 right-0"></span>
+</div>
+<span class="text-[11px] font-bold text-gray-800 mt-1 tracking-tight leading-none">Jungle<br/>King</span>
+</button>
+<!-- Events -->
+<button class="flex flex-col items-center" type="button">
+<div class="w-11 h-11 rounded-full bg-cyan-50 flex items-center justify-center shadow-xs">
+<svg class="w-8 h-8 drop-shadow-sm text-[#06B6D4]" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"></path>
+</svg>
+</div>
+<span class="text-[12px] font-bold text-gray-800 mt-1 tracking-tight">Events</span>
+</button>
+</div>
+</header>
+<!-- END: TopHeader -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 px-4 pb-24">
+<!-- BEGIN: QuickActionShields -->
+<section class="grid grid-cols-3 gap-3 py-2.5" data-purpose="quick-action-shields">
+<!-- Ranking -->
+<button class="flex flex-col items-center" type="button">
+<div class="shield-tile bg-gradient-to-b from-[#A855F7] via-[#8B5CF6] to-[#6D28D9] border-2 border-[#D8B4FE]">
+<!-- Golden royal crown on top-left -->
+<svg class="w-6 h-5 absolute -top-3 -left-1.5 -rotate-12 drop-shadow" fill="#FBBF24" viewbox="0 0 24 20">
+<path d="M2 16L0 5l6 4 6-7 6 7 6-4-2 11H2z" stroke="#D97706" stroke-width="1"></path>
+<circle cx="2" cy="5" fill="#EF4444" r="1.5"></circle>
+<circle cx="12" cy="2" fill="#3B82F6" r="1.5"></circle>
+<circle cx="22" cy="5" fill="#EF4444" r="1.5"></circle>
+</svg>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-amber-300 shadow-xs">
+<img alt="Ranking Avatar" class="w-full h-full object-cover" src="/__l5e/assets-v1/7724eff4-1c04-446a-9780-739fbccf40e5/image-1687836365c8c3.jpg"/>
+</div>
+</div>
+<span class="text-[13px] font-bold text-gray-800 mt-2">Ranking</span>
+</button>
+<!-- Tasks -->
+<button class="flex flex-col items-center" type="button">
+<div class="shield-tile bg-gradient-to-b from-[#38BDF8] via-[#0284C7] to-[#0369A1] border-2 border-[#BAE6FD]">
+<!-- Clipboard with red checkmark -->
+<div class="w-8 h-10 bg-white rounded-md shadow flex flex-col items-center justify-center relative border border-sky-100">
+<div class="w-4 h-1.5 bg-amber-400 rounded-t-sm -mt-1.5 mb-1 shadow-xs"></div>
+<svg class="w-5 h-5 text-[#EF4444]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</div>
+</div>
+<span class="text-[13px] font-bold text-gray-800 mt-2">Tasks</span>
+</button>
+<!-- Friends -->
+<button class="flex flex-col items-center" type="button">
+<div class="shield-tile bg-gradient-to-b from-[#34D399] via-[#059669] to-[#047857] border-2 border-[#A7F3D0]">
+<!-- User silhouette -->
+<div class="w-9 h-9 rounded-full bg-white/20 flex flex-col items-center justify-end overflow-hidden pt-1">
+<div class="w-4 h-4 rounded-full bg-white shadow-xs"></div>
+<div class="w-7 h-4 rounded-t-full bg-white mt-0.5"></div>
+</div>
+</div>
+<span class="text-[13px] font-bold text-gray-800 mt-2">Friends</span>
+</button>
+</section>
+<!-- END: QuickActionShields -->
+<!-- BEGIN: GamesSection -->
+<section class="mt-4" data-purpose="games-section">
+<!-- Games Header -->
+<div class="flex items-center justify-between">
+<h2 class="text-[26px] font-black text-[#111827] tracking-tight leading-none">Games</h2>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-300 text-[13px] font-bold text-gray-800 bg-white shadow-2xs hover:bg-gray-50 active:scale-95 transition-transform" type="button">
+<!-- Door enter icon -->
+<svg class="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="18" rx="1.5" width="10" x="3" y="3"></rect>
+<path d="M13 12h8m-3-3l3 3-3 3"></path>
+</svg>
+<span>Game Room</span>
+</button>
+</div>
+<!-- Recently Played Row -->
+<div class="flex items-center gap-2 mt-2 mb-3.5">
+<div class="bg-[#F3F4F6] rounded-full px-2.5 py-1 flex items-center gap-1.5">
+<div class="w-5 h-5 rounded-md bg-gradient-to-br from-amber-300 to-amber-600 border border-amber-500 flex items-center justify-center text-[10px] font-black text-white shadow-2xs">
+            J
+          </div>
+</div>
+</div>
+<!-- Featured Game Banners (Rich 3D Graphics) -->
+<div class="flex flex-col gap-3.5">
+<!-- Banner 1: Who's the Spy -->
+<div class="fancy-game-card cursor-pointer group active:scale-[0.98] transition-transform" data-purpose="banner-whos-the-spy">
+<div class="fancy-game-inner bg-banner-spy">
+<span class="text-[22px] font-black text-white drop-shadow tracking-tight">Who's the Spy</span>
+<!-- 3D Noir Detective Character Art extending out of banner -->
+<div class="absolute right-4 -top-3 w-28 h-24 pointer-events-none select-none">
+<svg class="w-full h-full drop-shadow-xl" fill="none" viewbox="0 0 120 100">
+<!-- Shadow beneath -->
+<ellipse cx="60" cy="94" fill="#000000" fill-opacity="0.25" rx="36" ry="6"></ellipse>
+<!-- Trench coat body -->
+<path d="M28 94c2-26 14-36 32-36s30 10 32 36H28z" fill="#1F2937"></path>
+<path d="M46 64l14 18 14-18" fill="#374151" stroke="#111827" stroke-width="1"></path>
+<path d="M52 58h16v12H52z" fill="#F3F4F6"></path>
+<polygon fill="#EF4444" points="60,60 63,68 60,76 57,68"></polygon>
+<!-- Face -->
+<circle cx="60" cy="46" fill="#FDE68A" r="16"></circle>
+<!-- Dark mystery shades / mask -->
+<rect fill="#111827" height="8" rx="4" width="34" x="43" y="42"></rect>
+<rect fill="#38BDF8" fill-opacity="0.6" height="5" rx="2.5" width="12" x="46" y="43.5"></rect>
+<rect fill="#38BDF8" fill-opacity="0.6" height="5" rx="2.5" width="12" x="62" y="43.5"></rect>
+<!-- Wide brim fedora hat -->
+<ellipse cx="60" cy="33" fill="#111827" rx="34" ry="7"></ellipse>
+<path d="M38 31c3-16 10-22 22-22s19 6 22 22H38z" fill="#1F2937"></path>
+<!-- Yellow/Beige hat ribbon band -->
+<path d="M37.5 29c4-1 14-2 22.5-2s18.5 1 22.5 2v3H37.5v-3z" fill="#F59E0B"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Banner 2: Ludo -->
+<div class="fancy-game-card cursor-pointer group active:scale-[0.98] transition-transform" data-purpose="banner-ludo">
+<div class="fancy-game-inner bg-banner-ludo">
+<span class="text-[22px] font-black text-white drop-shadow tracking-tight">Ludo</span>
+<!-- 3D Ludo Assets: King Pawn & 3D Dice -->
+<div class="absolute right-3 -top-3 w-32 h-24 pointer-events-none select-none">
+<svg class="w-full h-full drop-shadow-xl" fill="none" viewbox="0 0 130 100">
+<!-- Wooden platform -->
+<ellipse cx="78" cy="74" fill="#FDE68A" rx="42" ry="16"></ellipse>
+<ellipse cx="78" cy="72" fill="#FEF3C7" rx="40" ry="14"></ellipse>
+<!-- Red King Pawn with Gold Crown -->
+<g transform="translate(32, 22)">
+<!-- Base ring -->
+<ellipse cx="24" cy="54" fill="#991B1B" rx="16" ry="6"></ellipse>
+<ellipse cx="24" cy="51" fill="#DC2626" rx="14" ry="5"></ellipse>
+<!-- Body skirt -->
+<path d="M12 50c1-15 6-22 12-22s11 7 12 22H12z" fill="#EF4444"></path>
+<!-- Mid ring -->
+<ellipse cx="24" cy="28" fill="#B91C1C" rx="9" ry="3"></ellipse>
+<!-- Head sphere -->
+<circle cx="24" cy="18" fill="#DC2626" r="8"></circle>
+<circle cx="22" cy="16" fill="#F87171" r="3"></circle>
+<!-- Golden crown collar -->
+<path d="M15 36l3-6 6 3 6-3 3 6c-4 3-14 3-18 0z" fill="#FBBF24" stroke="#D97706" stroke-width="0.8"></path>
+<path d="M18 10l3-4 3 2 3-2 3 4H18z" fill="#FBBF24"></path>
+</g>
+<!-- Tilted 3D White Die -->
+<g transform="translate(82, 34)">
+<!-- Top face (perspective polygon) -->
+<polygon fill="#FFFFFF" points="16,0 32,8 16,16 0,8"></polygon>
+<!-- Left face -->
+<polygon fill="#E5E7EB" points="0,8 16,16 16,36 0,28"></polygon>
+<!-- Right face -->
+<polygon fill="#D1D5DB" points="16,16 32,8 32,28 16,36"></polygon>
+<!-- Dots on top face (2 dots) -->
+<circle cx="9" cy="6" fill="#111827" r="1.5"></circle>
+<circle cx="23" cy="10" fill="#111827" r="1.5"></circle>
+<!-- Dots on left face (3 dots) -->
+<circle cx="5" cy="16" fill="#111827" r="1.5"></circle>
+<circle cx="8" cy="22" fill="#111827" r="1.5"></circle>
+<circle cx="11" cy="28" fill="#111827" r="1.5"></circle>
+<!-- Dots on right face (6 dots) -->
+<circle cx="21" cy="19" fill="#111827" r="1.5"></circle>
+<circle cx="27" cy="15" fill="#111827" r="1.5"></circle>
+<circle cx="21" cy="25" fill="#111827" r="1.5"></circle>
+<circle cx="27" cy="21" fill="#111827" r="1.5"></circle>
+<circle cx="21" cy="31" fill="#111827" r="1.5"></circle>
+<circle cx="27" cy="27" fill="#111827" r="1.5"></circle>
+</g>
+</svg>
+</div>
+</div>
+</div>
+<!-- Banner 3: Jackaroo -->
+<div class="fancy-game-card cursor-pointer group active:scale-[0.98] transition-transform" data-purpose="banner-jackaroo">
+<div class="fancy-game-inner bg-banner-jackaroo">
+<span class="text-[22px] font-black text-white drop-shadow tracking-tight">Jackaroo</span>
+<!-- 3D Jackaroo Assets: Octagon Board, Cards, Glass Marbles -->
+<div class="absolute right-3 -top-3 w-32 h-24 pointer-events-none select-none">
+<svg class="w-full h-full drop-shadow-xl" fill="none" viewbox="0 0 130 100">
+<!-- Octagonal Wooden Board -->
+<polygon fill="#F59E0B" points="50,22 92,22 114,44 114,76 92,94 50,94 28,76 28,44" stroke="#B45309" stroke-width="2"></polygon>
+<polygon fill="#FDE68A" opacity="0.85" points="53,26 89,26 108,46 108,74 89,90 53,90 34,74 34,46"></polygon>
+<!-- Playing Cards: Ace of Hearts + 10 -->
+<g transform="translate(68, 30) rotate(-14)">
+<rect fill="#FFFFFF" height="28" rx="2" stroke="#E5E7EB" stroke-width="0.8" width="20" x="0" y="0"></rect>
+<text fill="#EF4444" font-family="sans-serif" font-size="6" font-weight="bold" x="2" y="7">A</text>
+<path d="M10 12c-2-3-4-1-4 1 0 2 4 4 4 4s4-2 4-4c0-2-2-4-4-1z" fill="#EF4444"></path>
+</g>
+<g transform="translate(80, 28) rotate(12)">
+<rect fill="#FFFFFF" height="28" rx="2" stroke="#E5E7EB" stroke-width="0.8" width="20" x="0" y="0"></rect>
+<text fill="#111827" font-family="sans-serif" font-size="5" font-weight="bold" x="2" y="6">10</text>
+<polygon fill="#111827" points="10,10 12,13 10,16 8,13"></polygon>
+</g>
+<!-- Glossy 3D Marbles -->
+<!-- Big Blue Marble -->
+<circle cx="48" cy="74" fill="#0284C7" r="11"></circle>
+<circle cx="45" cy="71" fill="#38BDF8" r="8"></circle>
+<circle cx="43" cy="68" fill="#FFFFFF" r="3"></circle>
+<!-- Green Marble -->
+<circle cx="98" cy="46" fill="#059669" r="8"></circle>
+<circle cx="96" cy="44" fill="#34D399" r="5"></circle>
+<circle cx="95" cy="42" fill="#FFFFFF" r="2"></circle>
+<!-- Red/Orange Marble -->
+<circle cx="78" cy="20" fill="#EA580C" r="6"></circle>
+<circle cx="77" cy="18" fill="#FB923C" r="3.5"></circle>
+<circle cx="76" cy="17" fill="#FFFFFF" r="1.5"></circle>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: GamesSection -->
+<!-- BEGIN: ExploreUsersSection -->
+<section class="mt-6" data-purpose="explore-users-section">
+<h2 class="text-[26px] font-black text-[#111827] tracking-tight mb-3">Explore</h2>
+<div class="flex flex-col gap-3.5">
+<!-- User Row 1: MAHIIII... -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3 min-w-0">
+<img alt="MAHIIII..." class="w-12 h-12 rounded-full object-cover shrink-0 border border-gray-100 shadow-2xs" src="/__l5e/assets-v1/72dce143-2310-4459-aac2-85d0cd509a60/image-15b0e3e52aaf3f.jpg"/>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-[16px] font-black text-[#111827] truncate">MAHIIII...</span>
+<span class="text-[#EC4899] text-[15px] font-bold">♀</span>
+</div>
+<div class="text-[13px] text-gray-500 mt-0.5 flex items-center">🪐</div>
+</div>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="text-[13px] text-gray-400 font-medium">&lt; 45km</span>
+<button class="bg-[#E6FAF2] text-[#059669] px-3.5 py-1.5 rounded-full text-[13px] font-bold flex items-center gap-1.5 shadow-2xs active:scale-95 transition-transform" type="button">
+<div class="soundbar-anim">
+<span style="height: 6px;"></span>
+<span style="height: 11px;"></span>
+<span style="height: 8px;"></span>
+</div>
+<span>In Voice Room</span>
+</button>
+</div>
+</div>
+<!-- User Row 2: vm★°🚩BOSS☯️☠️... -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3 min-w-0">
+<img alt="BOSS" class="w-12 h-12 rounded-full object-cover shrink-0 border border-gray-100 shadow-2xs" src="/__l5e/assets-v1/ed44246d-68a4-4e21-b11c-8ecd3504bcf3/image-829dfea526686d.jpg"/>
+<div class="min-w-0">
+<div class="flex items-center gap-1">
+<span class="text-[15px] font-black text-[#111827] truncate">vm★°🚩BOSS☯️☠️...</span>
+<span class="text-[#EC4899] text-[15px] font-bold">♀</span>
+</div>
+<p class="text-[13px] text-gray-500 mt-0.5 truncate">This user is your age</p>
+</div>
+</div>
+<div class="shrink-0">
+<button class="bg-[#E6FAF2] text-[#059669] px-3.5 py-1.5 rounded-full text-[13px] font-bold flex items-center gap-1.5 shadow-2xs active:scale-95 transition-transform" type="button">
+<div class="soundbar-anim">
+<span style="height: 7px;"></span>
+<span style="height: 11px;"></span>
+<span style="height: 5px;"></span>
+</div>
+<span>In Voice Room</span>
+</button>
+</div>
+</div>
+<!-- User Row 3: Kajal -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3 min-w-0">
+<img alt="Kajal" class="w-12 h-12 rounded-full object-cover shrink-0 border border-gray-100 shadow-2xs" src="/__l5e/assets-v1/4f517cb2-65d4-421a-994a-ee914f7ee40c/image-3735de5806e8b9.jpg"/>
+<div class="min-w-0">
+<div class="flex items-center gap-1">
+<span class="text-[15px] font-black text-[#111827] truncate"><span class="text-[#0EA5E9]">K</span>ajal 🦋 ±</span>
+<span class="text-[#EC4899] text-[15px] font-bold">♀</span>
+</div>
+</div>
+</div>
+<div class="shrink-0">
+<button class="bg-[#E6FAF2] text-[#059669] px-3.5 py-1.5 rounded-full text-[13px] font-bold flex items-center gap-1.5 shadow-2xs active:scale-95 transition-transform" type="button">
+<div class="soundbar-anim">
+<span style="height: 9px;"></span>
+<span style="height: 6px;"></span>
+<span style="height: 10px;"></span>
+</div>
+<span>In Voice Room</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- END: ExploreUsersSection -->
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: FloatingPromoWidget -->
+<div class="fixed bottom-[104px] right-3 z-20 flex flex-col items-center" data-purpose="floating-promo-widget">
+<!-- Golden 3D Gift Box -->
+<div class="relative flex flex-col items-center">
+<svg class="w-16 h-16 drop-shadow-lg" fill="none" viewbox="0 0 68 68">
+<!-- Gift box base -->
+<rect fill="#F59E0B" height="34" rx="4" width="46" x="11" y="26"></rect>
+<rect fill="#D97706" height="34" width="22" x="11" y="26"></rect>
+<!-- Golden Lid -->
+<rect fill="#FBBF24" height="12" rx="3" width="52" x="8" y="18"></rect>
+<!-- Vertical Ribbon -->
+<rect fill="#FEF08A" height="42" width="10" x="29" y="18"></rect>
+<!-- Big Ribbon Bow -->
+<path d="M34 18c-7-9-16-9-16-2s9 5 16 2zm0 0c7-9 16-9 16-2s-9 5-16 2z" fill="#FDE047" stroke="#CA8A04" stroke-width="1.2"></path>
+<circle cx="34" cy="18" fill="#F59E0B" r="3.5"></circle>
+</svg>
+<span class="text-[11px] font-black text-[#92400E] bg-amber-100 px-2 py-0.5 rounded-full -mt-2 shadow-xs border border-amber-200">Gift Pack</span>
+<div class="bg-gray-800/85 text-white text-[10px] font-bold px-2 py-0.5 rounded-full mt-1">1 d 7 h</div>
+<!-- Dots -->
+<div class="flex items-center gap-1 mt-1">
+<span class="w-1.5 h-1.5 rounded-full bg-gray-700"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-gray-300"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-gray-300"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-gray-300"></span>
+</div>
+</div>
+</div>
+<!-- END: FloatingPromoWidget -->
+<!-- BEGIN: BottomNavigationAndSystemBar -->
+<footer class="sticky bottom-0 left-0 right-0 bg-white border-t border-gray-100 z-30">
+<!-- App Bottom Navigation Bar -->
+<nav class="h-[58px] grid grid-cols-5 items-center px-1" data-purpose="bottom-nav">
+<!-- BroUp (Active) -->
+<button class="flex flex-col items-center justify-center text-[#06B6D4]" type="button">
+<svg class="w-7 h-7" fill="currentColor" viewbox="0 0 24 24">
+<path d="M6 7h12a4 4 0 0 1 4 4v4a3 3 0 0 1-5.2 2.1L14.5 15h-5l-2.3 2.1A3 3 0 0 1 2 15v-4a4 4 0 0 1 4-4zm2 4v2h2v-2H8zm7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"></path>
+</svg>
+<span class="text-[11px] font-bold mt-0.5">BroUp</span>
+</button>
+<!-- Voice Room -->
+<button class="flex flex-col items-center justify-center text-gray-400" type="button">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5z"></path>
+<path d="M9 15v-3m3 4v-5m3 4v-3" stroke-linecap="round"></path>
+</svg>
+<span class="text-[11px] font-medium mt-0.5">Voice Room</span>
+</button>
+<!-- Chats -->
+<button class="flex flex-col items-center justify-center text-gray-400 relative" type="button">
+<div class="relative">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+</svg>
+<span class="absolute -top-1.5 -right-3 bg-[#EF4444] text-white text-[10px] font-black px-1.5 py-0.2 rounded-full leading-tight">39</span>
+</div>
+<span class="text-[11px] font-medium mt-0.5">Chats</span>
+</button>
+<!-- Discover -->
+<button class="flex flex-col items-center justify-center text-gray-400 relative" type="button">
+<div class="relative">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<polygon fill="currentColor" points="10 14 14 10 12 12"></polygon>
+</svg>
+<span class="w-2 h-2 bg-[#EF4444] rounded-full absolute -top-0.5 -right-0.5"></span>
+</div>
+<span class="text-[11px] font-medium mt-0.5">Discover</span>
+</button>
+<!-- Me -->
+<button class="flex flex-col items-center justify-center text-gray-400 relative" type="button">
+<div class="relative">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<circle cx="12" cy="8" r="4"></circle>
+<path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"></path>
+</svg>
+<span class="w-2 h-2 bg-[#EF4444] rounded-full absolute -top-0.5 -right-0.5"></span>
+</div>
+<span class="text-[11px] font-medium mt-0.5">Me</span>
+</button>
+</nav>
+<!-- Android 3-Button System Bar -->
+<div class="h-9 bg-[#F9FAFB] flex items-center justify-around px-8 border-t border-gray-100" data-purpose="android-system-bar">
+<!-- Overview (Square) -->
+<div class="w-3.5 h-3.5 rounded-[2px] bg-gray-500"></div>
+<!-- Home (Circle) -->
+<div class="w-4 h-4 rounded-full border-2 border-gray-500 flex items-center justify-center">
+<div class="w-1.5 h-1.5 rounded-full bg-gray-500"></div>
+</div>
+<!-- Back (Triangle) -->
+<svg class="w-3.5 h-3.5 text-gray-500" fill="currentColor" viewbox="0 0 24 24">
+<polygon points="16 4 6 12 16 20 16 4"></polygon>
+</svg>
+</div>
+</footer>
+<!-- END: BottomNavigationAndSystemBar -->
+<!-- BEGIN: MatchmakingLobbyModal -->
+<div aria-labelledby="lobby-game-title" aria-modal="true" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/60 backdrop-blur-[2px]" data-purpose="matchmaking-modal" id="matchmaking-modal" role="dialog">
+<div class="w-full max-w-[414px] bg-white rounded-t-[28px] shadow-2xl overflow-hidden modal-animate-in" id="matchmaking-modal-sheet">
+<!-- Dynamic Accent Header -->
+<div class="px-5 pt-4 pb-4 text-white relative transition-colors duration-200 bg-gradient-to-r from-[#0284C7] to-[#38BDF8]" id="lobby-header">
+<div class="w-10 h-1 bg-white/40 rounded-full mx-auto mb-3"></div>
+<button aria-label="Close Lobby" class="w-8 h-8 rounded-full bg-black/20 hover:bg-black/30 flex items-center justify-center text-white absolute top-4 right-4 transition-colors" id="lobby-close-btn" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<h3 class="text-[22px] font-black tracking-tight leading-tight" id="lobby-game-title">Who's the Spy</h3>
+<div class="inline-flex items-center gap-1.5 mt-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-[12px] font-bold backdrop-blur-xs">
+<span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+<span id="lobby-player-badge">4–8 Players • Voice Enabled</span>
+</div>
+</div>
+<!-- Lobby Body -->
+<div class="px-5 pt-4 pb-6">
+<!-- Room Mode Toggle -->
+<div class="bg-[#F3F4F6] p-1 rounded-full grid grid-cols-2 gap-1 mb-5" data-purpose="room-mode-toggle">
+<button class="py-2 rounded-full text-[13px] font-bold bg-white text-gray-900 shadow-xs transition-all" data-mode="quick" id="mode-quick-btn" type="button">Quick Match</button>
+<button class="py-2 rounded-full text-[13px] font-bold text-gray-500 hover:text-gray-800 transition-all" data-mode="friends" id="mode-friends-btn" type="button">Play with Friends</button>
+</div>
+<!-- Live Lobby Player Slots -->
+<div class="mb-5">
+<div class="flex items-center justify-between mb-2.5">
+<span class="text-[13px] font-extrabold text-gray-800">Lobby Players</span>
+<span class="text-[12px] font-semibold text-gray-500" id="lobby-slots-count">3 / 6 Ready</span>
+</div>
+<div class="grid grid-cols-3 gap-3" id="lobby-player-slots">
+<!-- Slot 1: Current User (You) -->
+<div class="flex flex-col items-center">
+<div class="relative">
+<div class="w-14 h-14 rounded-full overflow-hidden border-2 border-emerald-500 shadow-xs">
+<img alt="You" class="w-full h-full object-cover" src="/__l5e/assets-v1/bfdefcc4-828f-470f-a8c8-65cd6d4160f4/image-212b5522edf40a.jpg"/>
+</div>
+<span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full flex items-center justify-center">
+<svg class="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</span>
+</div>
+<span class="text-[12px] font-bold text-gray-900 mt-1.5">You</span>
+<span class="text-[10px] font-semibold text-emerald-600">Ready</span>
+</div>
+<!-- Slot 2: Joined Friend 1 -->
+<div class="flex flex-col items-center">
+<div class="relative">
+<div class="w-14 h-14 rounded-full overflow-hidden border-2 border-emerald-500 shadow-xs">
+<img alt="MAHIIII..." class="w-full h-full object-cover" src="/__l5e/assets-v1/72dce143-2310-4459-aac2-85d0cd509a60/image-15b0e3e52aaf3f.jpg"/>
+</div>
+<span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full flex items-center justify-center">
+<svg class="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</span>
+</div>
+<span class="text-[12px] font-bold text-gray-900 mt-1.5 truncate max-w-[72px]">MAHIIII</span>
+<span class="text-[10px] font-semibold text-emerald-600">Ready</span>
+</div>
+<!-- Slot 3: Joined Friend 2 -->
+<div class="flex flex-col items-center">
+<div class="relative">
+<div class="w-14 h-14 rounded-full overflow-hidden border-2 border-emerald-500 shadow-xs">
+<img alt="Kajal" class="w-full h-full object-cover" src="/__l5e/assets-v1/4f517cb2-65d4-421a-994a-ee914f7ee40c/image-3735de5806e8b9.jpg"/>
+</div>
+<span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full flex items-center justify-center">
+<svg class="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</span>
+</div>
+<span class="text-[12px] font-bold text-gray-900 mt-1.5 truncate max-w-[72px]">Kajal</span>
+<span class="text-[10px] font-semibold text-emerald-600">Ready</span>
+</div>
+<!-- Slot 4: Empty Invite -->
+<button class="flex flex-col items-center group" type="button">
+<div class="w-14 h-14 rounded-full border-2 border-dashed border-gray-300 bg-gray-50 flex items-center justify-center text-gray-400 group-hover:border-gray-400 group-hover:text-gray-600 transition-colors">
+<span class="text-[22px] font-bold leading-none">+</span>
+</div>
+<span class="text-[11px] font-semibold text-gray-400 mt-1.5">Invite</span>
+</button>
+<!-- Slot 5: Empty Invite -->
+<button class="flex flex-col items-center group" type="button">
+<div class="w-14 h-14 rounded-full border-2 border-dashed border-gray-300 bg-gray-50 flex items-center justify-center text-gray-400 group-hover:border-gray-400 group-hover:text-gray-600 transition-colors">
+<span class="text-[22px] font-bold leading-none">+</span>
+</div>
+<span class="text-[11px] font-semibold text-gray-400 mt-1.5">Invite</span>
+</button>
+<!-- Slot 6: Empty Invite -->
+<button class="flex flex-col items-center group" type="button">
+<div class="w-14 h-14 rounded-full border-2 border-gray-300 border-dashed bg-gray-50 flex items-center justify-center text-gray-400 group-hover:border-gray-400 group-hover:text-gray-600 transition-colors">
+<span class="text-[22px] font-bold leading-none">+</span>
+</div>
+<span class="text-[11px] font-semibold text-gray-400 mt-1.5">Invite</span>
+</button>
+</div>
+</div>
+<!-- Primary CTA / Searching State -->
+<div id="lobby-cta-container">
+<button class="w-full py-3.5 rounded-2xl text-white font-black text-[16px] shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-[#0284C7] to-[#0EA5E9]" id="lobby-start-btn" type="button">
+<span id="lobby-start-label">Find Match</span>
+</button>
+<div class="hidden flex-col items-center gap-2.5" id="lobby-searching-state">
+<div class="w-full py-3.5 rounded-2xl bg-gray-100 text-gray-800 font-bold text-[15px] flex items-center justify-center gap-2.5">
+<svg class="w-5 h-5 animate-spin text-gray-600" fill="none" viewbox="0 0 24 24">
+<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+<path class="opacity-75" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" fill="currentColor"></path>
+</svg>
+<span>Searching for players...</span>
+</div>
+<button class="text-[13px] font-bold text-gray-500 hover:text-gray-800 py-1 px-4" id="lobby-cancel-btn" type="button">Cancel</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- END: MatchmakingLobbyModal -->
+</div>
+<script>
+  (function () {
+    const modal = document.getElementById('matchmaking-modal');
+    const sheet = document.getElementById('matchmaking-modal-sheet');
+    const closeBtn = document.getElementById('lobby-close-btn');
+    const header = document.getElementById('lobby-header');
+    const titleEl = document.getElementById('lobby-game-title');
+    const badgeEl = document.getElementById('lobby-player-badge');
+    const slotsCountEl = document.getElementById('lobby-slots-count');
+    const startBtn = document.getElementById('lobby-start-btn');
+    const startLabel = document.getElementById('lobby-start-label');
+    const searchingState = document.getElementById('lobby-searching-state');
+    const cancelBtn = document.getElementById('lobby-cancel-btn');
+    const modeQuickBtn = document.getElementById('mode-quick-btn');
+    const modeFriendsBtn = document.getElementById('mode-friends-btn');
+
+    const GAMES = {
+      spy: {
+        title: "Who's the Spy",
+        badge: "4–8 Players • Voice Enabled",
+        slotsText: "3 / 6 Ready",
+        headerClass: "from-[#0284C7] to-[#38BDF8]",
+        btnClass: "from-[#0284C7] to-[#0EA5E9]"
+      },
+      ludo: {
+        title: "Ludo",
+        badge: "2–4 Players • Voice Enabled",
+        slotsText: "3 / 4 Ready",
+        headerClass: "from-[#7C3AED] to-[#A78BFA]",
+        btnClass: "from-[#7C3AED] to-[#8B5CF6]"
+      },
+      jackaroo: {
+        title: "Jackaroo",
+        badge: "4 Players • Voice Enabled",
+        slotsText: "3 / 4 Ready",
+        headerClass: "from-[#D97706] to-[#FBBF24]",
+        btnClass: "from-[#D97706] to-[#F59E0B]"
+      }
+    };
+
+    let currentMode = 'quick';
+
+    function resetSearchState() {
+      startBtn.classList.remove('hidden');
+      searchingState.classList.add('hidden');
+      searchingState.classList.remove('flex');
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      if (mode === 'quick') {
+        modeQuickBtn.className = "py-2 rounded-full text-[13px] font-bold bg-white text-gray-900 shadow-xs transition-all";
+        modeFriendsBtn.className = "py-2 rounded-full text-[13px] font-bold text-gray-500 hover:text-gray-800 transition-all";
+        startLabel.textContent = "Find Match";
+      } else {
+        modeFriendsBtn.className = "py-2 rounded-full text-[13px] font-bold bg-white text-gray-900 shadow-xs transition-all";
+        modeQuickBtn.className = "py-2 rounded-full text-[13px] font-bold text-gray-500 hover:text-gray-800 transition-all";
+        startLabel.textContent = "Start Game";
+      }
+      resetSearchState();
+    }
+
+    function openLobby(gameKey) {
+      const game = GAMES[gameKey];
+      if (!game) return;
+
+      titleEl.textContent = game.title;
+      badgeEl.textContent = game.badge;
+      slotsCountEl.textContent = game.slotsText;
+
+      header.className = "px-5 pt-4 pb-4 text-white relative transition-colors duration-200 bg-gradient-to-r " + game.headerClass;
+      startBtn.className = "w-full py-3.5 rounded-2xl text-white font-black text-[16px] shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2 bg-gradient-to-r " + game.btnClass;
+
+      setMode('quick');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLobby() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      resetSearchState();
+    }
+
+    document.querySelector('[data-purpose="banner-whos-the-spy"]').addEventListener('click', () => openLobby('spy'));
+    document.querySelector('[data-purpose="banner-ludo"]').addEventListener('click', () => openLobby('ludo'));
+    document.querySelector('[data-purpose="banner-jackaroo"]').addEventListener('click', () => openLobby('jackaroo'));
+
+    closeBtn.addEventListener('click', closeLobby);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeLobby();
+      }
+    });
+
+    modeQuickBtn.addEventListener('click', () => setMode('quick'));
+    modeFriendsBtn.addEventListener('click', () => setMode('friends'));
+
+    startBtn.addEventListener('click', () => {
+      startBtn.classList.add('hidden');
+      searchingState.classList.remove('hidden');
+      searchingState.classList.add('flex');
+    });
+
+    cancelBtn.addEventListener('click', resetSearchState);
+  })();
+</script>
+</body></html>

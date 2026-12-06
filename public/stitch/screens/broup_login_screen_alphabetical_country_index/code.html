@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>BroUp - Login</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandDark: '#171243',
+            brandTagline: '#1E242C',
+            cyanBadge: '#0EB8F6',
+            navIcon: '#71717A',
+            footerText: '#687282',
+            btnBorder: '#E2E8F0',
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          },
+          boxShadow: {
+            'pill': '0 2px 10px -1px rgba(0, 0, 0, 0.04), 0 1px 3px -1px rgba(0, 0, 0, 0.02)',
+            'mascot': '0 10px 25px -4px rgba(245, 158, 11, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="background-waves">
+    /* Subtle decorative curved background waves at the top */
+    .bg-wave-pattern {
+      background: 
+        radial-gradient(circle at 10% 8%, rgba(200, 210, 225, 0.35) 1px, transparent 1.5px),
+        radial-gradient(circle at 18% 14%, rgba(200, 210, 225, 0.3) 1px, transparent 1.5px);
+      background-size: 16px 16px;
+    }
+
+    .wave-line-1 {
+      position: absolute;
+      top: 0;
+      left: -10%;
+      right: -10%;
+      height: 280px;
+      pointer-events: none;
+      background: radial-gradient(ellipse 130% 90% at 50% -20%, transparent 60%, rgba(240, 243, 249, 0.8) 72%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    .wave-line-2 {
+      position: absolute;
+      top: 0;
+      left: -20%;
+      right: 0;
+      height: 220px;
+      pointer-events: none;
+      background: radial-gradient(ellipse 110% 70% at 30% -10%, transparent 64%, rgba(226, 232, 240, 0.5) 75%, transparent 100%);
+    }
+  </style>
+<style data-purpose="interaction-states">
+    /* Active touch feedback for mobile buttons */
+    .btn-press:active {
+      transform: scale(0.98);
+      transition: transform 0.08s ease-in-out;
+    }
+    .icon-press:active {
+      transform: scale(0.92);
+      transition: transform 0.08s ease-in-out;
+    }
+    /* Shake animation on invalid code */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+    .otp-error {
+      border-color: #EF4444 !important;
+      background-color: #FEF2F2 !important;
+      color: #DC2626 !important;
+    }
+    /* Hide scrollbars for clean mobile appearance */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<!-- END: Custom Styles -->
+</head>
+<body class="bg-slate-100 flex justify-center items-center min-h-screen font-sans antialiased select-none">
+<!-- BEGIN: Phone Screen Container -->
+<div class="relative w-full max-w-[420px] h-[915px] max-h-screen bg-white overflow-hidden shadow-2xl flex flex-col justify-between sm:rounded-[36px]">
+<!-- Decorative Top Background Wave and Dot Grids -->
+<div class="absolute top-0 left-0 right-0 h-72 overflow-hidden pointer-events-none">
+<div class="absolute inset-0 bg-wave-pattern opacity-60"></div>
+<div class="wave-line-1"></div>
+<div class="wave-line-2"></div>
+<!-- Soft SVG Wave for accurate curved sweep -->
+<svg class="absolute top-0 left-0 w-full h-64 text-slate-100 opacity-60" fill="none" preserveaspectratio="none" viewbox="0 0 400 240">
+<path d="M-20,130 C90,140 180,60 420,120 L420,0 L-20,0 Z" fill="url(#waveGrad)"></path>
+<defs>
+<lineargradient id="waveGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#EFF6FF" stop-opacity="0.8"></stop>
+<stop offset="60%" stop-color="#F1F5F9" stop-opacity="0.4"></stop>
+<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+<!-- BEGIN: Top Bar Section -->
+<header class="relative z-20 w-full px-6 pt-3">
+<!-- Android Status Bar -->
+<div class="flex justify-between items-center text-xs text-black font-medium tracking-tight mb-3 px-1">
+<!-- Status Bar Left: Time & App Notification -->
+<div class="flex items-center space-x-1.5">
+<span class="font-semibold text-[13px] tracking-normal">5:40</span>
+<!-- Tiny Camera Glyph -->
+<svg class="w-3.5 h-3.5 text-zinc-800 ml-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<rect height="20" rx="5" ry="5" width="20" x="2" y="2"></rect>
+<circle cx="12" cy="12" r="4"></circle>
+<circle cx="17.5" cy="6.5" fill="currentColor" r="0.5"></circle>
+</svg>
+</div>
+<!-- Status Bar Right: Signal, Wi-Fi, VoWiFi, Battery -->
+<div class="flex items-center space-x-1.5 text-zinc-900">
+<!-- VoWiFi Icon Indicator -->
+<div class="text-[9px] font-bold leading-tight tracking-tighter flex flex-col items-center justify-center -space-y-1">
+<span>Vo</span>
+<span>WiFi</span>
+</div>
+<!-- Signal Bars -->
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 24 24">
+<rect height="6" rx="0.5" width="3" x="2" y="16"></rect>
+<rect height="10" rx="0.5" width="3" x="7" y="12"></rect>
+<rect height="14" rx="0.5" width="3" x="12" y="8"></rect>
+<rect height="18" rx="0.5" width="3" x="17" y="4"></rect>
+</svg>
+<!-- Wi-Fi Icon -->
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+<path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+<path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+<line stroke-width="3" x1="12" x2="12.01" y1="20" y2="20"></line>
+</svg>
+<!-- Battery Meter Icon (Showing 6%) -->
+<div class="flex items-center pl-0.5">
+<div class="relative w-6 h-3 border border-zinc-800 rounded-[3px] p-[1px] flex items-center">
+<div class="h-full w-[15%] bg-red-500 rounded-[1px]"></div>
+<!-- Lightning bolt or warning marker -->
+<span class="absolute -top-[1px] right-0.5 text-[8px] leading-none text-zinc-700 font-extrabold">!</span>
+</div>
+<div class="w-[1.5px] h-1.5 bg-zinc-800 rounded-r-sm"></div>
+<span class="text-[10px] ml-1 font-bold">6%</span>
+</div>
+</div>
+</div>
+<!-- Action: Help Link Button -->
+<div class="flex justify-end pr-1 pt-1">
+<a class="text-zinc-800 hover:text-black font-normal text-[15px] tracking-wide transition-colors" data-purpose="help-link" href="#help">
+          Help
+        </a>
+</div>
+</header>
+<!-- END: Top Bar Section -->
+<!-- BEGIN: Brand Identity Section -->
+<main class="relative z-10 flex flex-col items-center px-6 mt-4 flex-grow justify-start">
+<!-- Mascot Container -->
+<div class="mt-6 mb-6 relative" data-purpose="app-mascot">
+<!-- Squircle Mascot Canvas Box -->
+<div class="w-[114px] h-[114px] rounded-[32px] overflow-hidden shadow-mascot relative bg-[#FDC02F]">
+<!-- Golden yellow damask pattern texture -->
+<div class="absolute inset-0 opacity-25 mix-blend-color-burn" style="background-image: radial-gradient(#F59E0B 1px, transparent 1px), radial-gradient(#D97706 1px, transparent 1px); background-size: 10px 10px; background-position: 0 0, 5px 5px;"></div>
+<!-- Cute Orange Mascot Graphic -->
+<svg class="w-full h-full relative z-10" fill="none" viewbox="0 0 114 114">
+<!-- Orange Head/Body Shape -->
+<path d="M 23,114 C 21,95 21,55 35,35 C 44,22 55,20 63,26 C 68,23 75,25 78,30 C 86,40 91,62 90,114 Z" fill="#FF5E03"></path>
+<!-- Dark inner outline shadow/border -->
+<path d="M 24,114 C 23,94 23,56 36,37 C 44,24 54,22 62,28 C 67,25 73,26 77,31 C 84,41 89,62 88,114" stroke="#2B1A12" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"></path>
+<!-- White Face Mask Badge -->
+<path d="M 34,70 C 31,50 44,38 61,38 C 76,38 88,48 84,68 C 82,78 74,84 60,84 C 44,84 35,80 34,70 Z" fill="#FFFFFF"></path>
+<!-- Left Eye (Solid Black Circle) -->
+<circle cx="48" cy="56" fill="#18131E" r="6"></circle>
+<!-- Cute Curved Smile Mouth -->
+<path d="M 57,63 C 60,67 65,66 67,63" stroke="#18131E" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Right Eye (Winking Star / Butterfly Wing Eye) -->
+<path d="M 72,55 C 75,52 79,52 79,56 C 79,60 75,60 73,58 C 71,60 67,60 67,56 C 67,52 71,52 72,55 Z" fill="#18131E"></path>
+</svg>
+</div>
+</div>
+<!-- App Name & Tagline -->
+<div class="text-center">
+<h1 class="text-brandDark text-[38px] font-extrabold tracking-tight leading-none mb-2.5">
+          BroUp
+        </h1>
+<p class="text-brandTagline text-[15px] font-medium tracking-normal">
+          Party Game &amp; Voice Chat
+        </p>
+</div>
+<!-- BEGIN: Authentication Section -->
+<section class="w-full mt-auto mb-10 flex flex-col items-center max-w-[340px]" data-purpose="auth-methods">
+<!-- Google Sign-in Button with "Last Sign" Badge -->
+<div class="relative w-full mb-3.5">
+<!-- "Last Sign" Badge -->
+<div class="absolute -top-3 right-6 z-20 bg-white border-[1.5px] border-cyanBadge text-cyanBadge text-[11px] font-medium px-2.5 py-[1.5px] rounded-full leading-tight shadow-sm pointer-events-none">
+            Last Sign
+          </div>
+<!-- Google Button -->
+<button aria-label="Sign in with Google" class="btn-press w-full h-[58px] bg-white border border-slate-200 rounded-full flex items-center px-5 shadow-pill hover:bg-slate-50 transition-all focus:outline-none focus:ring-2 focus:ring-cyan-500/20" type="button">
+<!-- Google Multicolor "G" Logo -->
+<div class="w-7 h-7 flex-shrink-0 flex items-center justify-center">
+<svg class="w-6 h-6" viewbox="0 0 24 24">
+<path d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.66v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.15z" fill="#4285F4"></path>
+<path d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.34 24 12 24z" fill="#34A853"></path>
+<path d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z" fill="#FBBC05"></path>
+<path d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z" fill="#EA4335"></path>
+</svg>
+</div>
+<!-- Center Aligned Button Text -->
+<span class="flex-grow text-center text-zinc-900 font-bold text-[15px] pr-7">
+              Sign in with Google
+            </span>
+</button>
+</div>
+<!-- Facebook Sign-in Button -->
+<div class="w-full mb-8">
+<button aria-label="Sign in with Facebook" class="btn-press w-full h-[58px] bg-white border border-slate-200 rounded-full flex items-center px-5 shadow-pill hover:bg-slate-50 transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/20" type="button">
+<!-- Official Facebook Circle Logo -->
+<div class="w-7 h-7 flex-shrink-0 flex items-center justify-center">
+<svg class="w-7 h-7" fill="none" viewbox="0 0 24 24">
+<circle cx="12" cy="12" fill="#1877F2" r="12"></circle>
+<path d="M15.5 12.05h-2.35v7.95h-3.3v-7.95h-1.6v-2.8h1.6v-1.8c0-2.2 1.35-3.45 3.35-3.45.95 0 1.95.15 1.95.15v2.15h-1.1c-1.1 0-1.45.7-1.45 1.4v1.55h2.45l-.4 2.8z" fill="#FFFFFF"></path>
+</svg>
+</div>
+<!-- Center Aligned Button Text -->
+<span class="flex-grow text-center text-zinc-900 font-bold text-[15px] pr-7">
+              Sign in with Facebook
+            </span>
+</button>
+</div>
+<!-- Secondary Login Options (Mobile Phone & X/Twitter) -->
+<div class="flex items-center justify-center space-x-7 mb-4" data-purpose="secondary-providers">
+<!-- Mobile Phone Login Icon Button -->
+<button aria-label="Sign in with Mobile Phone" class="icon-press w-[54px] h-[54px] rounded-full bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-400" id="phone-login-trigger" type="button">
+<!-- Phone outline glyph with cyan rounded styling -->
+<div class="w-[26px] h-[34px] rounded-[7px] border-[2.8px] border-[#00B2FE] flex items-center justify-center bg-white shadow-xs">
+<div class="w-1.5 h-0.5 bg-[#00B2FE] rounded-full mb-auto mt-0.5"></div>
+</div>
+</button>
+<!-- X / Twitter Login Icon Button -->
+<button aria-label="Sign in with X" class="icon-press w-[54px] h-[54px] rounded-full bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-400" type="button">
+<!-- Solid Black Circle with X -->
+<div class="w-9 h-9 rounded-full bg-black flex items-center justify-center">
+<svg class="w-4 h-4 text-white fill-current" viewbox="0 0 24 24">
+<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+</svg>
+</div>
+</button>
+</div>
+</section>
+<!-- END: Authentication Section -->
+</main>
+<!-- END: Brand Identity Section -->
+<!-- BEGIN: Legal Notice & Navigation Footer -->
+<footer class="relative z-10 w-full flex flex-col items-center pb-3">
+<!-- Terms and Privacy Policy Text -->
+<p class="text-footerText text-[12px] font-normal tracking-tight px-6 text-center leading-normal mb-6">
+        Login means you agree to 
+        <a class="text-zinc-800 underline font-medium hover:text-black" href="#terms">Terms of Service</a> 
+        and 
+        <a class="text-zinc-800 underline font-medium hover:text-black" href="#privacy">Privacy Policy</a>
+</p>
+<!-- Android System 3-Button Navigation Bar -->
+<nav aria-label="Android System Navigation" class="w-full flex justify-around items-center px-12 py-1">
+<!-- Square Button (Overview / Recent Apps) -->
+<button aria-label="Recent Apps" class="p-2 opacity-80 hover:opacity-100 transition-opacity" type="button">
+<div class="w-[15px] h-[15px] rounded-[3px] bg-navIcon"></div>
+</button>
+<!-- Circle Button (Home) -->
+<button aria-label="Home" class="p-2 opacity-80 hover:opacity-100 transition-opacity" type="button">
+<div class="w-[18px] h-[18px] rounded-full border-[2.5px] border-navIcon"></div>
+</button>
+<!-- Triangle Button (Back) -->
+<button aria-label="Back" class="p-2 opacity-80 hover:opacity-100 transition-opacity" type="button">
+<svg class="w-4 h-4 text-navIcon" fill="currentColor" viewbox="0 0 24 24">
+<path d="M19 19L5 12L19 5V19Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"></path>
+</svg>
+</button>
+</nav>
+</footer>
+<!-- END: Legal Notice & Navigation Footer -->
+<!-- Phone Login Bottom Sheet Modal Container -->
+<div class="absolute inset-0 z-50 pointer-events-none transition-all duration-300 ease-out flex flex-col justify-end" id="phone-modal-container">
+<!-- Backdrop -->
+<div class="absolute inset-0 bg-black/50 opacity-0 transition-opacity duration-300 ease-out pointer-events-none" id="phone-modal-backdrop"></div>
+<!-- Bottom Sheet Card -->
+<div class="relative z-10 w-full bg-white rounded-t-[32px] px-6 pt-3 pb-8 shadow-2xl transform translate-y-full transition-transform duration-300 ease-out border-t border-slate-100 flex flex-col overflow-hidden" id="phone-bottom-sheet">
+<!-- Handle Bar -->
+<div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-4 cursor-pointer"></div>
+<!-- Header with Close & Back Buttons -->
+<div class="flex items-center justify-between mb-4">
+<button aria-label="Go back" class="w-8 h-8 rounded-full flex items-center justify-center text-zinc-600 hover:bg-slate-100 transition-colors hidden" id="otp-back-btn" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M15 19l-7-7 7-7"></path>
+</svg>
+</button>
+<div class="w-8 h-8" id="header-placeholder"></div>
+<!-- App Mini Indicator -->
+<span class="text-[11px] font-bold uppercase tracking-wider text-cyanBadge bg-cyanBadge/10 px-2.5 py-0.5 rounded-full">BroUp Secure</span>
+<button aria-label="Close" class="w-8 h-8 rounded-full flex items-center justify-center text-zinc-500 hover:text-black hover:bg-slate-100 transition-colors" id="phone-modal-close" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M18 6L6 18M6 6l12 12"></path>
+</svg>
+</button>
+</div>
+<!-- VIEW 1: Phone Number Input View -->
+<div class="flex flex-col transition-all duration-200" id="view-phone-step">
+<div class="mb-5">
+<h2 class="text-[22px] font-bold text-zinc-900 tracking-tight leading-tight mb-1">Phone Number Login</h2>
+<p class="text-zinc-500 text-[13px] font-normal">We will send a 4-digit verification code via SMS</p>
+</div>
+<!-- Phone Input Field Group -->
+<div class="w-full mb-3">
+<label class="block text-zinc-700 text-[12px] font-semibold mb-1.5">Mobile Number</label>
+<div class="flex items-center border border-slate-200 rounded-2xl bg-slate-50/70 focus-within:border-cyanBadge focus-within:ring-2 focus-within:ring-cyanBadge/20 transition-all p-1.5 shadow-sm">
+<!-- Country Code Selector Pill -->
+<button class="flex items-center gap-1.5 px-3 py-2 bg-white rounded-xl border border-slate-200 shadow-xs text-zinc-800 text-[13px] font-semibold cursor-pointer select-none hover:bg-slate-50 active:scale-95 transition-all outline-none" id="country-picker-trigger" type="button">
+<span class="text-base leading-none" id="selected-country-flag">🇺🇸</span>
+<span id="selected-country-code">+1</span>
+<svg class="w-3 h-3 text-zinc-400" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" fill-rule="evenodd"></path>
+</svg>
+</button>
+<!-- Input -->
+<input class="flex-1 bg-transparent px-3 py-2 text-zinc-900 text-[15px] font-medium placeholder-zinc-400 focus:outline-none tracking-wide" id="phone-number-input" inputmode="numeric" maxlength="14" placeholder="(555) 000-0000" type="tel" value="(555) 382-9012"/>
+</div>
+</div>
+<!-- SMS notice / Consent -->
+<div class="flex items-start gap-2 mb-6 px-1">
+<input checked="" class="mt-0.5 rounded border-slate-300 text-cyanBadge focus:ring-cyanBadge/30" id="phone-terms-chk" type="checkbox"/>
+<label class="text-[11px] text-zinc-500 leading-tight select-none" for="phone-terms-chk">
+          I agree to receive SMS verification codes. Standard message and data rates may apply.
+        </label>
+</div>
+<!-- Action Button -->
+<button class="w-full h-[52px] bg-gradient-to-r from-[#0EB8F6] to-[#0092D8] hover:opacity-95 text-white font-bold text-[15px] rounded-full shadow-lg shadow-cyanBadge/25 transition-all flex items-center justify-center gap-2 active:scale-[0.98]" id="btn-get-otp" type="button">
+<span>Get OTP</span>
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- VIEW 2: OTP Verification View -->
+<div class="flex flex-col transition-all duration-200 hidden" id="view-otp-step"> <div class="mb-4">
+<h2 class="text-[22px] font-bold text-zinc-900 tracking-tight leading-tight mb-1">Enter 4-Digit Code</h2>
+<div class="flex items-center gap-1.5 text-zinc-500 text-[13px]">
+<span>Code sent to <b class="text-zinc-800 font-semibold" id="otp-display-phone">+1 (555) 382-9012</b></span>
+<button class="text-cyanBadge font-semibold underline text-[12px] hover:text-[#0092D8]" id="btn-edit-phone" type="button">Edit</button>
+</div>
+</div>
+<!-- 4 PIN Input Boxes Wrapper with Shake Container -->
+<div class="flex justify-center gap-3 mb-2.5 transition-transform" id="otp-inputs-wrapper">
+<input class="otp-box w-14 h-14 text-center text-2xl font-bold text-zinc-900 bg-slate-50 border-2 border-slate-200 rounded-2xl focus:border-cyanBadge focus:bg-white focus:ring-4 focus:ring-cyanBadge/15 focus:outline-none transition-all shadow-xs" inputmode="numeric" maxlength="1" type="text" value=""/>
+<input class="otp-box w-14 h-14 text-center text-2xl font-bold text-zinc-900 bg-slate-50 border-2 border-slate-200 rounded-2xl focus:border-cyanBadge focus:bg-white focus:ring-4 focus:ring-cyanBadge/15 focus:outline-none transition-all shadow-xs" inputmode="numeric" maxlength="1" type="text" value=""/>
+<input class="otp-box w-14 h-14 text-center text-2xl font-bold text-zinc-900 bg-slate-50 border-2 border-slate-200 rounded-2xl focus:border-cyanBadge focus:bg-white focus:ring-4 focus:ring-cyanBadge/15 focus:outline-none transition-all shadow-xs" inputmode="numeric" maxlength="1" type="text" value=""/>
+<input class="otp-box w-14 h-14 text-center text-2xl font-bold text-zinc-900 bg-slate-50 border-2 border-slate-200 rounded-2xl focus:border-cyanBadge focus:bg-white focus:ring-4 focus:ring-cyanBadge/15 focus:outline-none transition-all shadow-xs" inputmode="numeric" maxlength="1" type="text" value=""/>
+</div>
+<!-- Inline Error Feedback Banner (Animated) -->
+<div class="w-full hidden mb-3.5 bg-red-500/10 border border-red-500/20 rounded-xl px-3 py-2 flex items-center gap-2 text-red-500 transition-all" id="otp-error-banner">
+<svg class="w-4 h-4 shrink-0 text-red-500" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" fill-rule="evenodd"></path>
+</svg>
+<span class="text-[12px] font-semibold leading-tight flex-1" id="otp-error-text">Invalid verification code. Please check and try again (2 attempts remaining).</span>
+</div>
+<!-- Attempt Lock Notice (Hidden until max failed attempts reached) -->
+<div class="w-full hidden mb-3.5 bg-zinc-800 text-white rounded-xl p-3 flex flex-col gap-2 shadow-sm" id="otp-locked-banner">
+<div class="flex items-center gap-2">
+<svg class="w-4 h-4 text-red-500 shrink-0" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M13.477 14.89A6 6 0 015.11 6.524l8.367 8.368zm1.414-1.414L6.524 5.11a6 6 0 018.367 8.367zM18 10a8 8 0 11-16 0 8 8 0 0116 0z" fill-rule="evenodd"></path>
+</svg>
+<span class="text-[12px] font-medium leading-tight">Too many failed attempts. Please request a new code.</span>
+</div>
+<button class="text-[12px] font-bold text-cyanBadge underline self-end hover:text-white transition-colors" id="btn-locked-resend" type="button">Request New Code Now</button>
+</div>
+<!-- Simulation Quick Testing Pills -->
+<div class="flex items-center justify-between px-1 mb-4">
+<span class="text-[11px] text-zinc-400 font-medium">Quick Testing:</span>
+<div class="flex items-center gap-1.5">
+<button class="text-[11px] font-semibold text-red-500 bg-red-500/10 hover:bg-red-500/20 px-2 py-1 rounded-md transition-colors flex items-center gap-1" id="btn-test-wrong-otp" type="button">
+<span>⚡ Wrong OTP</span>
+</button>
+<button class="text-[11px] font-semibold text-cyanBadge bg-cyanBadge/10 hover:bg-cyanBadge/20 px-2 py-1 rounded-md transition-colors flex items-center gap-1" id="btn-quick-fill" type="button">
+<span>✓ Valid (1234)</span>
+</button>
+</div>
+</div>
+<!-- Resend Timer -->
+<div class="flex items-center justify-between px-1 mb-5">
+<span class="text-[12px] text-zinc-500 font-medium" id="resend-timer-text">Resend code in <span class="font-bold text-zinc-800" id="timer-count">28s</span></span>
+<button class="text-[12px] text-cyanBadge font-semibold hover:underline hidden" id="btn-resend-otp" type="button">Resend Code</button>
+</div>
+<!-- Action Button -->
+<button class="w-full h-[52px] bg-gradient-to-r from-[#0EB8F6] to-[#0092D8] hover:opacity-95 text-white font-bold text-[15px] rounded-full shadow-lg shadow-cyanBadge/25 transition-all flex items-center justify-center gap-2 active:scale-[0.98]" id="btn-verify-otp" type="button">
+<span id="verify-btn-text">Verify &amp; Continue</span>
+<svg class="w-5 h-5 animate-spin hidden text-white" fill="none" id="verify-spinner" viewbox="0 0 24 24">
+<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+<path class="opacity-75" d="M4 12a8 8 0 018-8v8H4z" fill="currentColor"></path>
+</svg>
+</button></div>
+</div>
+<!-- Country Code Picker Search Modal (Sub-sheet over the login card) -->
+<div class="absolute inset-0 z-20 bg-white rounded-t-[32px] px-5 pt-3 pb-4 flex flex-col transform translate-y-full opacity-0 pointer-events-none transition-all duration-300 ease-out shadow-2xl" id="country-picker-modal">
+<!-- Top Drag Handle -->
+<div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-3 cursor-pointer"></div>
+<!-- Modal Header -->
+<div class="flex items-center justify-between pb-3 border-b border-slate-100">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-cyan-50 flex items-center justify-center text-cyanBadge">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<h3 class="text-[17px] font-bold text-zinc-900 tracking-tight">Select Country / Region</h3>
+</div>
+<button aria-label="Close country picker" class="w-8 h-8 rounded-full flex items-center justify-center text-zinc-500 hover:text-black hover:bg-slate-100 transition-colors" id="close-country-picker" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M6 18L18 6M6 6l12 12"></path>
+</svg>
+</button>
+</div>
+<!-- Search Input & Quick Filters -->
+<div class="py-2.5">
+<div class="relative flex items-center">
+<svg class="w-4 h-4 absolute left-3.5 text-zinc-400 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle>
+<path d="M21 21l-4.35-4.35"></path>
+</svg>
+<input class="w-full h-10 pl-10 pr-9 bg-slate-50 border border-slate-200 rounded-xl text-zinc-900 text-[13px] placeholder-zinc-400 focus:outline-none focus:border-cyanBadge focus:ring-2 focus:ring-cyanBadge/20 transition-all" id="country-search-input" placeholder="Search country name or code (+1, +91...)" type="text"/>
+<button class="absolute right-3 text-zinc-400 hover:text-zinc-600 hidden p-1" id="clear-search-btn" type="button">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+<!-- Quick Select Popular Chips -->
+<div class="flex items-center gap-1.5 mt-2 overflow-x-auto pb-1 text-[12px] no-scrollbar">
+<span class="text-[11px] text-zinc-400 font-medium shrink-0 pr-1">Popular:</span>
+<button class="country-quick-chip shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-cyan-50 hover:text-cyanBadge hover:border-cyanBadge/30 border border-transparent font-medium text-zinc-700 transition-colors flex items-center gap-1" data-code="+1" data-flag="🇺🇸" data-name="United States" type="button">
+<span>🇺🇸</span><span>+1</span>
+</button>
+<button class="country-quick-chip shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-cyan-50 hover:text-cyanBadge hover:border-cyanBadge/30 border border-transparent font-medium text-zinc-700 transition-colors flex items-center gap-1" data-code="+91" data-flag="🇮🇳" data-name="India" type="button">
+<span>🇮🇳</span><span>+91</span>
+</button>
+<button class="country-quick-chip shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-cyan-50 hover:text-cyanBadge hover:border-cyanBadge/30 border border-transparent font-medium text-zinc-700 transition-colors flex items-center gap-1" data-code="+44" data-flag="🇬🇧" data-name="United Kingdom" type="button">
+<span>🇬🇧</span><span>+44</span>
+</button>
+<button class="country-quick-chip shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-cyan-50 hover:text-cyanBadge hover:border-cyanBadge/30 border border-transparent font-medium text-zinc-700 transition-colors flex items-center gap-1" data-code="+84" data-flag="🇻🇳" data-name="Vietnam" type="button">
+<span>🇻🇳</span><span>+84</span>
+</button>
+<button class="country-quick-chip shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-cyan-50 hover:text-cyanBadge hover:border-cyanBadge/30 border border-transparent font-medium text-zinc-700 transition-colors flex items-center gap-1" data-code="+81" data-flag="🇯🇵" data-name="Japan" type="button">
+<span>🇯🇵</span><span>+81</span>
+</button>
+<button class="country-quick-chip shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-cyan-50 hover:text-cyanBadge hover:border-cyanBadge/30 border border-transparent font-medium text-zinc-700 transition-colors flex items-center gap-1" data-code="+55" data-flag="🇧🇷" data-name="Brazil" type="button">
+<span>🇧🇷</span><span>+55</span>
+</button>
+</div>
+</div>
+<!-- Country List and Alphabetical Rail Flex Container -->
+<div class="relative flex-1 flex overflow-hidden min-h-[380px] pt-1">
+<!-- Floating Letter Preview Bubble / Magnifier indicator -->
+<div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-16 h-16 rounded-2xl bg-zinc-900/90 backdrop-blur text-white flex items-center justify-center text-3xl font-bold shadow-2xl pointer-events-none opacity-0 scale-75 transition-all duration-150" id="alphabet-magnifier">
+A
+</div>
+<!-- Country Scrollable List Container -->
+<div class="flex-1 overflow-y-auto pr-7 no-scrollbar scroll-smooth" id="country-list-container">
+<!-- Populated alphabetically with sticky group headers -->
+<div id="country-grouped-content"></div>
+<!-- Empty State -->
+<div class="py-12 flex flex-col items-center justify-center text-center hidden" id="country-empty-state">
+<div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-zinc-400 mb-2">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle>
+<path d="M21 21l-4.35-4.35" stroke-linecap="round"></path>
+</svg>
+</div>
+<p class="text-zinc-800 font-semibold text-[14px]">No countries found</p>
+<p class="text-zinc-400 text-[12px] mt-0.5">Try searching with a country name or dial code</p>
+</div>
+</div>
+<!-- Alphabetical A-Z Jump Index Rail (Clean tactile vertical strip docked on right) -->
+<nav aria-label="Alphabetical Jump Index" class="absolute right-0 top-0 bottom-0 w-6 flex flex-col items-center justify-between py-1 select-none z-10 touch-none" id="alphabet-jump-rail">
+<!-- 26 Letters injected via JS -->
+</nav>
+</div>
+</div>
+</div>
+<!-- Welcome Toast Notification -->
+<div class="absolute top-12 left-6 right-6 z-50 bg-zinc-900/95 text-white backdrop-blur-md rounded-2xl p-4 shadow-xl flex items-center gap-3 transform -translate-y-24 opacity-0 transition-all duration-300 pointer-events-none border border-white/10" id="phone-welcome-toast">
+<div class="w-9 h-9 rounded-full bg-[#0EB8F6] flex items-center justify-center text-white shrink-0 shadow-md">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M5 13l4 4L19 7"></path>
+</svg>
+</div>
+<div class="flex-1">
+<h4 class="text-[14px] font-bold tracking-tight text-white">Welcome to BroUp!</h4>
+<p class="text-[12px] text-slate-300 font-normal">Signed in successfully via phone.</p>
+</div>
+</div><script>
+  (function() {
+    const VALID_OTP = '1234';
+    let remainingAttempts = 3;
+
+    const inputsWrapper = document.getElementById('otp-inputs-wrapper');
+    const errorBanner = document.getElementById('otp-error-banner');
+    const errorText = document.getElementById('otp-error-text');
+    const lockedBanner = document.getElementById('otp-locked-banner');
+    const btnLockedResend = document.getElementById('btn-locked-resend');
+    const btnTestWrong = document.getElementById('btn-test-wrong-otp');
+    const quickFillBtn = document.getElementById('btn-quick-fill');
+    const btnVerifyOtp = document.getElementById('btn-verify-otp');
+    const verifyText = document.getElementById('verify-btn-text');
+    const verifySpinner = document.getElementById('verify-spinner');
+    const otpInputs = document.querySelectorAll('.otp-box');
+    const toast = document.getElementById('phone-welcome-toast');
+    const bottomSheet = document.getElementById('phone-bottom-sheet');
+    const backdrop = document.getElementById('phone-modal-backdrop');
+    const modalContainer = document.getElementById('phone-modal-container');
+
+    function getEnteredOtp() {
+      let code = '';
+      otpInputs.forEach(inp => code += inp.value);
+      return code;
+    }
+
+    function clearErrorState() {
+      if (errorBanner) errorBanner.classList.add('hidden');
+      otpInputs.forEach(inp => {
+        inp.classList.remove('otp-error');
+      });
+    }
+
+    function triggerErrorState() {
+      remainingAttempts--;
+      
+      // Shake effect on OTP inputs container
+      if (inputsWrapper) {
+        inputsWrapper.classList.remove('animate-shake');
+        void inputsWrapper.offsetWidth;
+        inputsWrapper.classList.add('animate-shake');
+      }
+
+      // Apply red error styling to each box
+      otpInputs.forEach(inp => {
+        inp.classList.add('otp-error');
+      });
+
+      if (remainingAttempts > 0) {
+        if (errorText) {
+          errorText.textContent = `Invalid verification code. Please check and try again (${remainingAttempts} attempt${remainingAttempts > 1 ? 's' : ''} remaining).`;
+        }
+        if (errorBanner) errorBanner.classList.remove('hidden');
+      } else {
+        // Max failed attempts locked
+        if (errorBanner) errorBanner.classList.add('hidden');
+        if (lockedBanner) lockedBanner.classList.remove('hidden');
+        if (btnVerifyOtp) {
+          btnVerifyOtp.disabled = true;
+          btnVerifyOtp.classList.add('opacity-50', 'pointer-events-none');
+        }
+        otpInputs.forEach(inp => {
+          inp.disabled = true;
+        });
+      }
+    }
+
+    function resetLockedState() {
+      remainingAttempts = 3;
+      if (lockedBanner) lockedBanner.classList.add('hidden');
+      if (errorBanner) errorBanner.classList.add('hidden');
+      if (btnVerifyOtp) {
+        btnVerifyOtp.disabled = false;
+        btnVerifyOtp.classList.remove('opacity-50', 'pointer-events-none');
+      }
+      otpInputs.forEach(inp => {
+        inp.disabled = false;
+        inp.value = '';
+        inp.classList.remove('otp-error');
+      });
+      if (otpInputs[0]) otpInputs[0].focus();
+    }
+
+    // Input listeners to automatically clear error upon modification/focus
+    otpInputs.forEach((inp, idx) => {
+      inp.addEventListener('focus', clearErrorState);
+      inp.addEventListener('input', () => {
+        clearErrorState();
+        if (inp.value.length >= 1) {
+          inp.value = inp.value.slice(0, 1);
+          if (idx < otpInputs.length - 1) {
+            otpInputs[idx + 1].focus();
+          }
+        }
+      });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !inp.value && idx > 0) {
+          otpInputs[idx - 1].focus();
+        }
+      });
+    });
+
+    if (btnTestWrong) {
+      btnTestWrong.addEventListener('click', () => {
+        clearErrorState();
+        const wrongCode = ['0', '8', '3', '7'];
+        otpInputs.forEach((inp, i) => {
+          inp.value = wrongCode[i];
+        });
+        triggerErrorState();
+      });
+    }
+
+    if (quickFillBtn) {
+      quickFillBtn.addEventListener('click', () => {
+        resetLockedState();
+        clearErrorState();
+        const validCode = VALID_OTP.split('');
+        otpInputs.forEach((inp, i) => {
+          inp.value = validCode[i];
+        });
+      });
+    }
+
+    if (btnLockedResend) {
+      btnLockedResend.addEventListener('click', () => {
+        resetLockedState();
+        const resendBtn = document.getElementById('btn-resend-otp');
+        if (resendBtn) resendBtn.click();
+      });
+    }
+
+    if (btnVerifyOtp) {
+      btnVerifyOtp.onclick = function(e) {
+        e.stopImmediatePropagation();
+        const entered = getEnteredOtp();
+        if (entered.length < 4 || entered !== VALID_OTP) {
+          triggerErrorState();
+          return;
+        }
+        
+        clearErrorState();
+        verifyText.textContent = 'Verifying...';
+        verifySpinner.classList.remove('hidden');
+        btnVerifyOtp.disabled = true;
+        
+        setTimeout(() => {
+          verifyText.textContent = 'Verify & Continue';
+          verifySpinner.classList.add('hidden');
+          btnVerifyOtp.disabled = false;
+          
+          if (bottomSheet) {
+            bottomSheet.classList.remove('translate-y-0');
+            bottomSheet.classList.add('translate-y-full');
+          }
+          if (backdrop) {
+            backdrop.classList.remove('opacity-100');
+            backdrop.classList.add('opacity-0');
+          }
+          setTimeout(() => {
+            if (modalContainer) modalContainer.classList.add('pointer-events-none');
+            if (backdrop) backdrop.classList.add('pointer-events-none');
+          }, 300);
+
+          if (toast) {
+            toast.classList.remove('-translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            setTimeout(() => {
+              toast.classList.remove('translate-y-0', 'opacity-100');
+              toast.classList.add('-translate-y-24', 'opacity-0');
+            }, 3200);
+          }
+        }, 700);
+      };
+    }
+  })();
+</script>
+<script>
+  (function() {
+    const triggerBtn = document.getElementById('phone-login-trigger');
+    const modalContainer = document.getElementById('phone-modal-container');
+    const backdrop = document.getElementById('phone-modal-backdrop');
+    const bottomSheet = document.getElementById('phone-bottom-sheet');
+    const closeBtn = document.getElementById('phone-modal-close');
+    const backBtn = document.getElementById('otp-back-btn');
+    const headerPlaceholder = document.getElementById('header-placeholder');
+    
+    const viewPhone = document.getElementById('view-phone-step');
+    const viewOtp = document.getElementById('view-otp-step');
+    const phoneInput = document.getElementById('phone-number-input');
+    const displayPhone = document.getElementById('otp-display-phone');
+    const editPhoneBtn = document.getElementById('btn-edit-phone');
+    
+    const btnGetOtp = document.getElementById('btn-get-otp');
+    const timerCount = document.getElementById('timer-count');
+    const timerText = document.getElementById('resend-timer-text');
+    const resendBtn = document.getElementById('btn-resend-otp');
+    const otpInputs = document.querySelectorAll('.otp-box');
+
+    // Country Picker elements
+    const countryPickerTrigger = document.getElementById('country-picker-trigger');
+    const countryPickerModal = document.getElementById('country-picker-modal');
+    const closeCountryPicker = document.getElementById('close-country-picker');
+    const countrySearchInput = document.getElementById('country-search-input');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+    const countryListContainer = document.getElementById('country-list-container');
+    const countryGroupedContent = document.getElementById('country-grouped-content');
+    const countryEmptyState = document.getElementById('country-empty-state');
+    const selectedFlagSpan = document.getElementById('selected-country-flag');
+    const selectedCodeSpan = document.getElementById('selected-country-code');
+    const quickChips = document.querySelectorAll('.country-quick-chip');
+    const alphabetJumpRail = document.getElementById('alphabet-jump-rail');
+    const alphabetMagnifier = document.getElementById('alphabet-magnifier');
+
+    let currentDialCode = '+1';
+
+    // Comprehensive international countries directory spanning A-Z
+    const countries = [
+      { name: 'Argentina', code: '+54', flag: '🇦🇷', placeholder: '11 1234-5678', sample: '11 4821-9900' },
+      { name: 'Australia', code: '+61', flag: '🇦🇺', placeholder: '412 345 678', sample: '412 345 678' },
+      { name: 'Austria', code: '+43', flag: '🇦🇹', placeholder: '650 1234567', sample: '650 1234567' },
+      { name: 'Belgium', code: '+32', flag: '🇧🇪', placeholder: '470 12 34 56', sample: '470 12 34 56' },
+      { name: 'Brazil', code: '+55', flag: '🇧🇷', placeholder: '(11) 91234-5678', sample: '(11) 98765-4321' },
+      { name: 'Canada', code: '+1', flag: '🇨🇦', placeholder: '(555) 000-0000', sample: '(555) 412-8890' },
+      { name: 'Chile', code: '+56', flag: '🇨🇱', placeholder: '9 1234 5678', sample: '9 1234 5678' },
+      { name: 'China', code: '+86', flag: '🇨🇳', placeholder: '138 0000 0000', sample: '138 1234 5678' },
+      { name: 'Colombia', code: '+57', flag: '🇨🇴', placeholder: '300 1234567', sample: '300 1234567' },
+      { name: 'Denmark', code: '+45', flag: '🇩🇰', placeholder: '20 12 34 56', sample: '20 12 34 56' },
+      { name: 'Egypt', code: '+20', flag: '🇪🇬', placeholder: '100 123 4567', sample: '100 123 4567' },
+      { name: 'Finland', code: '+358', flag: '🇫🇮', placeholder: '40 1234567', sample: '40 1234567' },
+      { name: 'France', code: '+33', flag: '🇫🇷', placeholder: '6 12 34 56 78', sample: '6 12 34 56 78' },
+      { name: 'Germany', code: '+49', flag: '🇩🇪', placeholder: '1512 3456789', sample: '1512 3456789' },
+      { name: 'Greece', code: '+30', flag: '🇬🇷', placeholder: '69 1234 5678', sample: '69 1234 5678' },
+      { name: 'Hong Kong', code: '+852', flag: '🇭🇰', placeholder: '9123 4567', sample: '9123 4567' },
+      { name: 'India', code: '+91', flag: '🇮🇳', placeholder: '98765 43210', sample: '98765 43210' },
+      { name: 'Indonesia', code: '+62', flag: '🇮🇩', placeholder: '812-3456-7890', sample: '812-3456-7890' },
+      { name: 'Ireland', code: '+353', flag: '🇮🇪', placeholder: '87 123 4567', sample: '87 123 4567' },
+      { name: 'Italy', code: '+39', flag: '🇮🇹', placeholder: '312 345 6789', sample: '312 345 6789' },
+      { name: 'Japan', code: '+81', flag: '🇯🇵', placeholder: '90 1234 5678', sample: '90 1234 5678' },
+      { name: 'Kenya', code: '+254', flag: '🇰🇪', placeholder: '712 345678', sample: '712 345678' },
+      { name: 'Malaysia', code: '+60', flag: '🇲🇾', placeholder: '12-345 6789', sample: '12-345 6789' },
+      { name: 'Mexico', code: '+52', flag: '🇲🇽', placeholder: '55 1234 5678', sample: '55 1234 5678' },
+      { name: 'Netherlands', code: '+31', flag: '🇳🇱', placeholder: '6 12345678', sample: '6 12345678' },
+      { name: 'New Zealand', code: '+64', flag: '🇳🇿', placeholder: '21 123 4567', sample: '21 123 4567' },
+      { name: 'Nigeria', code: '+234', flag: '🇳🇬', placeholder: '802 123 4567', sample: '802 123 4567' },
+      { name: 'Norway', code: '+47', flag: '🇳🇴', placeholder: '412 34 567', sample: '412 34 567' },
+      { name: 'Philippines', code: '+63', flag: '🇵🇭', placeholder: '912 345 6789', sample: '912 345 6789' },
+      { name: 'Poland', code: '+48', flag: '🇵🇱', placeholder: '512 345 678', sample: '512 345 678' },
+      { name: 'Portugal', code: '+351', flag: '🇵🇹', placeholder: '912 345 678', sample: '912 345 678' },
+      { name: 'Qatar', code: '+974', flag: '🇶🇦', placeholder: '3312 3456', sample: '3312 3456' },
+      { name: 'Saudi Arabia', code: '+966', flag: '🇸🇦', placeholder: '50 123 4567', sample: '50 123 4567' },
+      { name: 'Singapore', code: '+65', flag: '🇸🇬', placeholder: '8123 4567', sample: '8123 4567' },
+      { name: 'South Africa', code: '+27', flag: '🇿🇦', placeholder: '71 123 4567', sample: '71 123 4567' },
+      { name: 'South Korea', code: '+82', flag: '🇰🇷', placeholder: '10 1234 5678', sample: '10 1234 5678' },
+      { name: 'Spain', code: '+34', flag: '🇪🇸', placeholder: '612 34 56 78', sample: '612 34 56 78' },
+      { name: 'Sweden', code: '+46', flag: '🇸🇪', placeholder: '70 123 45 67', sample: '70 123 45 67' },
+      { name: 'Switzerland', code: '+41', flag: '🇨🇭', placeholder: '78 123 45 67', sample: '78 123 45 67' },
+      { name: 'Taiwan', code: '+886', flag: '🇹🇼', placeholder: '912 345 678', sample: '912 345 678' },
+      { name: 'Thailand', code: '+66', flag: '🇹🇭', placeholder: '81 234 5678', sample: '81 234 5678' },
+      { name: 'Turkey', code: '+90', flag: '🇹🇷', placeholder: '512 345 6789', sample: '512 345 6789' },
+      { name: 'United Arab Emirates', code: '+971', flag: '🇦🇪', placeholder: '50 123 4567', sample: '50 123 4567' },
+      { name: 'United Kingdom', code: '+44', flag: '🇬🇧', placeholder: '7911 123456', sample: '7911 123456' },
+      { name: 'United States', code: '+1', flag: '🇺🇸', placeholder: '(555) 000-0000', sample: '(555) 382-9012' },
+      { name: 'Vietnam', code: '+84', flag: '🇻🇳', placeholder: '912 345 678', sample: '912 345 678' }
+    ];
+
+    const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+    // Render A-Z Rail Buttons
+    function initAlphabetRail() {
+      alphabetJumpRail.innerHTML = '';
+      ALPHABET.forEach(letter => {
+        const span = document.createElement('span');
+        span.className = 'w-full text-center text-[9.5px] font-bold text-zinc-400 hover:text-cyanBadge transition-colors py-[1px] cursor-pointer rail-letter-item';
+        span.dataset.letter = letter;
+        span.textContent = letter;
+        alphabetJumpRail.appendChild(span);
+      });
+    }
+
+    let hideMagnifierTimer = null;
+    function showMagnifier(letter) {
+      alphabetMagnifier.textContent = letter;
+      alphabetMagnifier.classList.remove('opacity-0', 'scale-75');
+      alphabetMagnifier.classList.add('opacity-100', 'scale-100');
+      clearTimeout(hideMagnifierTimer);
+      hideMagnifierTimer = setTimeout(() => {
+        alphabetMagnifier.classList.remove('opacity-100', 'scale-100');
+        alphabetMagnifier.classList.add('opacity-0', 'scale-75');
+      }, 650);
+    }
+
+    function scrollToLetter(letter) {
+      const section = document.getElementById('country-section-' + letter);
+      showMagnifier(letter);
+      if (section && countryListContainer) {
+        countryListContainer.scrollTo({
+          top: section.offsetTop - countryListContainer.offsetTop,
+          behavior: 'smooth'
+        });
+      }
+    }
+
+    // Touch and drag support on the alphabet rail
+    function handleRailTouch(clientY) {
+      const railRect = alphabetJumpRail.getBoundingClientRect();
+      const relativeY = clientY - railRect.top;
+      const index = Math.floor((relativeY / railRect.height) * ALPHABET.length);
+      if (index >= 0 && index < ALPHABET.length) {
+        const letter = ALPHABET[index];
+        const letterElement = alphabetJumpRail.querySelector(`[data-letter="${letter}"]`);
+        if (letterElement && !letterElement.classList.contains('opacity-20')) {
+          scrollToLetter(letter);
+        }
+      }
+    }
+
+    let isTouchingRail = false;
+    alphabetJumpRail.addEventListener('pointerdown', (e) => {
+      isTouchingRail = true;
+      alphabetJumpRail.setPointerCapture(e.pointerId);
+      handleRailTouch(e.clientY);
+    });
+
+    alphabetJumpRail.addEventListener('pointermove', (e) => {
+      if (isTouchingRail) {
+        handleRailTouch(e.clientY);
+      }
+    });
+
+    alphabetJumpRail.addEventListener('pointerup', () => {
+      isTouchingRail = false;
+    });
+    alphabetJumpRail.addEventListener('pointercancel', () => {
+      isTouchingRail = false;
+    });
+
+    function renderCountries(filter = '') {
+      countryGroupedContent.innerHTML = '';
+      const query = filter.toLowerCase().trim();
+      const filtered = countries.filter(c => {
+        return c.name.toLowerCase().includes(query) || c.code.toLowerCase().includes(query);
+      });
+
+      if (filtered.length === 0) {
+        countryEmptyState.classList.remove('hidden');
+        // Dim all letters on rail
+        document.querySelectorAll('.rail-letter-item').forEach(el => el.classList.add('opacity-20', 'pointer-events-none'));
+        return;
+      }
+      
+      countryEmptyState.classList.add('hidden');
+
+      // Group countries by starting uppercase letter
+      const groups = {};
+      filtered.forEach(c => {
+        const firstLetter = c.name.charAt(0).toUpperCase();
+        if (!groups[firstLetter]) groups[firstLetter] = [];
+        groups[firstLetter].push(c);
+      });
+
+      const activeLetters = Object.keys(groups).sort();
+
+      // Update alphabet rail enabled states
+      document.querySelectorAll('.rail-letter-item').forEach(el => {
+        const letter = el.dataset.letter;
+        if (groups[letter]) {
+          el.classList.remove('opacity-20', 'pointer-events-none');
+          el.classList.add('text-zinc-600');
+        } else {
+          el.classList.add('opacity-20', 'pointer-events-none');
+          el.classList.remove('text-zinc-600');
+        }
+      });
+
+      // Build grouped DOM with sticky alphabet headers
+      activeLetters.forEach(letter => {
+        const section = document.createElement('div');
+        section.id = 'country-section-' + letter;
+        section.className = 'mb-3';
+
+        // Sticky letter header
+        const header = document.createElement('div');
+        header.className = 'sticky top-0 z-10 bg-white/95 backdrop-blur-xs py-1 px-1 flex items-center justify-between border-b border-slate-100/80';
+        header.innerHTML = `
+          <span class="text-[13px] font-bold text-cyanBadge tracking-wider flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyanBadge"></span>
+            ${letter}
+          </span>
+          <span class="text-[10px] font-semibold text-zinc-400">${groups[letter].length}</span>
+        `;
+        section.appendChild(header);
+
+        // Rows inside letter group
+        const list = document.createElement('ul');
+        list.className = 'divide-y divide-slate-50 mt-0.5';
+
+        groups[letter].forEach(c => {
+          const isSelected = selectedCodeSpan.textContent === c.code && selectedFlagSpan.textContent === c.flag;
+          const li = document.createElement('li');
+          li.className = `flex items-center justify-between py-2.5 px-2 rounded-xl cursor-pointer transition-colors active:scale-[0.99] ${isSelected ? 'bg-cyan-50/70 text-cyanBadge' : 'hover:bg-slate-50 text-zinc-800'}`;
+          li.innerHTML = `
+            <div class="flex items-center gap-3">
+              <span class="text-xl leading-none shadow-xs">${c.flag}</span>
+              <span class="text-[14px] font-medium ${isSelected ? 'font-bold text-cyan-700' : 'text-zinc-800'}">${c.name}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[13px] font-semibold text-zinc-500">${c.code}</span>
+              ${isSelected ? '<svg class="w-4 h-4 text-cyanBadge shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>' : ''}
+            </div>
+          `;
+          li.addEventListener('click', () => {
+            selectCountry(c);
+          });
+          list.appendChild(li);
+        });
+
+        section.appendChild(list);
+        countryGroupedContent.appendChild(section);
+      });
+    }
+
+    function selectCountry(country) {
+      selectedFlagSpan.textContent = country.flag;
+      selectedCodeSpan.textContent = country.code;
+      currentDialCode = country.code;
+      if (country.placeholder) {
+        phoneInput.placeholder = country.placeholder;
+      }
+      if (country.sample) {
+        phoneInput.value = country.sample;
+      }
+      closeCountryModal();
+    }
+
+    function openCountryModal() {
+      initAlphabetRail();
+      renderCountries();
+      countrySearchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      countryPickerModal.classList.remove('translate-y-full', 'opacity-0', 'pointer-events-none');
+      countryPickerModal.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+      setTimeout(() => countrySearchInput.focus(), 150);
+    }
+
+    function closeCountryModal() {
+      countryPickerModal.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+      countryPickerModal.classList.add('translate-y-full', 'opacity-0', 'pointer-events-none');
+    }
+
+    if (countryPickerTrigger) {
+      countryPickerTrigger.addEventListener('click', openCountryModal);
+    }
+    if (closeCountryPicker) {
+      closeCountryPicker.addEventListener('click', closeCountryModal);
+    }
+
+    // Live search debounced filter
+    let debounceTimer = null;
+    countrySearchInput.addEventListener('input', (e) => {
+      const val = e.target.value;
+      if (val) {
+        clearSearchBtn.classList.remove('hidden');
+      } else {
+        clearSearchBtn.classList.add('hidden');
+      }
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        renderCountries(val);
+      }, 50);
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      countrySearchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderCountries('');
+      countrySearchInput.focus();
+    });
+
+    // Quick chips
+    quickChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const code = chip.getAttribute('data-code');
+        const flag = chip.getAttribute('data-flag');
+        const name = chip.getAttribute('data-name');
+        const match = countries.find(c => c.name === name || c.code === code) || { code, flag, name };
+        selectCountry(match);
+      });
+    });
+
+    let countdownTimer = null;
+
+    function openModal() {
+      modalContainer.classList.remove('pointer-events-none');
+      backdrop.classList.remove('pointer-events-none', 'opacity-0');
+      backdrop.classList.add('opacity-100');
+      bottomSheet.classList.remove('translate-y-full');
+      bottomSheet.classList.add('translate-y-0');
+    }
+
+    function closeModal() {
+      closeCountryModal();
+      bottomSheet.classList.remove('translate-y-0');
+      bottomSheet.classList.add('translate-y-full');
+      backdrop.classList.remove('opacity-100');
+      backdrop.classList.add('opacity-0');
+      setTimeout(() => {
+        modalContainer.classList.add('pointer-events-none');
+        backdrop.classList.add('pointer-events-none');
+        showPhoneStep();
+      }, 300);
+      if (countdownTimer) clearInterval(countdownTimer);
+    }
+
+    function showOtpStep() {
+      const val = phoneInput.value.trim() || '382-9012';
+      displayPhone.textContent = currentDialCode + ' ' + val;
+      viewPhone.classList.add('hidden');
+      viewOtp.classList.remove('hidden');
+      backBtn.classList.remove('hidden');
+      headerPlaceholder.classList.add('hidden');
+      startTimer();
+      if (otpInputs[0]) otpInputs[0].focus();
+    }
+
+    function showPhoneStep() {
+      viewOtp.classList.add('hidden');
+      viewPhone.classList.remove('hidden');
+      backBtn.classList.add('hidden');
+      headerPlaceholder.classList.remove('hidden');
+      if (countdownTimer) clearInterval(countdownTimer);
+    }
+
+    function startTimer() {
+      let seconds = 28;
+      timerText.classList.remove('hidden');
+      resendBtn.classList.add('hidden');
+      timerCount.textContent = seconds + 's';
+      if (countdownTimer) clearInterval(countdownTimer);
+      countdownTimer = setInterval(() => {
+        seconds--;
+        if (seconds <= 0) {
+          clearInterval(countdownTimer);
+          timerText.classList.add('hidden');
+          resendBtn.classList.remove('hidden');
+        } else {
+          timerCount.textContent = seconds + 's';
+        }
+      }, 1000);
+    }
+
+    resendBtn.addEventListener('click', () => {
+      startTimer();
+    });
+
+    btnGetOtp.addEventListener('click', showOtpStep);
+    backBtn.addEventListener('click', showPhoneStep);
+    editPhoneBtn.addEventListener('click', showPhoneStep);
+
+    if (triggerBtn) triggerBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (backdrop) backdrop.addEventListener('click', closeModal);
+
+    // Initial setup
+    initAlphabetRail();
+  })();
+</script></div>
+<!-- END: Phone Screen Container -->
+</body></html>
