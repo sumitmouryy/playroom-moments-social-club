@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type SyntheticEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import {
   getStitchScreenUrl,
@@ -69,6 +69,7 @@ export function StitchExperience() {
   const currentScreenRef = useRef<StitchScreenId>(HOME_SCREEN_ID);
   const previousScreenRef = useRef<StitchScreenId>(HOME_SCREEN_ID);
   const pendingActionRef = useRef<PendingAction | null>(null);
+  const bridgeHandlerRef = useRef<(frame: HTMLIFrameElement) => void>(() => {});
 
   currentScreenRef.current = screenId;
 
@@ -108,8 +109,8 @@ export function StitchExperience() {
     visitScreen(previousScreenRef.current);
   };
 
-  const handleFrameLoad = (event: SyntheticEvent<HTMLIFrameElement>) => {
-    const childDocument = event.currentTarget.contentDocument;
+  const handleFrameLoad = (frame: HTMLIFrameElement) => {
+    const childDocument = frame.contentDocument;
     if (!childDocument) return;
 
     const loadedScreen = currentScreenRef.current;
@@ -286,11 +287,20 @@ export function StitchExperience() {
             const nextScreen = selectedMode?.dataset["mode"] === "Video"
               ? "video_room_watch_together_screen"
               : "normal_voice_room_screen";
+            const returnScreen = previousScreenRef.current;
             clickEvent.preventDefault();
             clickEvent.stopImmediatePropagation();
             visitScreen(nextScreen);
+            previousScreenRef.current = returnScreen;
             return;
           }
+        }
+
+        if (loadedScreen === "direct_chat_conversation_screen" && accessibleName === "Back") {
+          clickEvent.preventDefault();
+          clickEvent.stopImmediatePropagation();
+          visitScreen("chats_inbox_screen");
+          return;
         }
 
         if (LOGIN_SCREENS.has(loadedScreen) && element.closest("#btn-verify-otp")) {
@@ -323,24 +333,53 @@ export function StitchExperience() {
     );
 
     const pendingAction = pendingActionRef.current;
-    pendingActionRef.current = null;
     if (!pendingAction) return;
 
     window.setTimeout(() => {
-      if (currentScreenRef.current !== loadedScreen) return;
+      if (currentScreenRef.current !== loadedScreen || pendingActionRef.current !== pendingAction) return;
 
       if (pendingAction.type === "open-game") {
         const banner = childDocument.querySelector<HTMLElement>(
           `[data-purpose='banner-${pendingAction.game}']`,
         );
-        banner?.click();
+        if (!banner) return;
+        pendingActionRef.current = null;
+        banner.click();
       } else if (pendingAction.type === "open-moments") {
-        childDocument.querySelector<HTMLElement>(".moments-card")?.click();
+        const momentsCard = childDocument.querySelector<HTMLElement>(".moments-card");
+        if (!momentsCard) return;
+        pendingActionRef.current = null;
+        momentsCard.click();
       } else {
-        childDocument.querySelector<HTMLElement>(`.tile-${pendingAction.feature}`)?.click();
+        const featureTile = childDocument.querySelector<HTMLElement>(`.tile-${pendingAction.feature}`);
+        if (!featureTile) return;
+        pendingActionRef.current = null;
+        featureTile.click();
       }
     }, 0);
   };
+
+  bridgeHandlerRef.current = handleFrameLoad;
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+
+    let attachedDocument: Document | null = null;
+    const attachBridge = () => {
+      const childDocument = frame.contentDocument;
+      if (!childDocument || childDocument === attachedDocument) return;
+      const expectedPath = `/stitch/screens/${currentScreenRef.current}/code.html`;
+      if (!childDocument.URL.includes(expectedPath)) return;
+      attachedDocument = childDocument;
+      bridgeHandlerRef.current(frame);
+    };
+
+    frame.addEventListener("load", attachBridge);
+    if (frame.contentDocument?.readyState === "complete") attachBridge();
+
+    return () => frame.removeEventListener("load", attachBridge);
+  }, [screenId]);
 
   if (isStitchReferenceScreen(screenId)) {
     return (
@@ -359,7 +398,6 @@ export function StitchExperience() {
       title="BroUp imported Stitch screen"
       src={getStitchScreenUrl(screenId)}
       className="fixed inset-0 block h-dvh w-full border-0"
-      onLoad={handleFrameLoad}
     />
   );
 }

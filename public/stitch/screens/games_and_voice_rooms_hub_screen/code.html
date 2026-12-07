@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" style="width: 390px; height: 1026px; overflow: hidden; position: relative;"><head>
+<!DOCTYPE html><html lang="en" style="width: 100%; height: 100%; overflow: hidden; position: relative;"><head>
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 <title>BroUp - Games &amp; Voice Rooms</title>
@@ -12,12 +12,15 @@
       display: flex;
       justify-content: center;
       min-height: 100vh;
+      height: 100vh;
+      overflow: hidden;
     }
     .mobile-shell {
       width: 100%;
       max-width: 414px;
       background-color: #FFFFFF;
-      min-height: 100vh;
+      height: 100vh;
+      min-height: 0;
       position: relative;
       display: flex;
       flex-direction: column;
@@ -169,7 +172,7 @@
 </header>
 <!-- END: TopHeader -->
 <!-- BEGIN: MainContent -->
-<main class="flex-1 px-4 pb-24">
+<main class="flex-1 min-h-0 overflow-y-auto px-4 pb-24">
 <!-- BEGIN: QuickActionTiles -->
 <section class="grid grid-cols-3 gap-3 py-3" data-purpose="quick-action-tiles">
 <!-- Ranking -->

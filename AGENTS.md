@@ -30,4 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Migration decisions
-- Serve the imported Stitch HTML screens as the visual source of truth inside one TanStack route, with a client-side navigation bridge because the archive already defines the required layouts and behaviors.
+- Serve the imported Stitch HTML screens as the visual source of truth inside one TanStack route, with a client-side navigation bridge and only viewport-fit corrections because the archive already defines the required layouts and behaviors.
