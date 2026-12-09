@@ -3,9 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import {
   getStitchScreenUrl,
   HOME_SCREEN_ID,
-  isStitchReferenceScreen,
   parseStitchScreen,
-  STITCH_SCREEN_REFERENCES,
+  resolveStitchHtmlScreenId,
   type StitchScreenId,
 } from "@/lib/stitch-screens";
 
@@ -113,7 +112,7 @@ export function StitchExperience() {
     const childDocument = frame.contentDocument;
     if (!childDocument) return;
 
-    const loadedScreen = currentScreenRef.current;
+    const loadedScreen = resolveStitchHtmlScreenId(currentScreenRef.current);
     childDocument.addEventListener(
       "click",
       (clickEvent) => {
@@ -369,7 +368,7 @@ export function StitchExperience() {
     const attachBridge = () => {
       const childDocument = frame.contentDocument;
       if (!childDocument || childDocument === attachedDocument) return;
-      const expectedPath = `/stitch/screens/${currentScreenRef.current}/code.html`;
+      const expectedPath = getStitchScreenUrl(currentScreenRef.current);
       if (!childDocument.URL.includes(expectedPath)) return;
       attachedDocument = childDocument;
       bridgeHandlerRef.current(frame);
@@ -380,16 +379,6 @@ export function StitchExperience() {
 
     return () => frame.removeEventListener("load", attachBridge);
   }, [screenId]);
-
-  if (isStitchReferenceScreen(screenId)) {
-    return (
-      <img
-        alt="Imported Stitch screen reference"
-        src={STITCH_SCREEN_REFERENCES[screenId]}
-        className="fixed inset-0 h-dvh w-full bg-background object-contain"
-      />
-    );
-  }
 
   return (
     <iframe

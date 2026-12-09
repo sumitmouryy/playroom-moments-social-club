@@ -4,8 +4,8 @@
   "capabilities": [
     {
       "capability": "application code and screens",
-      "source": "26 static HTML design screens and supplied screenshots; no package.json or runnable application",
-      "outcome": "Recreated the Broup social voice and gaming screens as an interactive Lovable app; primary flows verified",
+      "source": "25 static HTML screen files and 27 supplied screen captures; no package.json or runnable application",
+      "outcome": "Ported all 25 original HTML screens with their layouts and proportions, connected the main screen flows, and retained five screenshot-only references; only WePlay branding changed to BroUp",
       "status": "verified",
       "next_action": "None for the screen-only source"
     },
@@ -47,14 +47,14 @@
     {
       "capability": "uploaded file bytes",
       "source": "Supplied screen captures and static UI markup",
-      "outcome": "Selected design imagery is hosted as app media; screen captures remain source reference material",
+      "outcome": "All 55 unique source photos and five screenshot-only references are stored as managed assets; HTML screens use project-hosted copies",
       "status": "verified",
       "next_action": "None"
     },
     {
       "capability": "external providers",
-      "source": "Tailwind CDN and Google-hosted mockup imagery only; no business service integrations detected",
-      "outcome": "Replaced the Tailwind CDN with project styling and moved selected mockup images to app-managed media; no business services were detected",
+      "source": "Tailwind CDN, Google Fonts, and Google-hosted mockup images; no business service integrations detected",
+      "outcome": "Rehosted all 55 image URLs as managed assets and retained the source styling/font references for visual fidelity; no business services were detected",
       "status": "verified",
       "next_action": "None"
     },
@@ -103,7 +103,7 @@
     {
       "capability": "verification",
       "source": "Recreated app preview",
-      "outcome": "Preview build is clean; three tests pass; desktop and phone-sized interaction checks pass without runtime errors",
+      "outcome": "Preview build is clean; three tests pass; desktop and phone-sized navigation flows pass with no browser errors or failed requests",
       "status": "verified",
       "next_action": "None for the screen-only source"
     }
